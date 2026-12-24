@@ -1,0 +1,91 @@
+"""Builds components/stillo.css from tokens.json. Run: python3 scripts/theme.py"""
+import json, pathlib
+root = pathlib.Path(__file__).parent.parent
+T = json.loads((root / "tokens.json").read_text())
+def ref(v): return f"var(--{v[1:-1]})" if v.startswith("{") else v
+def block(theme):
+    o = [f"    --{t['name']}: {ref(t['value'][theme])};" for t in T["color"]["tokens"]]
+    o += [f"    --elevation-{t['name'][7:]}: {t['value'][theme]};" for t in T["shadow"]["tokens"]]
+    return "\n".join(o + [f"    color-scheme: {theme};"])
+colors = "\n".join(f"  --color-{t['name']}: var(--{t['name']});" for t in T["color"]["tokens"])
+shadows = "\n".join(f"  --shadow-{t['name'][7:]}: var(--elevation-{t['name'][7:]});" for t in T["shadow"]["tokens"])
+radii = "\n".join(f"  --{t['name']}: {t['value']};" for t in T["radius"]["tokens"] if "full" not in t["name"])
+names = {"display": "display", "title-page": "title", "title-section": "heading", "title-item": "item", "caption": "caption"}
+text = []
+for g in T["type"]["groups"]:
+    for s in g["styles"]:
+        if s["name"] in names:
+            n = names[s["name"]]
+            text += [f"  --text-{n}: {s['fontSize']};", f"  --text-{n}--line-height: {s['lineHeight']};", f"  --text-{n}--font-weight: {s['fontWeight']};"]
+            if "letterSpacing" in s: text.append(f"  --text-{n}--letter-spacing: {s['letterSpacing']};")
+css = f'''/* Stillo theme. Change the look of every component here. */
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *, .dark, [data-theme="dark"]));
+
+@layer base {{
+  :root {{
+{block("light")}
+  }}
+  .dark, [data-theme="dark"] {{
+{block("dark")}
+  }}
+  body {{
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }}
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {{ cursor: pointer; }}
+}}
+
+@theme inline {{
+{colors}
+{shadows}
+}}
+
+@theme {{
+  --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-strong: 550;
+{radii}
+{chr(10).join(text)}
+  --container-page: 800px;
+  --container-wide: 960px;
+  --container-panel: 560px;
+  --container-dialog: 480px;
+  --container-alert: 360px;
+  --default-transition-duration: 200ms;
+  --animate-pop: stillo-pop 160ms ease-out;
+  --animate-rise: stillo-rise 220ms ease-out;
+  --animate-slide: stillo-slide 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-sheet: stillo-sheet 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-fade: stillo-fade 200ms ease-out;
+  --animate-leave: stillo-leave 120ms ease-in forwards;
+  --animate-shimmer: stillo-shimmer 1.6s linear infinite;
+  @keyframes stillo-pop {{ from {{ opacity: 0; transform: translateY(-4px) scale(0.98); }} }}
+  @keyframes stillo-rise {{ from {{ opacity: 0; transform: translateY(10px); }} }}
+  @keyframes stillo-slide {{ from {{ opacity: 0; transform: translateX(24px); }} }}
+  @keyframes stillo-sheet {{ from {{ opacity: 0; transform: translateY(40px); }} }}
+  @keyframes stillo-fade {{ from {{ opacity: 0; }} }}
+  @keyframes stillo-leave {{ to {{ opacity: 0; }} }}
+  @keyframes stillo-shimmer {{ from {{ background-position: 100% 0; }} to {{ background-position: -50% 0; }} }}
+}}
+
+/* Rounded corners that become a soft superellipse where the browser supports it. */
+@utility squircle-* {{
+  border-radius: --value(--radius-*);
+  @supports (corner-shape: squircle) {{
+    corner-shape: squircle;
+    border-radius: calc(--value(--radius-*) * 1.6);
+  }}
+}}
+
+@media (prefers-reduced-motion: reduce) {{
+  :root {{
+    --default-transition-duration: 0ms;
+    --animate-pop: none; --animate-rise: none; --animate-slide: none; --animate-sheet: none;
+    --animate-fade: none; --animate-leave: none; --animate-shimmer: none;
+  }}
+}}
+'''
+(root / "components/stillo.css").write_text(css)

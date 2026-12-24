@@ -1,0 +1,79 @@
+{
+  "name": "stillo",
+  "version": "0.1.1",
+  "description": "Quiet React components you own. One clear action per view, details without page changes.",
+  "license": "MIT",
+  "author": "Anton Spreemann",
+  "homepage": "https://github.com/antonspree/stillo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antonspree/stillo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/antonspree/stillo/issues"
+  },
+  "type": "module",
+  "bin": {
+    "stillo": "bin/stillo.mjs"
+  },
+  "files": [
+    "bin",
+    "components",
+    "blocks",
+    "registry.json",
+    "rules.md",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "components",
+    "design-system",
+    "ui",
+    "radix-ui",
+    "ai"
+  ],
+  "scripts": {
+    "theme": "python3 scripts/theme.py",
+    "registry": "node scripts/registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.mjs\"",
+    "site": "vite site",
+    "site:build": "vite build site",
+    "prepublishOnly": "npm run registry && npm run typecheck && npm test"
+  },
+  "componentPackages": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.9.1",
+    "react-day-picker": "^10.0.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
