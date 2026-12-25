@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- `chat` keeps following long answers. It stopped when the text grew faster than it scrolled.
+- `dashboard` and `usage` no longer leave a single number alone in the second row.
+
 ## 0.3.0
 
 New

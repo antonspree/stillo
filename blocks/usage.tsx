@@ -66,10 +66,10 @@ export function Usage() {
   return (
     <Page wide>
       <PageHeader title="Usage" description="Team plan. The month starts again on 1 January." actions={<Button variant="primary" onClick={() => toast("This is a demo, the plan stays the same")}>Change plan</Button>} />
-      <StatGroup min={150}>
+      <div className="@container"><StatGroup min={150} className="@max-[660px]:grid-cols-2">
         {limits.map(({ label, value, limit }) => <Stat key={label} label={label} value={count(value)} note={`of ${count(limit)}`}><Progress value={value} max={limit} tone={toneOf(value, limit)} label={label} /></Stat>)}
         <Stat label="Extra costs" value="€73" note={`of €${budget}`} footer={<Budget budget={budget} onSave={setBudget} />}><Progress value={73} max={budget} tone={toneOf(73, budget)} label="Extra costs" /></Stat>
-      </StatGroup>
+      </StatGroup></div>
       <Section title="Storage" description="8.3 of 15 GB used.">
         <Card className="p-5"><ProgressParts parts={storage} total={15000} restLabel="Free" format={(value) => `${(value / 1000).toFixed(1)} GB`} /></Card>
       </Section>

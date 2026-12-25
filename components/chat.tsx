@@ -86,6 +86,7 @@ function Chat({ latestLabel = "Jump to latest", className, contentClassName, chi
   const view = React.useRef<HTMLDivElement>(null)
   const inner = React.useRef<HTMLDivElement>(null)
   const follow = React.useRef(true)
+  const last = React.useRef(0)
   const [away, setAway] = React.useState(false)
   React.useEffect(() => {
     const box = view.current!
@@ -110,8 +111,11 @@ function Chat({ latestLabel = "Jump to latest", className, contentClassName, chi
         onScroll={(event) => {
           const box = event.currentTarget
           const end = box.scrollHeight - box.scrollTop - box.clientHeight < 48
-          follow.current = end
-          setAway(!end)
+          // Only moving up stops following. Text that grows faster than it scrolls must not.
+          if (end) follow.current = true
+          else if (box.scrollTop < last.current - 1) follow.current = false
+          last.current = box.scrollTop
+          setAway(!follow.current)
         }}
         className="h-full overflow-y-auto overscroll-contain outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2"
       >

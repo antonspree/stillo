@@ -79,7 +79,7 @@ export function Dashboard() {
             <Notifications items={news} onReadAll={() => setNews(news.map((item) => ({ ...item, unread: false })))} onOpen={(item) => setNews(news.map((other) => other.id === item.id ? { ...other, unread: false } : other))} />
           </header>
           {area !== "Overview" ? <p className="text-muted-foreground">Your page “{area}” goes here.</p> : <>
-          <StatGroup frame="joined" min={150}>{now.stats.map(([label, value, change, invert]) => <Stat key={label} label={label} value={value} change={change} invert={invert} />)}</StatGroup>
+          <div className="@container"><StatGroup frame="joined" min={150} className="@max-[640px]:grid-cols-2">{now.stats.map(([label, value, change, invert]) => <Stat key={label} label={label} value={value} change={change} invert={invert} />)}</StatGroup></div>
           <div className="grid gap-4 lg:grid-cols-2">
             <Card className="p-5">
               <h2 className="text-sm text-subtle-foreground">Revenue</h2>
