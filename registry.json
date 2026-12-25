@@ -16,6 +16,25 @@
     "tailwind-merge": "^3.7.3"
   },
   "items": {
+    "accordion": {
+      "type": "component",
+      "file": "components/accordion.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Accordion",
+        "AccordionContent",
+        "AccordionItem",
+        "AccordionTrigger"
+      ],
+      "about": "Folds parts of a page behind their titles.",
+      "use": "For details most people skip: questions, logs, options. type=\"single\" collapsible keeps one open. meta shows a count or a Badge.",
+      "avoid": "Hiding something everyone needs. Accordions inside accordions.",
+      "example": "<Accordion type=\"single\" collapsible defaultValue=\"log\">\n  <AccordionItem value=\"log\">\n    <AccordionTrigger meta=\"3 of 4\">Details</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n</Accordion>"
+    },
     "avatar": {
       "type": "component",
       "file": "components/avatar.tsx",
@@ -63,6 +82,22 @@
       "avoid": "Two primary buttons side by side. Labels like OK or Submit.",
       "example": "<Button variant=\"primary\">Send invoice</Button>\n<Button size=\"sm\"><Square2StackIcon />Copy link</Button>\n<Button size=\"icon-sm\" aria-label=\"Search\"><MagnifyingGlassIcon /></Button>"
     },
+    "callout": {
+      "type": "component",
+      "file": "components/callout.tsx",
+      "needs": [],
+      "packages": [
+        "class-variance-authority",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Callout"
+      ],
+      "about": "A note that stays on the page.",
+      "use": "Says something people should know before they go on. Tones: neutral, brand, success, warning, destructive. action takes one small Button.",
+      "avoid": "Things that just happened, use toast. More than one per view.",
+      "example": "<Callout tone=\"warning\" title=\"Two invoices are overdue\" action={<Button size=\"sm\">Open</Button>}>The oldest is from 3 December.</Callout>"
+    },
     "card": {
       "type": "component",
       "file": "components/card.tsx",
@@ -77,6 +112,78 @@
       "use": "For clickable cards use interactive with asChild so the whole card is one link or button. Order: meta, title, details, state.",
       "avoid": "A card inside a card. A shadow at rest.",
       "example": "<Card interactive asChild>\n  <a href=\"/orders/114\">...</a>\n</Card>"
+    },
+    "chart": {
+      "type": "component",
+      "file": "components/chart.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Chart",
+        "Sparkline"
+      ],
+      "about": "Lines, areas and bars for numbers over time, and Sparkline for a tiny trend.",
+      "use": "Give it rows, the name of the x property and one to five series. Use tone=\"neutral\" for the period before. Colors come from chart-1 to chart-5. Hover, touch and arrow keys read values, screen readers get a table.",
+      "avoid": "Two different units in one chart. A chart for fewer than five values, use Stat.",
+      "example": "<Chart label=\"Revenue\" data={days} x=\"day\" format={euro}\n  series={[{ key: \"now\", label: \"This week\" }, { key: \"before\", label: \"Last week\", tone: \"neutral\" }]} />\n<Chart type=\"bar\" label=\"Orders\" data={days} x=\"day\" series={[{ key: \"orders\", label: \"Orders\" }]} />\n<Sparkline data={[4, 6, 5, 9]} tone=\"success\" fill />"
+    },
+    "chat": {
+      "type": "component",
+      "file": "components/chat.tsx",
+      "needs": [
+        "button",
+        "callout",
+        "collapsible",
+        "separator"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Chat",
+        "ChatDay",
+        "ChatMessage",
+        "ChatText"
+      ],
+      "about": "A conversation with an assistant: messages, thinking, copy, edit, rate, try again.",
+      "use": "useChat holds the messages. Its reply function calls your server and returns text at once or in pieces. Chat scrolls along, ChatMessage draws one entry. For full Markdown pass your renderer as children.",
+      "avoid": "Calling a model from the browser with a secret key.",
+      "example": "const chat = useChat({\n  async *reply(entries, { signal }) {\n    const answer = await fetch(\"/api/chat\", { method: \"POST\", body: JSON.stringify(entries), signal })\n    const reader = answer.body!.pipeThrough(new TextDecoderStream()).getReader()\n    for (let part = await reader.read(); !part.done; part = await reader.read()) yield part.value\n  },\n})\n<Chat>{chat.entries.map((entry) => <ChatMessage key={entry.id} entry={entry} onEdit={(text) => chat.edit(entry.id, text)} onRetry={() => chat.retry(entry.id)} />)}</Chat>\n<Prompt busy={chat.busy} onStop={chat.stop} onSend={chat.send} />"
+    },
+    "checklist": {
+      "type": "component",
+      "file": "components/checklist.tsx",
+      "needs": [
+        "progress"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Checklist"
+      ],
+      "about": "Guides new people through a few first tasks.",
+      "use": "Three to six tasks, each with one Button as action. The next open task unfolds by itself. numbered when the order matters, frame=\"cards\" on an empty page, joined inside one.",
+      "avoid": "A list that never goes away. Let people hide it.",
+      "example": "<Checklist title=\"Set up your studio\" done={done} onDoneChange={setDone} tasks={[\n  { id: \"team\", title: \"Invite your team\", description: \"Everyone gets their own account.\", action: <Button size=\"sm\" variant=\"primary\">Invite people</Button> },\n  { id: \"pay\", title: \"Set up payments\", locked: true },\n]} />"
+    },
+    "choice-card": {
+      "type": "component",
+      "file": "components/choice-card.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "ChoiceCard",
+        "ChoiceCards"
+      ],
+      "about": "One choice out of a few that need more than a word.",
+      "use": "For plans, templates and kinds of something. features lists what is inside, footer holds the price. stack puts them below each other.",
+      "avoid": "More than four choices. Yes or no questions, use Switch.",
+      "example": "<ChoiceCards value={plan} onValueChange={setPlan} aria-label=\"Plan\">\n  <ChoiceCard value=\"solo\" title=\"Solo\" description=\"For one person\" footer=\"€15 a month\" />\n  <ChoiceCard value=\"team\" title=\"Team\" badge={<Badge variant=\"brand\">Recommended</Badge>} features={[\"Shared calendar\", \"50 GB\"]} footer=\"€49 a month\" />\n</ChoiceCards>"
     },
     "choice": {
       "type": "component",
@@ -97,6 +204,23 @@
       "use": "A Switch takes effect immediately, a Checkbox when the form is saved. Radio for two to five visible options, Select above that.",
       "avoid": "A Switch in a form with a save button.",
       "example": "<ChoiceLabel control={<Checkbox name=\"pdf\" />} description=\"Sent with every invoice.\">Attach a PDF</ChoiceLabel>\n<Switch aria-label=\"Reminders\" defaultChecked />"
+    },
+    "collapsible": {
+      "type": "component",
+      "file": "components/collapsible.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "Collapsible",
+        "CollapsibleContent",
+        "CollapsibleTrigger"
+      ],
+      "about": "Folds one thing with a short movement.",
+      "use": "The part behind Accordion, SidebarSection and the thinking of ChatMessage. Use it for your own folding things.",
+      "avoid": "A list of titles, use Accordion.",
+      "example": "<Collapsible>\n  <CollapsibleTrigger asChild><Button variant=\"ghost\">More options</Button></CollapsibleTrigger>\n  <CollapsibleContent><div className=\"pt-3\">...</div></CollapsibleContent>\n</Collapsible>"
     },
     "combobox": {
       "type": "component",
@@ -133,16 +257,19 @@
         "Command",
         "CommandDialog",
         "CommandEmpty",
+        "CommandFilters",
+        "CommandFooter",
         "CommandGroup",
         "CommandInput",
         "CommandItem",
         "CommandList",
         "CommandSeparator",
         "CommandShortcut",
+        "CommandText",
         "CommandTrigger"
       ],
       "about": "Search that jumps anywhere, opened with ⌘K.",
-      "use": "CommandTrigger is the quiet search field for Sidebar and Topbar, CommandDialog holds the list. Items take an outline icon. onSelect goes there and closes the dialog.",
+      "use": "CommandTrigger is the quiet search field for Sidebar and Topbar, CommandDialog holds the list. Items take an outline icon. onSelect goes there and closes the dialog. CommandText adds a second line and marks the words, CommandFilters narrows by kind, CommandFooter shows keys. With results from a server set shouldFilter={false}.",
       "avoid": "Two dialogs with the same shortcut on one page. A filter for a single list, use an Input there.",
       "example": "const [open, setOpen] = React.useState(false)\n<CommandTrigger onClick={() => setOpen(true)} />\n<CommandDialog open={open} onOpenChange={setOpen}>\n  <CommandInput placeholder=\"Where to?\" />\n  <CommandList>\n    <CommandEmpty>Nothing here by that name. Try a customer.</CommandEmpty>\n    <CommandItem onSelect={() => go(\"/orders\")}><ClipboardDocumentListIcon />Orders</CommandItem>\n  </CommandList>\n</CommandDialog>"
     },
@@ -295,6 +422,28 @@
       "avoid": "A dock next to a sidebar with the same links. More than ten items.",
       "example": "<Dock aria-label=\"Main\" remember=\"dock\">\n  <DockItem label=\"Orders\" active href=\"/orders\"><ClipboardDocumentListIcon /></DockItem>\n  <DockItem label=\"Inbox\" badge={3} href=\"/inbox\"><InboxIcon /></DockItem>\n  <DockSeparator />\n  <DockItem label=\"Invoice 114\" href=\"/invoices/114\"><DockDocument tone=\"success\" /></DockItem>\n  <DockSeparator />\n  <DockSettings />\n</Dock>"
     },
+    "dropzone": {
+      "type": "component",
+      "file": "components/dropzone.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "progress"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Dropzone",
+        "FileItem",
+        "FileList",
+        "ImageInput"
+      ],
+      "about": "Takes files by click, drop and keyboard, and shows them with progress.",
+      "use": "Dropzone checks type, size and count and says what did not fit. FileItem shows waiting, uploading, done and error. ImageInput picks a profile picture. The block upload-files connects them to a server.",
+      "avoid": "Uploading without a way to cancel. Hiding the limits until something fails.",
+      "example": "<Dropzone accept=\"image/*,.pdf\" maxSize={20 * 1024 * 1024} hint=\"Photos and PDF up to 20 MB\" onFiles={add} />\n<FileList>\n  <FileItem name=\"plan.pdf\" size={412000} progress={62} onRemove={cancel} />\n</FileList>\n<ImageInput name=\"Mara Vogt\" onFile={(file) => upload(file)} />"
+    },
     "empty-state": {
       "type": "component",
       "file": "components/empty-state.tsx",
@@ -323,6 +472,21 @@
       "avoid": "A placeholder instead of a label.",
       "example": "<Field label=\"Email\" error=\"The ending is missing, for example “.com”.\">\n  <Input type=\"email\" />\n</Field>"
     },
+    "form": {
+      "type": "component",
+      "file": "components/form.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "FormActions",
+        "FormGrid",
+        "FormSection"
+      ],
+      "about": "Lays out long forms.",
+      "use": "FormSection titles a part, next to the fields on wide screens or above them with layout=\"stack\". FormGrid puts fields in two columns. FormActions holds the buttons at the end.",
+      "avoid": "Short forms with fewer than five fields, use Dialog or a plain grid.",
+      "example": "<form>\n  <FormSection title=\"About you\" description=\"Customers see it on offers.\">\n    <FormGrid><Field label=\"First name\"><Input /></Field><Field label=\"Last name\"><Input /></Field></FormGrid>\n  </FormSection>\n  <FormActions><Button type=\"submit\" variant=\"primary\">Save changes</Button></FormActions>\n</form>"
+    },
     "glide": {
       "type": "component",
       "file": "components/glide.tsx",
@@ -340,16 +504,35 @@
       "type": "component",
       "file": "components/input.tsx",
       "needs": [],
-      "packages": [],
+      "packages": [
+        "@heroicons/react"
+      ],
       "exports": [
         "Input",
+        "IconInput",
+        "PasswordInput",
+        "CopyInput",
         "Textarea",
         "PrefixInput"
       ],
-      "about": "Input, Textarea and PrefixInput for text.",
-      "use": "Always inside Field. PrefixInput for fixed parts like a domain or a currency.",
+      "about": "Fields for text.",
+      "use": "Always inside Field. PrefixInput for fixed parts like a domain or a currency, IconInput with an icon or something at the end, PasswordInput can show what was typed, CopyInput holds a link to copy, Textarea takes several lines.",
       "avoid": "An input without a visible label.",
-      "example": "<Field label=\"Web address\"><PrefixInput prefix=\"studio.app/\" /></Field>"
+      "example": "<Field label=\"Web address\"><PrefixInput prefix=\"studio.app/\" /></Field>\n<Field label=\"Password\"><PasswordInput autoComplete=\"current-password\" /></Field>\n<Field label=\"Link\"><CopyInput value={url} /></Field>"
+    },
+    "kbd": {
+      "type": "component",
+      "file": "components/kbd.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Kbd",
+        "KbdGroup"
+      ],
+      "about": "Shows a key.",
+      "use": "In menus, tooltips and search. KbdGroup takes the keys of one shortcut.",
+      "avoid": "Shortcuts that do not work.",
+      "example": "<Kbd>Esc</Kbd>\n<KbdGroup keys={[\"⌘\", \"K\"]} />"
     },
     "list": {
       "type": "component",
@@ -393,6 +576,25 @@
       "avoid": "A menu inside a menu. Descriptions on options that are clear anyway.",
       "example": "<Menu>\n  <MenuTrigger asChild><Button size=\"sm\">Actions<ChevronDownIcon /></Button></MenuTrigger>\n  <MenuContent>\n    <MenuItem icon={<Square2StackIcon />}>Duplicate</MenuItem>\n    <MenuSeparator />\n    <MenuItem icon={<TrashIcon />} destructive>Delete</MenuItem>\n  </MenuContent>\n</Menu>"
     },
+    "notifications": {
+      "type": "component",
+      "file": "components/notifications.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "popover"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Notifications"
+      ],
+      "about": "A bell with a dot that opens the latest messages.",
+      "use": "At the top right of an app. Each item has a person or an icon, a sentence and a time.",
+      "avoid": "More than about eight items, link to a page in footer.",
+      "example": "<Notifications items={news} onReadAll={readAll} onOpen={(item) => go(item.id)} />"
+    },
     "page": {
       "type": "component",
       "file": "components/page.tsx",
@@ -409,6 +611,65 @@
       "use": "Page is 800px wide, wide makes it 960px for tables. The title is on the left, segment and main action on the right. AppNavLink takes asChild for router links.",
       "avoid": "More than five links in AppNav. More than one PageHeader.",
       "example": "<AppNav brand=\"Studio\">\n  <AppNavLink href=\"/orders\" active icon={<CalendarIcon />}>Orders</AppNavLink>\n</AppNav>\n<Page>\n  <PageHeader title=\"Orders\" actions={<Button variant=\"primary\" size=\"sm\">New</Button>} />\n</Page>"
+    },
+    "popover": {
+      "type": "component",
+      "file": "components/popover.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "Popover",
+        "PopoverAnchor",
+        "PopoverClose",
+        "PopoverContent",
+        "PopoverTrigger"
+      ],
+      "about": "Opens a small surface next to a button.",
+      "use": "For a few controls or details that belong to one button.",
+      "avoid": "A list of actions, use Menu. Forms with more than three fields, use Dialog.",
+      "example": "<Popover>\n  <PopoverTrigger asChild><Button>Filter</Button></PopoverTrigger>\n  <PopoverContent>...</PopoverContent>\n</Popover>"
+    },
+    "progress": {
+      "type": "component",
+      "file": "components/progress.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Progress",
+        "ProgressParts",
+        "ProgressRing"
+      ],
+      "about": "Shows how far or how full something is.",
+      "use": "Progress is a bar, with steps for goals and without value while the length is unknown. ProgressRing takes a number in the middle. ProgressParts splits a whole into up to five named parts. Turn tone to warning near a limit.",
+      "avoid": "A bar without the number next to it.",
+      "example": "<Progress value={62} label=\"Upload\" />\n<Progress value={3} steps={5} tone=\"success\" />\n<ProgressRing value={20}>20%</ProgressRing>\n<ProgressParts total={15} restLabel=\"Free\" parts={[{ label: \"Photos\", value: 3.4 }, { label: \"Plans\", value: 1.8 }]} />"
+    },
+    "prompt": {
+      "type": "component",
+      "file": "components/prompt.tsx",
+      "needs": [
+        "button",
+        "menu"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Prompt",
+        "PromptAdd",
+        "PromptMenu",
+        "PromptSuggestion",
+        "PromptSuggestions",
+        "PromptToggle"
+      ],
+      "about": "The field where people write to an assistant.",
+      "use": "Enter sends, Shift Enter starts a new line. layout=\"bar\" is one line, stack has tools below. files allows drop, paste and PromptAdd. voice adds dictation where the browser supports it, some browsers send the sound to their maker. PromptMenu picks a model, PromptToggle turns something on, PromptSuggestion offers a first message.",
+      "avoid": "A normal form, use Textarea.",
+      "example": "<Prompt files voice busy={chat.busy} onStop={chat.stop} onSend={(text, files) => chat.send(text, files)}\n  tools={<><PromptAdd /><PromptToggle pressed={web} onPressedChange={setWeb}><GlobeAltIcon />Web</PromptToggle></>}\n  end={<PromptMenu label=\"Model\" options={models} value={model} onValueChange={setModel} />} />"
     },
     "segment": {
       "type": "component",
@@ -451,6 +712,19 @@
       "avoid": "Two or three options that would fit as Radio.",
       "example": "<Select defaultValue=\"de\">\n  <Field label=\"Language\"><SelectTrigger><SelectValue /></SelectTrigger></Field>\n  <SelectContent><SelectItem value=\"de\">German</SelectItem></SelectContent>\n</Select>"
     },
+    "separator": {
+      "type": "component",
+      "file": "components/separator.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Separator"
+      ],
+      "about": "A line, with a word in the middle if you like.",
+      "use": "Between two ways to do the same thing, for example “or” in a sign-in form.",
+      "avoid": "Between everything. Space separates better.",
+      "example": "<Separator>or</Separator>\n<Separator orientation=\"vertical\" />"
+    },
     "side-panel": {
       "type": "component",
       "file": "components/side-panel.tsx",
@@ -473,6 +747,32 @@
       "use": "The default when someone clicks a card or a table row. Becomes a bottom sheet on phones.",
       "avoid": "Forms with several steps.",
       "example": "<SidePanel open={open} onOpenChange={setOpen}>\n  <SidePanelContent title=\"Café Linde\" actions={<Button size=\"sm\">Copy link</Button>}>\n    <SidePanelSection title=\"Notes\">...</SidePanelSection>\n  </SidePanelContent>\n</SidePanel>"
+    },
+    "sidebar-parts": {
+      "type": "component",
+      "file": "components/sidebar-parts.tsx",
+      "needs": [
+        "button",
+        "collapsible",
+        "menu",
+        "sidebar"
+      ],
+      "packages": [
+        "@heroicons/react",
+        "radix-ui"
+      ],
+      "exports": [
+        "SidebarPage",
+        "SidebarPanel",
+        "SidebarSection",
+        "SidebarSwitcher",
+        "SidebarTree",
+        "SidebarTreeItem"
+      ],
+      "about": "More parts for a large Sidebar.",
+      "use": "SidebarSwitcher changes the workspace, SidebarSection folds a group, SidebarTree holds sub pages. SidebarPanel is a second column for lists, SidebarPage takes the place of the links inside one area.",
+      "avoid": "All of them at once. Start with a plain Sidebar.",
+      "example": "<SidebarSwitcher spaces={spaces} value={space} onValueChange={setSpace} />\n<SidebarTree icon={<UsersIcon />} label=\"Customers\">\n  <SidebarTreeItem href=\"/customers\" isActive>All customers</SidebarTreeItem>\n</SidebarTree>\n<SidebarSection label=\"Favorites\"><SidebarMenu>...</SidebarMenu></SidebarSection>"
     },
     "sidebar": {
       "type": "component",
@@ -506,7 +806,7 @@
         "SidebarUser"
       ],
       "about": "Floating navigation at the side that folds to a slim bar with icons.",
-      "use": "For apps with many areas or long sessions. Same parts as in shadcn/ui: SidebarProvider holds Sidebar and SidebarInset. Icons are outline icons. Set tooltip on every button, it shows while folded. SidebarTrigger opens it on phones. ⌘B folds it, remember keeps the state.",
+      "use": "For apps with many areas or long sessions. Same parts as in shadcn/ui: SidebarProvider holds Sidebar and SidebarInset. Icons are outline icons. Set tooltip on every button, it shows while folded. SidebarTrigger opens it on phones. ⌘B folds it, remember keeps the state. variant=\"inset\" lies flat and lifts the page. More parts are in sidebar-parts.",
       "avoid": "A Topbar or a Dock with the same links next to it. More than three groups.",
       "example": "<SidebarProvider remember=\"sidebar\">\n  <Sidebar>\n    <SidebarHeader><Logo /><SidebarLabel>Studio</SidebarLabel></SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton asChild isActive tooltip=\"Orders\"><a href=\"/orders\"><ClipboardDocumentListIcon /><span>Orders</span></a></SidebarMenuButton>\n            <SidebarMenuBadge>3</SidebarMenuBadge>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n    <SidebarFooter><SidebarCollapse /></SidebarFooter>\n  </Sidebar>\n  <SidebarInset><SidebarTrigger /><Page>...</Page></SidebarInset>\n</SidebarProvider>"
     },
@@ -522,6 +822,41 @@
       "use": "Give it the size of the real content and put aria-busy on the parent.",
       "avoid": "A spinner for a whole page.",
       "example": "<Card aria-busy className=\"grid gap-3\"><Skeleton className=\"h-5 w-3/5\" /></Card>"
+    },
+    "stat": {
+      "type": "component",
+      "file": "components/stat.tsx",
+      "needs": [],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Stat",
+        "StatChange",
+        "StatGroup"
+      ],
+      "about": "A number people act on, with what it is and how it changed.",
+      "use": "Two to four in a StatGroup: cards, joined or plain. change takes \"+12%\" or \"-3%\", invert when less is better. Children hold Progress or a Sparkline, icon a ProgressRing, footer a link.",
+      "avoid": "Numbers nobody asked for. Icons that only decorate.",
+      "example": "<StatGroup frame=\"joined\">\n  <Stat label=\"Revenue\" value=\"€18,420\" change=\"+16.8%\" />\n  <Stat label=\"Late payments\" value=\"4\" change=\"-20%\" invert />\n  <Stat label=\"Emails\" value=\"4,328\" note=\"of 5,000\"><Progress value={4328} max={5000} tone=\"warning\" /></Stat>\n</StatGroup>"
+    },
+    "steps": {
+      "type": "component",
+      "file": "components/steps.tsx",
+      "needs": [],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Step",
+        "StepBar",
+        "StepMark",
+        "Steps"
+      ],
+      "about": "What is done, what is running and what comes next.",
+      "use": "Steps go below each other with time and text, for a history or a job. mark takes an Avatar. StepBar shows the same as a bar at the top of a form with several pages.",
+      "avoid": "Tasks people tick off, use Checklist.",
+      "example": "<Steps>\n  <Step status=\"done\" title=\"Offer sent\" time=\"2 days ago\" />\n  <Step status=\"current\" title=\"Waiting for approval\" description=\"Usually takes three days.\" />\n  <Step status=\"upcoming\" title=\"Measuring\" />\n</Steps>\n<StepBar steps={[{ label: \"Details\", status: \"done\" }, { label: \"Plan\", status: \"current\" }]} />"
     },
     "table": {
       "type": "component",
@@ -556,6 +891,23 @@
       "use": "Directly below the page title. Use asChild for router links.",
       "avoid": "Tabs inside tabs. Icons in tabs.",
       "example": "<TabNav aria-label=\"Settings\">\n  <TabNavLink href=\"/settings\" active>Account</TabNavLink>\n  <TabNavLink href=\"/settings/team\">Team</TabNavLink>\n</TabNav>"
+    },
+    "tile": {
+      "type": "component",
+      "file": "components/tile.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Tile",
+        "TileGrid"
+      ],
+      "about": "An entry point in a grid: a person, a collection, a help topic.",
+      "use": "row for people and collections, stack with an outline icon for topics. href makes the whole tile a link, action stays clickable next to it. TileGrid joined puts all in one frame.",
+      "avoid": "Long lists, use List or DataTable.",
+      "example": "<TileGrid>\n  <Tile title=\"Mara Vogt\" description=\"Planner\" media={<Avatar name=\"Mara Vogt\" />} href=\"/people/mara\" />\n  <Tile layout=\"stack\" icon={<UsersIcon />} title=\"Invite your team\" description=\"Everyone gets their own account.\" href=\"/help/team\" />\n</TileGrid>"
     },
     "timeline": {
       "type": "component",
@@ -623,6 +975,373 @@
       "avoid": "More than six areas, use Sidebar there. Buttons that belong to a single page.",
       "example": "<Topbar brand={<><Logo /><TopbarLabel>Studio</TopbarLabel></>} actions={<><CommandTrigger onClick={() => setOpen(true)} /><Avatar name=\"Mara Vogt\" /></>}>\n  <TopbarLink href=\"/orders\" active icon={<ClipboardDocumentListIcon />}>Orders</TopbarLink>\n  <TopbarLink href=\"/inbox\" badge={3} icon={<InboxIcon />}>Inbox</TopbarLink>\n</Topbar>"
     },
+    "activity": {
+      "type": "block",
+      "file": "blocks/activity.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "card",
+        "steps",
+        "input"
+      ],
+      "packages": [],
+      "exports": [
+        "Activity"
+      ],
+      "about": "What happened to an object, with a field for notes.",
+      "use": "Below the details of an order or a customer.",
+      "avoid": "Every small change. Show what people need to know.",
+      "example": "<Activity entries={entries} me=\"Mara Vogt\" onNote={save} />"
+    },
+    "chat-page": {
+      "type": "block",
+      "file": "blocks/chat-page.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "chat",
+        "chat-start",
+        "command",
+        "dialog-share",
+        "input",
+        "menu",
+        "prompt",
+        "sidebar",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "ChatPage"
+      ],
+      "about": "A complete chat app: threads, search, share, rename, delete.",
+      "use": "Pass reply to connect your server. It also sends files.",
+      "avoid": "A chat that is only one feature of a page, use chat-widget.",
+      "example": "<ChatPage reply={reply} />"
+    },
+    "chat-start": {
+      "type": "block",
+      "file": "blocks/chat-start.tsx",
+      "needs": [
+        "menu",
+        "prompt",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "ChatStart"
+      ],
+      "about": "The first view of an assistant with a field and ideas.",
+      "use": "Before the first message. Ideas are real tasks, not slogans.",
+      "avoid": "More than four ideas.",
+      "example": "<ChatStart onSend={(text, { files, model, web }) => start(text)} />"
+    },
+    "chat-widget": {
+      "type": "block",
+      "file": "blocks/chat-widget.tsx",
+      "needs": [
+        "button",
+        "chat",
+        "prompt"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "ChatWidget"
+      ],
+      "about": "A small assistant inside a page or in the corner.",
+      "use": "place=\"corner\" floats behind a round button. Say in greeting what it can do.",
+      "avoid": "Opening it by itself.",
+      "example": "<ChatWidget place=\"corner\" reply={reply} />"
+    },
+    "dashboard": {
+      "type": "block",
+      "file": "blocks/dashboard.tsx",
+      "needs": [
+        "avatar",
+        "badge",
+        "card",
+        "chart",
+        "data-table",
+        "notifications",
+        "segment",
+        "side-panel",
+        "sidebar",
+        "stat"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Dashboard"
+      ],
+      "about": "Overview with numbers, two charts and a table.",
+      "use": "Start here for a dashboard, then replace the data. Clicking a row opens the side panel.",
+      "avoid": "Six more charts. Every number needs a reason.",
+      "example": "<Dashboard />"
+    },
+    "dialog-create": {
+      "type": "block",
+      "file": "blocks/dialog-create.tsx",
+      "needs": [
+        "button",
+        "choice",
+        "dialog",
+        "field",
+        "input",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "DialogCreate"
+      ],
+      "about": "Creates something that needs only a name and one setting.",
+      "use": "For workspaces, projects, folders.",
+      "avoid": "More than three fields.",
+      "example": "<DialogCreate onCreate={({ name, isPrivate }) => create(name)} />"
+    },
+    "dialog-delete": {
+      "type": "block",
+      "file": "blocks/dialog-delete.tsx",
+      "needs": [
+        "button",
+        "callout",
+        "dialog",
+        "field",
+        "input",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "DialogDelete"
+      ],
+      "about": "Deletes something large after typing its name or the password.",
+      "use": "For workspaces and accounts. check=\"name\" or \"password\". Return a text from onDelete to show an error.",
+      "avoid": "A single order, use Confirm.",
+      "example": "<DialogDelete name=\"Studio\" kind=\"workspace\" check=\"name\" onDelete={remove} />"
+    },
+    "dialog-invite": {
+      "type": "block",
+      "file": "blocks/dialog-invite.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "dialog",
+        "field",
+        "input",
+        "menu",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "DialogInvite"
+      ],
+      "about": "Invites people and changes their roles.",
+      "use": "Several addresses at once, with undo after removing someone.",
+      "avoid": "Hundreds of people, use a page with DataTable.",
+      "example": "<DialogInvite members={members} onChange={setMembers} />"
+    },
+    "dialog-profile": {
+      "type": "block",
+      "file": "blocks/dialog-profile.tsx",
+      "needs": [
+        "button",
+        "dialog",
+        "dropzone",
+        "field",
+        "input",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "DialogProfile"
+      ],
+      "about": "Changes picture, name and title of a person.",
+      "use": "Behind the account menu.",
+      "avoid": "All settings, use page-settings.",
+      "example": "<DialogProfile profile={me} onSave={(profile, image) => save(profile, image)} />"
+    },
+    "dialog-schedule": {
+      "type": "block",
+      "file": "blocks/dialog-schedule.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "date-picker",
+        "dialog",
+        "field",
+        "input",
+        "select",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "DialogSchedule"
+      ],
+      "about": "Creates an appointment with date, length and people.",
+      "use": "From a calendar or an order.",
+      "avoid": "Repeating appointments without a page of their own.",
+      "example": "<DialogSchedule people={team} onCreate={add} />"
+    },
+    "dialog-setup": {
+      "type": "block",
+      "file": "blocks/dialog-setup.tsx",
+      "needs": [
+        "button",
+        "choice-card",
+        "dialog",
+        "steps",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "DialogSetup"
+      ],
+      "about": "Asks a few questions, one at a time.",
+      "use": "After the first sign-in, two to five questions with ready answers.",
+      "avoid": "Questions whose answer changes nothing.",
+      "example": "<DialogSetup steps={steps} onFinish={(answers) => save(answers)} />"
+    },
+    "dialog-share": {
+      "type": "block",
+      "file": "blocks/dialog-share.tsx",
+      "needs": [
+        "button",
+        "choice",
+        "dialog",
+        "field",
+        "input",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "DialogShare"
+      ],
+      "about": "Shares a link, with a switch to turn it off.",
+      "use": "For offers, documents and chats.",
+      "avoid": "Inviting people with roles, use dialog-invite.",
+      "example": "<DialogShare url={url} onChange={({ active }) => save(active)} />"
+    },
+    "dialog-success": {
+      "type": "block",
+      "file": "blocks/dialog-success.tsx",
+      "needs": [
+        "button",
+        "dialog"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "DialogSuccess"
+      ],
+      "about": "Confirms the end of something long.",
+      "use": "After a payment or an import, with the next step as button.",
+      "avoid": "Small things, use toast.",
+      "example": "<DialogSuccess open={open} onOpenChange={setOpen} title=\"Payment received\" actionLabel=\"Open invoice\" onAction={go} />"
+    },
+    "form-plan": {
+      "type": "block",
+      "file": "blocks/form-plan.tsx",
+      "needs": [
+        "badge",
+        "button",
+        "choice-card",
+        "field",
+        "form",
+        "input",
+        "segment",
+        "select",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "FormPlan"
+      ],
+      "about": "Creates a workspace and picks a plan, monthly or yearly.",
+      "use": "Pass your plans with prices per month. null means on request.",
+      "avoid": "Hiding what it costs after the trial.",
+      "example": "<FormPlan plans={plans} currency=\"EUR\" onCreate={create} />"
+    },
+    "form-profile": {
+      "type": "block",
+      "file": "blocks/form-profile.tsx",
+      "needs": [
+        "button",
+        "choice",
+        "field",
+        "form",
+        "input",
+        "select",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "FormProfile"
+      ],
+      "about": "A long form in three sections.",
+      "use": "Start here for profiles and settings with a save button. layout=\"stack\" for narrow pages.",
+      "avoid": "Settings that take effect at once, use page-settings.",
+      "example": "<FormProfile onSave={(data) => save(data)} />"
+    },
+    "inbox": {
+      "type": "block",
+      "file": "blocks/inbox.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "empty-state",
+        "input",
+        "sidebar",
+        "sidebar-parts",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Inbox"
+      ],
+      "about": "Mail in three columns: folders, list, message.",
+      "use": "Start here for messages, requests and tickets. On phones one column shows at a time.",
+      "avoid": "Lists without text to read, use DataTable.",
+      "example": "<Inbox />"
+    },
+    "onboarding": {
+      "type": "block",
+      "file": "blocks/onboarding.tsx",
+      "needs": [
+        "button",
+        "callout",
+        "checklist",
+        "menu",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Onboarding"
+      ],
+      "about": "First steps for a new workspace, with help below.",
+      "use": "On the empty start page. frame and numbered change the look.",
+      "avoid": "Showing it after everything is done.",
+      "example": "<Onboarding tasks={tasks} defaultDone={[]} onDoneChange={save} />"
+    },
     "page-list": {
       "type": "block",
       "file": "blocks/page-list.tsx",
@@ -680,6 +1399,428 @@
       "use": "Start here for settings and accounts. Deleting comes last.",
       "avoid": "A sidebar for fewer than eight sub pages.",
       "example": "<PageSettings />"
+    },
+    "pipeline": {
+      "type": "block",
+      "file": "blocks/pipeline.tsx",
+      "needs": [
+        "accordion",
+        "badge",
+        "button",
+        "steps"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Pipeline"
+      ],
+      "about": "A job with several steps while it runs.",
+      "use": "For imports, exports and deployments. Pass state from your server.",
+      "avoid": "Jobs under two seconds.",
+      "example": "<Pipeline title=\"Import customers\" steps={steps} state={{ current: 2, progress: 45 }} onRetry={retry} />"
+    },
+    "search": {
+      "type": "block",
+      "file": "blocks/search.tsx",
+      "needs": [
+        "command",
+        "kbd",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Search"
+      ],
+      "about": "Finds actions, objects and recent things with ⌘K.",
+      "use": "Pass items and commands. Filters by kind show up by themselves.",
+      "avoid": "Only the pages of the menu, use CommandDialog.",
+      "example": "<Search items={items} commands={commands} onOpen={(item) => go(item)} />"
+    },
+    "sidebar-app": {
+      "type": "block",
+      "file": "blocks/sidebar-app.tsx",
+      "needs": [
+        "avatar",
+        "command",
+        "menu",
+        "notifications",
+        "sidebar",
+        "sidebar-parts",
+        "toast"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "SidebarApp"
+      ],
+      "about": "The frame of a larger app: workspaces, sub pages, favorites, account menu.",
+      "use": "variant=\"floating\" or \"inset\". Put your page inside.",
+      "avoid": "Apps with fewer than six pages, use Topbar.",
+      "example": "<SidebarApp variant=\"inset\"><Orders /></SidebarApp>"
+    },
+    "sidebar-areas": {
+      "type": "block",
+      "file": "blocks/sidebar-areas.tsx",
+      "needs": [
+        "sidebar",
+        "sidebar-parts"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "SidebarAreas"
+      ],
+      "about": "Navigation for many pages in two levels.",
+      "use": "mode=\"beside\" opens a second column, \"replace\" swaps the links.",
+      "avoid": "Three levels.",
+      "example": "<SidebarAreas areas={areas} mode=\"beside\"><Orders /></SidebarAreas>"
+    },
+    "sign-in": {
+      "type": "block",
+      "file": "blocks/sign-in.tsx",
+      "needs": [
+        "button",
+        "choice",
+        "empty-state",
+        "field",
+        "input",
+        "separator"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "SignIn"
+      ],
+      "about": "Sign in with a password, a link by email or single sign-on.",
+      "use": "methods sets which ones and which comes first. providers adds other accounts, use their official logo as icon. Return a text from onSubmit to show an error.",
+      "avoid": "Saying whether an email address exists.",
+      "example": "<SignIn methods={[\"link\", \"sso\"]} providers={[{ name: \"Google\", icon: <GoogleLogo />, onSelect: google }]} onSubmit={signIn} />"
+    },
+    "sign-up": {
+      "type": "block",
+      "file": "blocks/sign-up.tsx",
+      "needs": [
+        "button",
+        "choice",
+        "field",
+        "input",
+        "select",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "SignUp"
+      ],
+      "about": "Creates an account.",
+      "use": "roles and newsletter are optional. Return errors by field from onSubmit.",
+      "avoid": "Asking for things you do not need yet.",
+      "example": "<SignUp roles={[]} onSubmit={signUp} />"
+    },
+    "upload-files": {
+      "type": "block",
+      "file": "blocks/upload-files.tsx",
+      "needs": [
+        "button",
+        "dropzone"
+      ],
+      "packages": [],
+      "exports": [
+        "UploadFiles"
+      ],
+      "about": "Uploads files and separates running from finished ones.",
+      "use": "Pass send with your request and report progress. Remove cancels a running upload.",
+      "avoid": "A single picture, use ImageInput.",
+      "example": "<UploadFiles accept=\"image/*\" send={async (file, { signal, onProgress }) => { await put(file, signal, onProgress) }} />"
+    },
+    "usage": {
+      "type": "block",
+      "file": "blocks/usage.tsx",
+      "needs": [
+        "button",
+        "card",
+        "dialog",
+        "field",
+        "input",
+        "list",
+        "page",
+        "progress",
+        "stat",
+        "toast"
+      ],
+      "packages": [],
+      "exports": [
+        "Usage"
+      ],
+      "about": "What a plan includes, what is used and what it costs.",
+      "use": "Start here for billing. Bars turn to warning at 80 percent.",
+      "avoid": "Limits without a way to raise them.",
+      "example": "<Usage />"
     }
+  },
+  "history": {
+    "accordion.tsx": [
+      "177e2198df53"
+    ],
+    "activity.tsx": [
+      "c5d9665e7917"
+    ],
+    "avatar.tsx": [
+      "7c62622f9907"
+    ],
+    "badge.tsx": [
+      "1f99fea9777f",
+      "1fda5cf8d315"
+    ],
+    "button.tsx": [
+      "40818aac507a"
+    ],
+    "callout.tsx": [
+      "6ee9ba79bb21"
+    ],
+    "card.tsx": [
+      "3f5d23bb5ffd"
+    ],
+    "chart.tsx": [
+      "885c8a71ea3f"
+    ],
+    "chat-page.tsx": [
+      "3c734ee35aac"
+    ],
+    "chat-start.tsx": [
+      "1943c6577f99"
+    ],
+    "chat-widget.tsx": [
+      "b79e7eb865ee"
+    ],
+    "chat.tsx": [
+      "b0df7e31a944"
+    ],
+    "checklist.tsx": [
+      "8a63afcb47aa"
+    ],
+    "choice-card.tsx": [
+      "f7601522c05a"
+    ],
+    "choice.tsx": [
+      "bfcd310249e1",
+      "4630f9196b3a"
+    ],
+    "cn.ts": [
+      "462387b9ead3"
+    ],
+    "collapsible.tsx": [
+      "b807f5686e54"
+    ],
+    "combobox.tsx": [
+      "298bec9e20de",
+      "dd5a06ee6693"
+    ],
+    "command.tsx": [
+      "411061692cb8",
+      "d8f46dbc8a79"
+    ],
+    "confirm.tsx": [
+      "aa84b9c6e057"
+    ],
+    "dashboard.tsx": [
+      "f5d249693bef"
+    ],
+    "data-table-engine.tsx": [
+      "6b71601abfbb"
+    ],
+    "data-table-tools.tsx": [
+      "a2891f434c01"
+    ],
+    "data-table.tsx": [
+      "9933ec0d306f"
+    ],
+    "date-picker.tsx": [
+      "bb4f65f2d3d9",
+      "2ebd94b1a011"
+    ],
+    "dialog-create.tsx": [
+      "d8c20adf567a"
+    ],
+    "dialog-delete.tsx": [
+      "69f3fa871a54"
+    ],
+    "dialog-invite.tsx": [
+      "086244395f70"
+    ],
+    "dialog-profile.tsx": [
+      "5ffbac32e0a6"
+    ],
+    "dialog-schedule.tsx": [
+      "14db8bdbd568"
+    ],
+    "dialog-setup.tsx": [
+      "97c38449207c"
+    ],
+    "dialog-share.tsx": [
+      "f554160885de"
+    ],
+    "dialog-success.tsx": [
+      "6f5309af1489"
+    ],
+    "dialog.tsx": [
+      "aa95101a6ab0",
+      "f6287154df41"
+    ],
+    "dock.tsx": [
+      "40ab9d376c1d"
+    ],
+    "dropzone.tsx": [
+      "d44e0de6bce6"
+    ],
+    "empty-state.tsx": [
+      "6bf047dcf621"
+    ],
+    "field.tsx": [
+      "d6872b6e72dd",
+      "000bd96c3420"
+    ],
+    "form-plan.tsx": [
+      "3ef4fd05b62b"
+    ],
+    "form-profile.tsx": [
+      "ac978b627d91"
+    ],
+    "form.tsx": [
+      "e472d089e779"
+    ],
+    "glide.tsx": [
+      "dd0140c71919"
+    ],
+    "inbox.tsx": [
+      "cab9e7504395"
+    ],
+    "input.tsx": [
+      "c7c42184f083",
+      "366f6a093a79"
+    ],
+    "kbd.tsx": [
+      "96c016f5d731"
+    ],
+    "list.tsx": [
+      "ad135b263163",
+      "6b0597a29589"
+    ],
+    "menu.tsx": [
+      "271de24bc9e3",
+      "127efa7031ea"
+    ],
+    "notifications.tsx": [
+      "dfddc6f11219"
+    ],
+    "onboarding.tsx": [
+      "dcf7547158d0"
+    ],
+    "page-list.tsx": [
+      "8f15b2fde3c6",
+      "c5a68253cd4c"
+    ],
+    "page-settings.tsx": [
+      "f4b270fd0145",
+      "6967e6f349af"
+    ],
+    "page.tsx": [
+      "4130790478a3"
+    ],
+    "pipeline.tsx": [
+      "e5e452af0923"
+    ],
+    "popover.tsx": [
+      "979578e183e0"
+    ],
+    "progress.tsx": [
+      "0ec148f18c18"
+    ],
+    "prompt.tsx": [
+      "b86a01fa603e"
+    ],
+    "search.tsx": [
+      "21aa291135b1"
+    ],
+    "segment.tsx": [
+      "3ea4893dea70"
+    ],
+    "select.tsx": [
+      "044a8dc53f1f",
+      "a7784df570d7"
+    ],
+    "separator.tsx": [
+      "5033f48f1b52"
+    ],
+    "side-panel.tsx": [
+      "e9c780c4985c",
+      "cd1f452e74dd"
+    ],
+    "sidebar-app.tsx": [
+      "862b9a1ed90c"
+    ],
+    "sidebar-areas.tsx": [
+      "b87dc75bbc4a"
+    ],
+    "sidebar-parts.tsx": [
+      "e33715b8f711"
+    ],
+    "sidebar.tsx": [
+      "70b79991b257",
+      "fe4517a99215"
+    ],
+    "sign-in.tsx": [
+      "9d23d78b71ff"
+    ],
+    "sign-up.tsx": [
+      "41f48e3e4847"
+    ],
+    "skeleton.tsx": [
+      "8511ccf41632"
+    ],
+    "stat.tsx": [
+      "fc1a88018c5f"
+    ],
+    "steps.tsx": [
+      "542a8ae626cf"
+    ],
+    "stillo.css": [
+      "a660f64eb62e",
+      "9cab46425f98",
+      "daa604bf9ff5"
+    ],
+    "table.tsx": [
+      "795aaa8925ba"
+    ],
+    "tabs.tsx": [
+      "3a25692a1159"
+    ],
+    "tile.tsx": [
+      "138461077043"
+    ],
+    "timeline.tsx": [
+      "b265e7119bee"
+    ],
+    "toast.tsx": [
+      "c9f970a07899",
+      "127632a32138"
+    ],
+    "tooltip.tsx": [
+      "1da11065fdf8"
+    ],
+    "topbar.tsx": [
+      "a4eba91fe35d"
+    ],
+    "upload-files.tsx": [
+      "2de730732f33"
+    ],
+    "usage.tsx": [
+      "0745aff45905"
+    ]
   }
 }

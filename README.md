@@ -1,8 +1,8 @@
 # Stillo
 
-Quiet React components you own. One clear action per view, details without page changes.
+Quiet React components and blocks you own. One clear action per view, details without page changes.
 
-**[See it live](https://antonspree.github.io/stillo/)** · [Table builder](https://antonspree.github.io/stillo/#table) · [Changelog](CHANGELOG.md)
+**[See it live](https://antonspree.github.io/stillo/)** · [Blocks](https://antonspree.github.io/stillo/#blocks) · [Table builder](https://antonspree.github.io/stillo/#table) · [Changelog](CHANGELOG.md)
 
 ```bash
 npx stillo init
@@ -17,11 +17,11 @@ Stillo copies the source into your project, so you can change everything. You ne
 | --- | --- |
 | `npx stillo init` | Sets up the theme and writes the rules for AI tools |
 | `npx stillo add <names>` | Copies components and everything they need |
-| `npx stillo add --all` | Copies all components and starter pages |
+| `npx stillo add --all` | Copies all components and blocks |
 | `npx stillo list` | Shows what is available |
 | `npx stillo docs <name>` | Shows usage and an example |
 
-Files you have changed are never replaced unless you pass `--overwrite`.
+`add` updates files from an older version that you have not touched. Files you have changed are never replaced unless you pass `--overwrite`.
 
 ## Use it
 
@@ -36,6 +36,41 @@ export function Orders() {
     </Page>
   )
 }
+```
+
+## Blocks
+
+Blocks are whole screens and dialogs with sample data. Copy one and replace what is inside.
+
+| For | Blocks |
+| --- | --- |
+| Apps | `dashboard`, `chat-page`, `inbox`, `sidebar-app`, `sidebar-areas` |
+| Pages | `page-list`, `page-settings`, `usage` |
+| Sign in | `sign-in`, `sign-up` |
+| First steps | `onboarding`, `dialog-setup`, `pipeline` |
+| Assistant | `chat-start`, `chat-widget` |
+| Forms | `form-profile`, `form-plan`, `upload-files` |
+| Dialogs | `dialog-create`, `dialog-delete`, `dialog-invite`, `dialog-profile`, `dialog-schedule`, `dialog-share`, `dialog-success` |
+| Find and follow | `search`, `activity` |
+
+```tsx
+import { SignIn } from "./components/stillo/sign-in"
+
+<SignIn methods={["password", "sso"]} onSubmit={async (data) => (await signIn(data)) ? undefined : "Email or password is wrong."} />
+```
+
+## Chat
+
+`chat` and `prompt` work with any model. Your server answers, `useChat` holds the messages.
+
+```tsx
+const chat = useChat({
+  async *reply(entries, { signal }) {
+    const answer = await fetch("/api/chat", { method: "POST", body: JSON.stringify(entries), signal })
+    const reader = answer.body!.pipeThrough(new TextDecoderStream()).getReader()
+    for (let part = await reader.read(); !part.done; part = await reader.read()) yield part.value
+  },
+})
 ```
 
 ## Table
@@ -95,6 +130,6 @@ npm test
 
 ## Credits
 
-Built on ideas from [shadcn/ui](https://ui.shadcn.com) and on [Radix Primitives](https://www.radix-ui.com). Stillo is an independent project and not affiliated with either. See [NOTICE.md](NOTICE.md).
+Built on ideas from [shadcn/ui](https://ui.shadcn.com) and on [Radix Primitives](https://www.radix-ui.com). Many blocks are adapted from [blocks.so](https://blocks.so) by Ephraim Duncan. Stillo is an independent project and not affiliated with any of them. See [NOTICE.md](NOTICE.md).
 
 MIT licensed.

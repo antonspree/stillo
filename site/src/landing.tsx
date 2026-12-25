@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowPathIcon, ArrowRightIcon, CalendarDaysIcon, CheckIcon, ClockIcon, InboxIcon, MapPinIcon, PlusIcon, Square2StackIcon } from "@heroicons/react/16/solid"
 
 import { PageList } from "../../blocks/page-list"
+import { Preview } from "./blocks"
 import { Avatar, AvatarGroup } from "../../components/avatar"
 import { Badge } from "../../components/badge"
 import { Button } from "../../components/button"
@@ -78,7 +79,7 @@ function Hero() {
         <h1 className="max-w-[11ch] text-[clamp(46px,7vw,84px)] leading-[0.98] font-semibold tracking-[-0.045em]">
           {words.map((word, index) => <React.Fragment key={word}><span className="word" style={{ animationDelay: `${120 + index * 110}ms` }}>{word}</span>{" "}</React.Fragment>)}
         </h1>
-        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">30 components and two starter pages, copied into your project as plain source. Your AI tools get the rules along with them.</p>
+        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">49 components and 27 blocks, copied into your project as plain source. Your AI tools get the rules along with them.</p>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Square2StackIcon />npx stillo init</Button>
@@ -167,12 +168,30 @@ function LiveApp() {
     <section className="overflow-x-clip pt-28 max-sm:pt-20">
       <div className={`${wrap} text-center`}>
         <h2 className={`${bigTitle} rise mx-auto max-w-[20ch]`}>Open an order.<br />The list stays put.</h2>
-        <p className="rise mx-auto mt-4 max-w-[52ch] text-lg text-muted-foreground max-sm:text-base">This is the starter page <code className="font-mono text-[0.9em]">page-list</code>, running live. Click a card, create an order, delete it and undo.</p>
+        <p className="rise mx-auto mt-4 max-w-[52ch] text-lg text-muted-foreground max-sm:text-base">This is the block <code className="font-mono text-[0.9em]">page-list</code>, running live. Click a card, create an order, delete it and undo.</p>
         <div className="stand mt-10 overflow-hidden border border-border bg-background text-left shadow-dialog squircle-xl">
           <div className="flex h-10 items-center gap-1.5 border-b border-border bg-muted px-4" aria-hidden>{[0, 1, 2].map((dot) => <i key={dot} className="size-2.5 rounded-full bg-control/60" />)}</div>
           <div className="h-[600px] overflow-y-auto"><PageList /></div>
         </div>
       </div>
+    </section>
+  )
+}
+
+/* ---------- Blocks ---------- */
+
+const picks = { dashboard: "Dashboard", "chat-page": "Chat", inbox: "Inbox", "form-plan": "Plans", "sign-in": "Sign in" } as const
+
+function BlockShow() {
+  const [name, setName] = React.useState<keyof typeof picks>("dashboard")
+  return (
+    <section className={`${wrap} pt-28 max-sm:pt-20`}>
+      <div className="rise flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div><h2 className={bigTitle}>Whole screens, ready to change.</h2><p className="mt-4 max-w-[52ch] text-lg text-muted-foreground max-sm:text-base">27 blocks from sign-in to dashboard. Every one of them works: send a message, pick a plan, archive a mail.</p></div>
+        <Button asChild><a href="#blocks">See all blocks</a></Button>
+      </div>
+      <Segment value={name} onValueChange={(value) => setName(value as keyof typeof picks)} aria-label="Block" className="mt-8 mb-4 max-w-full overflow-x-auto [scrollbar-width:none]">{Object.entries(picks).map(([id, label]) => <SegmentItem key={id} value={id}>{label}</SegmentItem>)}</Segment>
+      <Preview key={name} name={name} className="h-[680px] shadow-dialog max-sm:h-[600px]" />
     </section>
   )
 }
@@ -304,10 +323,11 @@ export function Landing({ dark }: { dark: boolean }) {
       <Hero />
       <Compare />
       <LiveApp />
+      <BlockShow />
       <section className={`${wrap} pt-28 max-sm:pt-20`}>
         <div className="rise mb-10 grid gap-x-14 gap-y-4 lg:grid-cols-2 lg:items-end">
           <h2 className={bigTitle}>Your AI gets the rules, too.</h2>
-          <p className="max-w-[50ch] text-lg text-muted-foreground max-sm:text-base">Stillo writes 14 design rules and every component into <code className="font-mono text-[0.9em]">AGENTS.md</code>. Claude Code, Cursor and Codex read that file on their own.</p>
+          <p className="max-w-[50ch] text-lg text-muted-foreground max-sm:text-base">Stillo writes 15 design rules and every component into <code className="font-mono text-[0.9em]">AGENTS.md</code>. Claude Code, Cursor and Codex read that file on their own.</p>
         </div>
         <BuildDemo />
       </section>
@@ -326,7 +346,7 @@ export function Landing({ dark }: { dark: boolean }) {
       </section>
       <footer className="border-t border-border">
         <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-sm text-subtle-foreground`}>
-          <p className="max-w-[60ch]">MIT licensed. Built on ideas from <a className="text-foreground underline underline-offset-4" href="https://ui.shadcn.com">shadcn/ui</a> and on <a className="text-foreground underline underline-offset-4" href="https://www.radix-ui.com">Radix Primitives</a>. Not affiliated with either.</p>
+          <p className="max-w-[60ch]">MIT licensed. Built on ideas from <a className="text-foreground underline underline-offset-4" href="https://ui.shadcn.com">shadcn/ui</a> and on <a className="text-foreground underline underline-offset-4" href="https://www.radix-ui.com">Radix Primitives</a>, blocks adapted from <a className="text-foreground underline underline-offset-4" href="https://blocks.so">blocks.so</a>. Not affiliated with any of them.</p>
           <p className="flex gap-5"><a className="font-strong transition-colors hover:text-foreground" href={GITHUB}>GitHub</a><a className="font-strong transition-colors hover:text-foreground" href={NPM}>npm</a></p>
         </div>
       </footer>

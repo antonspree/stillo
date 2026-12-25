@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+New
+
+- 25 blocks: dashboard, chat, inbox, sign in, sign up, onboarding, plans, uploads, usage, search, seven dialogs and more. [See them all](https://antonspree.github.io/stillo/#blocks). Many are adapted from [blocks.so](https://blocks.so) by Ephraim Duncan.
+- 19 components: `accordion`, `callout`, `chart`, `chat`, `checklist`, `choice-card`, `collapsible`, `dropzone`, `form`, `kbd`, `notifications`, `popover`, `progress`, `prompt`, `separator`, `sidebar-parts`, `stat`, `steps` and `tile`.
+- `input`: `IconInput`, `PasswordInput` and `CopyInput`.
+- `command`: `CommandText`, `CommandFilters` and `CommandFooter`.
+- `sidebar`: `variant="inset"` lies flat and lifts the page.
+- Five colors for data, `chart-1` to `chart-5`.
+
+Changed
+
+- `add` updates files from an older version by itself when you have not edited them. An edited theme only gets the values it is missing.
+- The section in `AGENTS.md` is shorter. AI tools look up the details with `npx stillo docs <name>`.
+
 ## 0.2.0
 
 New

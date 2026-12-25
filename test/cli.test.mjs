@@ -85,3 +85,22 @@ test("registry matches the component files", () => {
   spawnSync(process.execPath, [new URL("../scripts/registry.mjs", import.meta.url).pathname])
   assert.equal(readFileSync(new URL("../registry.json", import.meta.url), "utf8"), before)
 })
+
+test("add updates untouched files of an older version and completes an edited theme", () => {
+  const p = project(), dir = "src/components/stillo"
+  p.run("init"); p.run("add", "input")
+  const old = (path) => spawnSync("git", ["show", `c306b68:components/${path}`], { cwd: new URL("..", import.meta.url).pathname, encoding: "utf8" }).stdout
+  if (!old("input.tsx")) return // A shallow clone has no history to test with.
+  writeFileSync(join(p.cwd, dir, "input.tsx"), old("input.tsx"))
+  writeFileSync(join(p.cwd, dir, "stillo.css"), old("stillo.css").replace("--brand: #2456e6", "--brand: #ff0000"))
+  const out = p.run("add", "chart", "sign-in")
+  assert.match(out.stdout, /updated +src\/components\/stillo\/input\.tsx/)
+  assert.match(p.read(`${dir}/input.tsx`), /PasswordInput/)
+  const css = p.read(`${dir}/stillo.css`)
+  assert.match(css, /--brand: #ff0000/)
+  assert.match(css, /--chart-1: #2456e6/)
+  assert.match(css, /--chart-1: #5b84f5/)
+  assert.match(css, /@keyframes stillo-unfold/)
+  p.run("add", "chart")
+  assert.equal(p.read(`${dir}/stillo.css`), css)
+})

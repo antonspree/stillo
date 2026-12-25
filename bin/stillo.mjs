@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
 import { spawnSync } from "node:child_process"
@@ -14,7 +15,7 @@ const HELP = `stillo ${version}
   npx stillo init              set up the theme and the rules for AI tools
   npx stillo add button menu   copy components into your project
   npx stillo add --all         copy everything
-  npx stillo list              show all components and starter pages
+  npx stillo list              show all components and blocks
   npx stillo docs button       show how to use one component
 
 Options
@@ -59,12 +60,34 @@ function loadConfig() {
   return existsSync(at("stillo.json")) ? JSON.parse(readFileSync(at("stillo.json"), "utf8")) : null
 }
 
+/** True for a file as an earlier version of Stillo shipped it. */
+const isOld = (target, content) => registry.history[target.split("/").pop()]?.includes(createHash("sha256").update(content.replaceAll("\r\n", "\n")).digest("hex").slice(0, 12))
+
+/** Adds what new components need to a theme that was edited. Nothing that is there changes. */
+function topUpTheme(target, report) {
+  const path = at(target)
+  if (!existsSync(path)) return
+  const own = readFileSync(path, "utf8"), ours = readFileSync(join(pkgRoot, "components/stillo.css"), "utf8")
+  const part = (open) => ours.split(`\n${open} {\n`)[1]?.split(/\n {0,2}\}\n/)[0] ?? ""
+  const missing = (open) => part(open).split("\n").filter((line) => {
+    const name = line.match(/^\s*(--[\w-]+):/)?.[1], frames = line.match(/@keyframes ([\w-]+)/)?.[1]
+    return name ? !own.includes(`${name}:`) : frames ? !own.includes(`@keyframes ${frames} `) : false
+  }).join("\n")
+  const wrap = (open, lines) => (lines ? `\n${open} {\n${lines}\n}\n` : "")
+  const utilities = [...ours.matchAll(/^@utility ([\w-]+\*?) \{\n[\s\S]*?\n\}\n/gm)].filter(([, name]) => !own.includes(`@utility ${name} `)).map(([code]) => `\n${code}`)
+  const extra = wrap(":root", missing("  :root")) + wrap('.dark, [data-theme="dark"]', missing('  .dark, [data-theme="dark"]')) + wrap("@theme inline", missing("@theme inline")) + wrap("@theme", missing("@theme")) + utilities.join("")
+  if (!extra) return
+  writeFileSync(path, `${own.trimEnd()}\n\n/* Added by stillo ${version} */${extra}`)
+  report.replaced.push(`${target} (new values at the end)`)
+}
+
 /** Writes a file, but never replaces one that was edited unless --overwrite is set. */
 function place(target, content, report) {
   const path = at(target)
   if (existsSync(path)) {
-    if (readFileSync(path, "utf8") === content) return report.same.push(target)
-    if (!options.overwrite) return report.kept.push(target)
+    const now = readFileSync(path, "utf8")
+    if (now === content) return report.same.push(target)
+    if (!options.overwrite && !isOld(target, now)) return report.kept.push(target)
     report.replaced.push(target)
   } else report.added.push(target)
   mkdirSync(dirname(path), { recursive: true })
@@ -93,8 +116,8 @@ function install(packages) {
 const START = "<!-- stillo:start -->", END = "<!-- stillo:end -->"
 
 function writeRules(dir) {
-  const rows = (type) => Object.entries(registry.items).filter(([, item]) => item.type === type).map(([name, item]) => `- \`${name}\` (${item.exports.join(", ")}): ${item.about} ${item.use}`)
-  const section = [START, readFileSync(join(pkgRoot, "rules.md"), "utf8").trim().replaceAll("{dir}", dir), "", "### Components", "", ...rows("component"), "", "### Starter pages", "", ...rows("block"), END].join("\n")
+  const rows = (type) => Object.entries(registry.items).filter(([, item]) => item.type === type).map(([name, item]) => type === "block" ? `- \`${name}\`: ${item.about}` : `- \`${name}\` (${item.exports.join(", ")}): ${item.about}`)
+  const section = [START, readFileSync(join(pkgRoot, "rules.md"), "utf8").trim().replaceAll("{dir}", dir), "", "### Components", "", ...rows("component"), "", "### Blocks", "", ...rows("block"), END].join("\n")
   const update = (file) => {
     const old = existsSync(at(file)) ? readFileSync(at(file), "utf8") : ""
     const from = old.indexOf(START), to = old.indexOf(END)
@@ -108,7 +131,7 @@ function writeRules(dir) {
 
 function report(result) {
   for (const file of result.added) console.log(`  added     ${file}`)
-  for (const file of result.replaced) console.log(`  replaced  ${file}`)
+  for (const file of result.replaced) console.log(`  updated   ${file}`)
   if (result.same.length) console.log(dim(`  unchanged ${result.same.length} file${result.same.length > 1 ? "s" : ""}`))
   if (result.kept.length) {
     console.log("\nKept because you changed them:")
@@ -172,6 +195,12 @@ function add() {
     queue.push(...registry.items[name].needs)
   }
   const result = empty()
+  // The theme and cn.ts belong to every component. Edited ones stay and only get what is missing.
+  for (const file of ["stillo.css", "cn.ts"]) {
+    const target = `${config.dir}/${file}`
+    if (!existsSync(at(target)) || options.overwrite || isOld(target, readFileSync(at(target), "utf8"))) place(target, readFileSync(join(pkgRoot, "components", file), "utf8"), result)
+  }
+  topUpTheme(`${config.dir}/stillo.css`, result)
   const packages = new Set(registry.base)
   for (const name of [...wanted].sort()) {
     const item = registry.items[name]
@@ -185,9 +214,9 @@ function add() {
 }
 
 function list() {
-  for (const [type, title] of [["component", "Components"], ["block", "Starter pages"]]) {
+  for (const [type, title] of [["component", "Components"], ["block", "Blocks"]]) {
     console.log(`\n${bold(title)}`)
-    for (const [name, item] of Object.entries(registry.items)) if (item.type === type) console.log(`  ${name.padEnd(15)} ${dim(item.about)}`)
+    for (const [name, item] of Object.entries(registry.items)) if (item.type === type) console.log(`  ${name.padEnd(17)} ${dim(item.about)}`)
   }
 }
 

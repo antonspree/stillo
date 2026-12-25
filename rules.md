@@ -5,8 +5,8 @@ This project uses Stillo. The components are in `{dir}` and belong to this proje
 ### Before you build
 
 1. Look for a component below. If its file is missing in `{dir}`, run `npx stillo add <name>`.
-2. Run `npx stillo docs <name>` for usage and an example.
-3. Start new screens from `page-list` or `page-settings`.
+2. Run `npx stillo docs <name>` before you use it. It shows when to use it, what to avoid and an example.
+3. Look at the blocks before you build a screen: sign in, dashboard, chat, inbox, forms, dialogs. Take the closest one and replace the sample data. Every other screen starts from `page-list` or `page-settings`.
 4. Only build something new when nothing fits, and say why.
 
 ### Rules
@@ -18,6 +18,7 @@ This project uses Stillo. The components are in `{dir}` and belong to this proje
 - Use theme classes only (`bg-card`, `border-border`, `text-title`, `squircle-lg`). No hex values, no `bg-gray-100`.
 - Settings change in place: a row shows the current value and opens a menu right there.
 - Content sits in `Page` (800px). Use `wide` (960px) only for tables or a side column.
+- `chart-1` to `chart-5` are for data only, in this order and always with a name next to them. A number that changed needs the period it is compared with.
 - Every view has four states: loaded, empty (`EmptyState`), loading (`Skeleton`) and error.
 - Every input sits in `Field` with a visible label. An error says what is wrong and how to fix it.
 - Buttons name the result ("Send invoice"). The toast repeats the words ("Invoice sent").

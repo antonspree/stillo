@@ -62,12 +62,16 @@ css = f'''/* Stillo theme. Change the look of every component here. */
   --animate-fade: stillo-fade 200ms ease-out;
   --animate-leave: stillo-leave 120ms ease-in forwards;
   --animate-shimmer: stillo-shimmer 1.6s linear infinite;
+  --animate-unfold: stillo-unfold 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  --animate-fold: stillo-fold 160ms ease-in;
   @keyframes stillo-pop {{ from {{ opacity: 0; transform: translateY(-4px) scale(0.98); }} }}
   @keyframes stillo-rise {{ from {{ opacity: 0; transform: translateY(10px); }} }}
   @keyframes stillo-slide {{ from {{ opacity: 0; transform: translateX(24px); }} }}
   @keyframes stillo-sheet {{ from {{ opacity: 0; transform: translateY(40px); }} }}
   @keyframes stillo-fade {{ from {{ opacity: 0; }} }}
   @keyframes stillo-leave {{ to {{ opacity: 0; }} }}
+  @keyframes stillo-unfold {{ from {{ opacity: 0; height: 0; }} to {{ height: var(--radix-collapsible-content-height); }} }}
+  @keyframes stillo-fold {{ from {{ height: var(--radix-collapsible-content-height); }} to {{ opacity: 0; height: 0; }} }}
   @keyframes stillo-shimmer {{ from {{ background-position: 100% 0; }} to {{ background-position: -50% 0; }} }}
 }}
 
@@ -95,7 +99,7 @@ css = f'''/* Stillo theme. Change the look of every component here. */
   :root {{
     --default-transition-duration: 0ms;
     --animate-pop: none; --animate-rise: none; --animate-slide: none; --animate-sheet: none;
-    --animate-fade: none; --animate-leave: none; --animate-shimmer: none;
+    --animate-fade: none; --animate-leave: none; --animate-shimmer: none; --animate-unfold: none; --animate-fold: none;
   }}
 }}
 '''

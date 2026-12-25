@@ -22,9 +22,9 @@ type CommandDialogProps = {
   shortcut?: boolean
   className?: string
   children: React.ReactNode
-}
+} & Pick<React.ComponentProps<typeof Primitive>, "shouldFilter" | "filter" | "loop" | "value" | "onValueChange">
 
-function CommandDialog({ open, onOpenChange, title = "Search", shortcut = true, className, children }: CommandDialogProps) {
+function CommandDialog({ open, onOpenChange, title = "Search", shortcut = true, className, children, ...command }: CommandDialogProps) {
   React.useEffect(() => {
     if (!shortcut) return
     const press = (event: KeyboardEvent) => {
@@ -47,18 +47,20 @@ function CommandDialog({ open, onOpenChange, title = "Search", shortcut = true, 
           )}
         >
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          <Command label={title}>{children}</Command>
+          <Command label={title} {...command}>{children}</Command>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
   )
 }
 
-function CommandInput({ className, ...props }: React.ComponentProps<typeof Primitive.Input>) {
+/** end sits on the right, for example a Kbd with "Esc" or a button. */
+function CommandInput({ className, end, ...props }: React.ComponentProps<typeof Primitive.Input> & { end?: React.ReactNode }) {
   return (
     <label className="flex h-14 shrink-0 items-center gap-3 border-b border-border px-[18px] text-subtle-foreground">
       <MagnifyingGlassIcon className="size-5 shrink-0" />
       <Primitive.Input data-slot="command-input" className={cn("min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-subtle-foreground", className)} {...props} />
+      {end}
     </label>
   )
 }
@@ -93,6 +95,37 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
   return <kbd data-slot="command-shortcut" className={cn("ml-auto font-sans text-xs font-medium text-subtle-foreground", className)} {...props} />
 }
 
+/** Title and second line of a CommandItem. Marks what people searched for. */
+function CommandText({ description, query, children }: { children: string; description?: string; query?: string }) {
+  const mark = (text: string) => {
+    const word = query?.trim()
+    const at = word ? text.toLowerCase().indexOf(word.toLowerCase()) : -1
+    return at < 0 || !word ? text : <>{text.slice(0, at)}<mark className="rounded-[3px] bg-brand-subtle text-brand">{text.slice(at, at + word.length)}</mark>{text.slice(at + word.length)}</>
+  }
+  return (
+    <span className="min-w-0 flex-1 py-1.5">
+      <span className="block truncate">{mark(children)}</span>
+      {description ? <span className="block truncate text-sm text-subtle-foreground">{mark(description)}</span> : null}
+    </span>
+  )
+}
+
+/** Narrows the results to one kind. */
+function CommandFilters({ options, value, onValueChange, label = "Show", className }: { options: { value: string; label: string }[]; value: string; onValueChange: (value: string) => void; label?: string; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={cn("flex shrink-0 gap-1 overflow-x-auto border-b border-border px-3 py-2 [scrollbar-width:none]", className)}>
+      {options.map((option) => (
+        <button key={option.value} type="button" aria-pressed={value === option.value} onMouseDown={(event) => event.preventDefault()} onClick={() => onValueChange(option.value)} className="h-7 shrink-0 rounded-full px-2.5 text-sm font-strong text-subtle-foreground outline-ring transition-colors hover:text-foreground focus-visible:outline-2 aria-pressed:bg-accent aria-pressed:text-foreground">{option.label}</button>
+      ))}
+    </div>
+  )
+}
+
+/** A quiet line below the results, for example with the keys that work here. */
+function CommandFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="command-footer" className={cn("flex h-11 shrink-0 items-center gap-4 border-t border-border bg-muted px-4 text-caption text-subtle-foreground [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.5", className)} {...props} />
+}
+
 const noStore = () => () => {}
 
 /** The quiet search field for a Sidebar or a Topbar. It opens a CommandDialog. */
@@ -113,4 +146,4 @@ function CommandTrigger({ className, children = "Search", ...props }: React.Comp
   )
 }
 
-export { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut, CommandTrigger }
+export { Command, CommandDialog, CommandEmpty, CommandFilters, CommandFooter, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut, CommandText, CommandTrigger }

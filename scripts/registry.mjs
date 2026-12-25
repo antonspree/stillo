@@ -17,5 +17,5 @@ for (const dir of ["components", "blocks"]) {
   }
 }
 for (const name in guide) if (!out[name]) throw new Error(`Guide text without component: ${name}`)
-writeFileSync(new URL("registry.json", root), JSON.stringify({ base: ["clsx", "tailwind-merge", "@fontsource-variable/geist"], versions: deps, items: out }, null, 2) + "\n")
+writeFileSync(new URL("registry.json", root), JSON.stringify({ base: ["clsx", "tailwind-merge", "@fontsource-variable/geist"], versions: deps, items: out, history: JSON.parse(readFileSync(new URL("scripts/history.json", root))) }, null, 2) + "\n")
 console.log(Object.keys(out).length, "items")

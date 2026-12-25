@@ -73,14 +73,20 @@ function SidebarProvider({ defaultOpen = true, open: openProp, onOpenChange, rem
   )
   return (
     <SidebarContext.Provider value={value}>
-      <div data-slot="sidebar-wrapper" className={cn("flex min-h-(--sidebar-height,100svh) w-full bg-background", className)} {...props} />
+      <div data-slot="sidebar-wrapper" className={cn("group/wrapper flex min-h-(--sidebar-height,100svh) w-full bg-background has-data-[variant=inset]:bg-[color-mix(in_oklab,var(--background),var(--foreground)_4%)]", className)} {...props} />
     </SidebarContext.Provider>
   )
 }
 
 const surface = "flex h-full w-full flex-col rounded-[26px] px-2.5 py-3 glass"
 
-function Sidebar({ side = "left", className, children, "aria-label": label = "Sidebar", ...props }: React.ComponentProps<"aside"> & { side?: "left" | "right" }) {
+type SidebarProps = React.ComponentProps<"aside"> & {
+  side?: "left" | "right"
+  /** floating is a glass tile above the page. inset lies flat and lifts the page instead. */
+  variant?: "floating" | "inset"
+}
+
+function Sidebar({ side = "left", variant = "floating", className, children, "aria-label": label = "Sidebar", ...props }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   if (isMobile) {
     return (
@@ -104,6 +110,7 @@ function Sidebar({ side = "left", className, children, "aria-label": label = "Si
     <aside
       data-slot="sidebar"
       data-state-sidebar={state}
+      data-variant={variant}
       aria-label={label}
       className={cn(
         "group/sidebar sticky top-0 z-30 h-(--sidebar-height,100svh) w-[264px] shrink-0 py-3 transition-[width] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1)] data-[state-sidebar=collapsed]:w-[76px] motion-reduce:transition-none",
@@ -112,7 +119,7 @@ function Sidebar({ side = "left", className, children, "aria-label": label = "Si
       )}
       {...props}
     >
-      <div className={surface}>{children}</div>
+      <div className={variant === "inset" ? "flex h-full w-full flex-col px-2.5" : surface}>{children}</div>
     </aside>
   )
 }
@@ -242,7 +249,7 @@ function SidebarTrigger({ className, "aria-label": label = "Open menu", ...props
 
 /** The page next to the sidebar. */
 function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-inset" className={cn("min-w-0 flex-1", className)} {...props} />
+  return <div data-slot="sidebar-inset" className={cn("min-w-0 flex-1 group-has-data-[variant=inset]/wrapper:m-2 group-has-data-[variant=inset]/wrapper:rounded-[20px] group-has-data-[variant=inset]/wrapper:bg-background group-has-data-[variant=inset]/wrapper:shadow-[var(--elevation-raised),0_0_0_1px_var(--border)] group-has-data-[variant=inset]/wrapper:[corner-shape:squircle]", className)} {...props} />
 }
 
 export { Sidebar, SidebarCollapse, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarLabel, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarUser, useSidebar }

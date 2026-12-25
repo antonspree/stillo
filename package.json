@@ -1,7 +1,7 @@
 {
   "name": "stillo",
-  "version": "0.2.0",
-  "description": "Quiet React components you own: table, sidebar, topbar, dock and everything around them. With design rules for AI tools.",
+  "version": "0.3.0",
+  "description": "Quiet React components and blocks you own: dashboard, chat, sign in, table, sidebar and everything around them. With design rules for AI tools.",
   "license": "MIT",
   "author": "Anton Spreemann",
   "homepage": "https://antonspree.github.io/stillo/",
@@ -40,11 +40,16 @@
     "data-table",
     "sidebar",
     "dock",
+    "blocks",
+    "dashboard",
+    "charts",
+    "chat",
+    "file-upload",
     "heroicons"
   ],
   "scripts": {
     "theme": "python3 scripts/theme.py",
-    "registry": "node scripts/registry.mjs",
+    "registry": "node scripts/history.mjs && node scripts/registry.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.mjs\"",
     "site": "vite site",
