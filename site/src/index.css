@@ -1,2 +1,22 @@
 @import "tailwindcss" source("../..");
 @import "../../components/stillo.css";
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.word { display: inline-block; animation: surface 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes surface { from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); } }
+
+/* The app window lies back and stands up while you scroll. */
+@supports (animation-timeline: view()) {
+  .stand { animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; transform-origin: 50% 100%; }
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+}
+@keyframes stand { from { transform: perspective(1400px) rotateX(24deg) scale(0.9); } }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+.caret { animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .word, .stand, .rise, .caret { animation: none; }
+}
