@@ -6,10 +6,10 @@
   ],
   "versions": {
     "@fontsource-variable/geist": "^5.3.1",
+    "@heroicons/react": "^2.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "lucide-react": "^1.96.0",
     "radix-ui": "^1.9.1",
     "react-day-picker": "^10.0.3",
     "sonner": "^2.0.8",
@@ -45,7 +45,7 @@
       "about": "Shows a state as a word with color.",
       "use": "Add an icon for success, warning and destructive. Neutral is for drafts and counts.",
       "avoid": "Color without a word. A badge as a button.",
-      "example": "<Badge variant=\"success\"><Check />Confirmed</Badge>"
+      "example": "<Badge variant=\"success\"><CheckIcon />Confirmed</Badge>"
     },
     "button": {
       "type": "component",
@@ -61,7 +61,7 @@
       "about": "Triggers an action.",
       "use": "Exactly one primary per view, everything else is secondary (default) or ghost. Sizes: md by default, sm next to titles and in cards, lg to finish a form. Use asChild for links.",
       "avoid": "Two primary buttons side by side. Labels like OK or Submit.",
-      "example": "<Button variant=\"primary\">Send invoice</Button>\n<Button size=\"sm\"><Copy />Copy link</Button>\n<Button size=\"icon-sm\" aria-label=\"Search\"><Search /></Button>"
+      "example": "<Button variant=\"primary\">Send invoice</Button>\n<Button size=\"sm\"><Square2StackIcon />Copy link</Button>\n<Button size=\"icon-sm\" aria-label=\"Search\"><MagnifyingGlassIcon /></Button>"
     },
     "card": {
       "type": "component",
@@ -84,7 +84,7 @@
       "needs": [],
       "packages": [
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Checkbox",
@@ -108,7 +108,7 @@
       "packages": [
         "cmdk",
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Combobox"
@@ -117,6 +117,34 @@
       "use": "From about ten options, for example people, countries or time zones.",
       "avoid": "Short lists. Use Select there.",
       "example": "<Combobox options={[{ value: \"mara\", label: \"Mara Vogt\" }]} value={person} onValueChange={setPerson} />"
+    },
+    "command": {
+      "type": "component",
+      "file": "components/command.tsx",
+      "needs": [
+        "dialog"
+      ],
+      "packages": [
+        "cmdk",
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Command",
+        "CommandDialog",
+        "CommandEmpty",
+        "CommandGroup",
+        "CommandInput",
+        "CommandItem",
+        "CommandList",
+        "CommandSeparator",
+        "CommandShortcut",
+        "CommandTrigger"
+      ],
+      "about": "Search that jumps anywhere, opened with ⌘K.",
+      "use": "CommandTrigger is the quiet search field for Sidebar and Topbar, CommandDialog holds the list. Items take an outline icon. onSelect goes there and closes the dialog.",
+      "avoid": "Two dialogs with the same shortcut on one page. A filter for a single list, use an Input there.",
+      "example": "const [open, setOpen] = React.useState(false)\n<CommandTrigger onClick={() => setOpen(true)} />\n<CommandDialog open={open} onOpenChange={setOpen}>\n  <CommandInput placeholder=\"Where to?\" />\n  <CommandList>\n    <CommandEmpty>Nothing here by that name. Try a customer.</CommandEmpty>\n    <CommandItem onSelect={() => go(\"/orders\")}><ClipboardDocumentListIcon />Orders</CommandItem>\n  </CommandList>\n</CommandDialog>"
     },
     "confirm": {
       "type": "component",
@@ -136,6 +164,71 @@
       "avoid": "Asking before harmless actions. Offer Undo in a toast instead.",
       "example": "<Confirm\n  trigger={<Button>Delete</Button>}\n  title=\"Delete this order?\"\n  description=\"This cannot be undone.\"\n  confirmLabel=\"Delete order\"\n  destructive\n  onConfirm={remove}\n/>"
     },
+    "data-table-engine": {
+      "type": "component",
+      "file": "components/data-table-engine.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [],
+      "about": "Part of data-table: columns, filters, sorting, formats and the CSV export, without interface.",
+      "use": "Comes with data-table. Use filterRows and sortRows to do the same on a server.",
+      "avoid": "Importing it for a simple list.",
+      "example": "import { filterRows, sortRows } from \"./data-table-engine\""
+    },
+    "data-table-tools": {
+      "type": "component",
+      "file": "components/data-table-tools.tsx",
+      "needs": [
+        "badge",
+        "button",
+        "choice",
+        "data-table-engine",
+        "input",
+        "menu",
+        "segment"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "FilterChips",
+        "FilterMenu",
+        "HeaderFilter",
+        "ViewMenu"
+      ],
+      "about": "Part of data-table: filter forms, chips and the view menu.",
+      "use": "Comes with data-table.",
+      "avoid": "Using it on its own.",
+      "example": "import { DataTable } from \"./data-table\""
+    },
+    "data-table": {
+      "type": "component",
+      "file": "components/data-table.tsx",
+      "needs": [
+        "avatar",
+        "badge",
+        "button",
+        "choice",
+        "data-table-engine",
+        "data-table-tools",
+        "empty-state",
+        "glide",
+        "input",
+        "menu",
+        "skeleton"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "DataTable"
+      ],
+      "about": "The table for real data: search, filters, sorting, columns, selection, groups, totals and editing, each of them optional.",
+      "use": "Describe columns with id, label and type, the type decides format, filter and alignment. Turn features on with props. sub adds a second line, pin keeps a column in view, total sums it up. remember keeps the view. For very large data pass manual with rowCount and onStateChange. On phones rows become cards.",
+      "avoid": "Turning everything on because it is there. Fewer than ten simple rows, use Table or List there.",
+      "example": "const columns: DataTableColumn<Order>[] = [\n  { id: \"customer\", label: \"Customer\", type: \"person\", sub: (order) => order.email, pin: \"left\" },\n  { id: \"status\", label: \"Status\", type: \"status\", tones: { Waiting: \"warning\", Confirmed: \"success\" } },\n  { id: \"amount\", label: \"Amount\", type: \"currency\", total: \"sum\" },\n  { id: \"date\", label: \"Date\", type: \"date\" },\n]\n<DataTable\n  data={orders}\n  columns={columns}\n  title=\"Orders\"\n  selectable\n  bulkActions={[{ label: \"Archive\", icon: <ArchiveBoxIcon />, onSelect: archive }]}\n  onRowClick={openOrder}\n  exportName=\"orders\"\n/>"
+    },
     "date-picker": {
       "type": "component",
       "file": "components/date-picker.tsx",
@@ -145,7 +238,7 @@
       ],
       "packages": [
         "radix-ui",
-        "lucide-react",
+        "@heroicons/react",
         "react-day-picker"
       ],
       "exports": [
@@ -165,7 +258,7 @@
       ],
       "packages": [
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Dialog",
@@ -180,6 +273,28 @@
       "avoid": "Showing the details of an object. Use SidePanel there.",
       "example": "<Dialog>\n  <DialogTrigger asChild><Button>Add note</Button></DialogTrigger>\n  <DialogContent title=\"Add note\">\n    <DialogBody>...</DialogBody>\n    <DialogFooter><Button variant=\"primary\">Save</Button></DialogFooter>\n  </DialogContent>\n</Dialog>"
     },
+    "dock": {
+      "type": "component",
+      "file": "components/dock.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Dock",
+        "DockItem",
+        "DockSeparator",
+        "DockDocument",
+        "DockSettings"
+      ],
+      "about": "A dock like on the Mac: the main areas and open documents of an app, always within reach.",
+      "use": "For apps with three to seven areas where the content should fill the window. Outline icons (24px) for areas, DockDocument for things that are open, DockSettings last. Give the page pb-32 so nothing ends behind the dock. On phones hide documents with className=\"max-sm:hidden\".",
+      "avoid": "A dock next to a sidebar with the same links. More than ten items.",
+      "example": "<Dock aria-label=\"Main\" remember=\"dock\">\n  <DockItem label=\"Orders\" active href=\"/orders\"><ClipboardDocumentListIcon /></DockItem>\n  <DockItem label=\"Inbox\" badge={3} href=\"/inbox\"><InboxIcon /></DockItem>\n  <DockSeparator />\n  <DockItem label=\"Invoice 114\" href=\"/invoices/114\"><DockDocument tone=\"success\" /></DockItem>\n  <DockSeparator />\n  <DockSettings />\n</Dock>"
+    },
     "empty-state": {
       "type": "component",
       "file": "components/empty-state.tsx",
@@ -191,14 +306,14 @@
       "about": "Explains an empty view and offers the next step.",
       "use": "One sentence on what is missing, one on what to do, one button.",
       "avoid": "“No data”. Jokes.",
-      "example": "<EmptyState icon={<Calendar />} title=\"No orders yet\" description=\"Create the first one.\" action={<Button variant=\"primary\">Create order</Button>} />"
+      "example": "<EmptyState icon={<CalendarIcon />} title=\"No orders yet\" description=\"Create the first one.\" action={<Button variant=\"primary\">Create order</Button>} />"
     },
     "field": {
       "type": "component",
       "file": "components/field.tsx",
       "needs": [],
       "packages": [
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Field"
@@ -207,6 +322,19 @@
       "use": "Wraps exactly one control and connects id and aria attributes. error says what is wrong and how to fix it.",
       "avoid": "A placeholder instead of a label.",
       "example": "<Field label=\"Email\" error=\"The ending is missing, for example “.com”.\">\n  <Input type=\"email\" />\n</Field>"
+    },
+    "glide": {
+      "type": "component",
+      "file": "components/glide.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Glide"
+      ],
+      "about": "The bright tile that glides behind the current link.",
+      "use": "Already inside Sidebar and Topbar. For your own navigation put it first in a relative container, it follows aria-current=\"page\".",
+      "avoid": "Content that is not navigation.",
+      "example": "<nav className=\"relative flex\">\n  <Glide />\n  <a href=\"/orders\" aria-current=\"page\" className=\"relative px-3 py-2\">Orders</a>\n</nav>"
     },
     "input": {
       "type": "component",
@@ -228,7 +356,7 @@
       "file": "components/list.tsx",
       "needs": [],
       "packages": [
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "List",
@@ -238,7 +366,7 @@
       "about": "Rows in one shared card.",
       "use": "ListButton shows the current value and opens a Menu right there. ListRow holds its own control, for example a Switch.",
       "avoid": "A separate page for a single setting.",
-      "example": "<List>\n  <Menu>\n    <MenuTrigger asChild><ListButton icon={<Inbox />} value=\"Email\">New requests</ListButton></MenuTrigger>\n    <MenuContent align=\"end\">...</MenuContent>\n  </Menu>\n</List>"
+      "example": "<List>\n  <Menu>\n    <MenuTrigger asChild><ListButton icon={<InboxIcon />} value=\"Email\">New requests</ListButton></MenuTrigger>\n    <MenuContent align=\"end\">...</MenuContent>\n  </Menu>\n</List>"
     },
     "menu": {
       "type": "component",
@@ -246,7 +374,7 @@
       "needs": [],
       "packages": [
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Menu",
@@ -263,7 +391,7 @@
       "about": "Dropdown for actions and quick settings.",
       "use": "Destructive actions come last, after a separator. MenuCheckboxItem keeps the menu open.",
       "avoid": "A menu inside a menu. Descriptions on options that are clear anyway.",
-      "example": "<Menu>\n  <MenuTrigger asChild><Button size=\"sm\">Actions<ChevronDown /></Button></MenuTrigger>\n  <MenuContent>\n    <MenuItem icon={<Copy />}>Duplicate</MenuItem>\n    <MenuSeparator />\n    <MenuItem icon={<Trash2 />} destructive>Delete</MenuItem>\n  </MenuContent>\n</Menu>"
+      "example": "<Menu>\n  <MenuTrigger asChild><Button size=\"sm\">Actions<ChevronDownIcon /></Button></MenuTrigger>\n  <MenuContent>\n    <MenuItem icon={<Square2StackIcon />}>Duplicate</MenuItem>\n    <MenuSeparator />\n    <MenuItem icon={<TrashIcon />} destructive>Delete</MenuItem>\n  </MenuContent>\n</Menu>"
     },
     "page": {
       "type": "component",
@@ -280,7 +408,7 @@
       "about": "The frame of every view: AppNav, Page, PageHeader and Section.",
       "use": "Page is 800px wide, wide makes it 960px for tables. The title is on the left, segment and main action on the right. AppNavLink takes asChild for router links.",
       "avoid": "More than five links in AppNav. More than one PageHeader.",
-      "example": "<AppNav brand=\"Studio\">\n  <AppNavLink href=\"/orders\" active icon={<Calendar />}>Orders</AppNavLink>\n</AppNav>\n<Page>\n  <PageHeader title=\"Orders\" actions={<Button variant=\"primary\" size=\"sm\">New</Button>} />\n</Page>"
+      "example": "<AppNav brand=\"Studio\">\n  <AppNavLink href=\"/orders\" active icon={<CalendarIcon />}>Orders</AppNavLink>\n</AppNav>\n<Page>\n  <PageHeader title=\"Orders\" actions={<Button variant=\"primary\" size=\"sm\">New</Button>} />\n</Page>"
     },
     "segment": {
       "type": "component",
@@ -307,7 +435,7 @@
       ],
       "packages": [
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "Select",
@@ -332,7 +460,7 @@
       ],
       "packages": [
         "radix-ui",
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "SidePanel",
@@ -345,6 +473,42 @@
       "use": "The default when someone clicks a card or a table row. Becomes a bottom sheet on phones.",
       "avoid": "Forms with several steps.",
       "example": "<SidePanel open={open} onOpenChange={setOpen}>\n  <SidePanelContent title=\"Café Linde\" actions={<Button size=\"sm\">Copy link</Button>}>\n    <SidePanelSection title=\"Notes\">...</SidePanelSection>\n  </SidePanelContent>\n</SidePanel>"
+    },
+    "sidebar": {
+      "type": "component",
+      "file": "components/sidebar.tsx",
+      "needs": [
+        "button",
+        "dialog",
+        "glide",
+        "tooltip"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Sidebar",
+        "SidebarCollapse",
+        "SidebarContent",
+        "SidebarFooter",
+        "SidebarGroup",
+        "SidebarGroupLabel",
+        "SidebarHeader",
+        "SidebarInset",
+        "SidebarLabel",
+        "SidebarMenu",
+        "SidebarMenuBadge",
+        "SidebarMenuButton",
+        "SidebarMenuItem",
+        "SidebarProvider",
+        "SidebarTrigger",
+        "SidebarUser"
+      ],
+      "about": "Floating navigation at the side that folds to a slim bar with icons.",
+      "use": "For apps with many areas or long sessions. Same parts as in shadcn/ui: SidebarProvider holds Sidebar and SidebarInset. Icons are outline icons. Set tooltip on every button, it shows while folded. SidebarTrigger opens it on phones. ⌘B folds it, remember keeps the state.",
+      "avoid": "A Topbar or a Dock with the same links next to it. More than three groups.",
+      "example": "<SidebarProvider remember=\"sidebar\">\n  <Sidebar>\n    <SidebarHeader><Logo /><SidebarLabel>Studio</SidebarLabel></SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton asChild isActive tooltip=\"Orders\"><a href=\"/orders\"><ClipboardDocumentListIcon /><span>Orders</span></a></SidebarMenuButton>\n            <SidebarMenuBadge>3</SidebarMenuBadge>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n    <SidebarFooter><SidebarCollapse /></SidebarFooter>\n  </Sidebar>\n  <SidebarInset><SidebarTrigger /><Page>...</Page></SidebarInset>\n</SidebarProvider>"
     },
     "skeleton": {
       "type": "component",
@@ -412,7 +576,7 @@
       "file": "components/toast.tsx",
       "needs": [],
       "packages": [
-        "lucide-react",
+        "@heroicons/react",
         "sonner"
       ],
       "exports": [
@@ -423,6 +587,41 @@
       "use": "Put Toaster once at the root. Use the same words as the button and offer Undo where possible.",
       "avoid": "Errors that need an action. They belong next to the field.",
       "example": "toast.success(\"Order deleted\", { action: { label: \"Undo\", onClick: restore } })"
+    },
+    "tooltip": {
+      "type": "component",
+      "file": "components/tooltip.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "Tooltip",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipTrigger"
+      ],
+      "about": "Names an icon on hover and focus.",
+      "use": "For buttons that only show an icon. One or two words.",
+      "avoid": "Anything people need to read. Touch screens do not show it.",
+      "example": "<Tooltip>\n  <TooltipTrigger asChild><Button size=\"icon\" aria-label=\"Search\"><MagnifyingGlassIcon /></Button></TooltipTrigger>\n  <TooltipContent>Search</TooltipContent>\n</Tooltip>"
+    },
+    "topbar": {
+      "type": "component",
+      "file": "components/topbar.tsx",
+      "needs": [
+        "glide"
+      ],
+      "packages": [],
+      "exports": [
+        "Topbar",
+        "TopbarLabel",
+        "TopbarLink"
+      ],
+      "about": "Floating navigation at the top with brand, areas and search.",
+      "use": "For apps with three to six areas and wide content. Narrow windows keep only the icons. Give each TopbarLink an outline icon.",
+      "avoid": "More than six areas, use Sidebar there. Buttons that belong to a single page.",
+      "example": "<Topbar brand={<><Logo /><TopbarLabel>Studio</TopbarLabel></>} actions={<><CommandTrigger onClick={() => setOpen(true)} /><Avatar name=\"Mara Vogt\" /></>}>\n  <TopbarLink href=\"/orders\" active icon={<ClipboardDocumentListIcon />}>Orders</TopbarLink>\n  <TopbarLink href=\"/inbox\" badge={3} icon={<InboxIcon />}>Inbox</TopbarLink>\n</Topbar>"
     },
     "page-list": {
       "type": "block",
@@ -446,7 +645,7 @@
         "toast"
       ],
       "packages": [
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "PageList"
@@ -472,7 +671,7 @@
         "toast"
       ],
       "packages": [
-        "lucide-react"
+        "@heroicons/react"
       ],
       "exports": [
         "PageSettings"

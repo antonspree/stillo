@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Checkbox as CheckboxPrimitive, RadioGroup as RadioPrimitive, Switch as SwitchPrimitive } from "radix-ui"
-import { Check } from "lucide-react"
+import { CheckIcon, MinusIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 
@@ -37,13 +37,14 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     <CheckboxPrimitive.Root
       className={cn(
         boxStyles,
-        "grid place-items-center rounded-[5px] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground aria-invalid:border-destructive",
+        "grid place-items-center rounded-[5px] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground aria-invalid:border-destructive",
         className
       )}
       {...props}
     >
-      <CheckboxPrimitive.Indicator>
-        <Check className="size-3" strokeWidth={3.5} />
+      <CheckboxPrimitive.Indicator className="group/mark">
+        <CheckIcon className="size-3.5 group-data-[state=indeterminate]/mark:hidden" />
+        <MinusIcon className="hidden size-3.5 group-data-[state=indeterminate]/mark:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

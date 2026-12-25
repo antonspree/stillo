@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CircleAlert } from "lucide-react"
+import { ExclamationCircleIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 
@@ -35,7 +35,7 @@ function Field({ label, hint, error, children, className, ...props }: FieldProps
           id={`${id}-message`}
           className={cn("flex gap-1.5 text-caption font-normal text-subtle-foreground", error && "text-destructive")}
         >
-          {error ? <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden /> : null}
+          {error ? <ExclamationCircleIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden /> : null}
           <span>{message}</span>
         </p>
       ) : null}

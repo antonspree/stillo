@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Dialog as Primitive } from "radix-ui"
-import { X } from "lucide-react"
+import { XMarkIcon } from "@heroicons/react/16/solid"
 
 import { Button } from "./button"
 import { cn } from "./cn"
@@ -36,7 +36,7 @@ function DialogContent({ className, title, description, closeLabel = "Close", ch
           <Primitive.Title className="font-semibold">{title}</Primitive.Title>
           <Primitive.Close asChild>
             <Button size="icon-sm" aria-label={closeLabel}>
-              <X />
+              <XMarkIcon />
             </Button>
           </Primitive.Close>
         </header>

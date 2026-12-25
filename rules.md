@@ -21,6 +21,7 @@ This project uses Stillo. The components are in `{dir}` and belong to this proje
 - Every view has four states: loaded, empty (`EmptyState`), loading (`Skeleton`) and error.
 - Every input sits in `Field` with a visible label. An error says what is wrong and how to fix it.
 - Buttons name the result ("Send invoice"). The toast repeats the words ("Invoice sent").
-- Icons come from `lucide-react` at 16px. A button with only an icon needs `aria-label`.
+- Pick one navigation: `Topbar` for three to six areas, `Sidebar` for many, `Dock` when the content should fill the window. `CommandDialog` goes with each of them.
+- Icons are Heroicons only: `@heroicons/react/16/solid` at 16px in buttons, menus and badges, `@heroicons/react/24/outline` from 20px up. A button with only an icon needs `aria-label`.
 - Change the look in `{dir}/stillo.css`, not in single components.
 - Check each view in light and dark, at 390px and 1280px.

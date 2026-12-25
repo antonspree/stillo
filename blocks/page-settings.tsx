@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Clock, Inbox, Lock, Receipt, Trash2 } from "lucide-react"
+import { ClockIcon, DocumentTextIcon, InboxIcon, LockClosedIcon } from "@heroicons/react/16/solid"
+import { TrashIcon as TrashOutline } from "@heroicons/react/24/outline"
 
 import { Button } from "./button"
 import { Switch } from "./choice"
@@ -55,15 +56,15 @@ export function PageSettings() {
 
       <Section title="Notifications" description="Choose how you hear about new events.">
         <List>
-          <ChannelRow icon={<Inbox />} label="New requests" initial={["Email", "Push"]} />
-          <ChannelRow icon={<Clock />} label="Reminders" initial={["Push"]} />
-          <ChannelRow icon={<Receipt />} label="Payments" initial={["Email"]} />
+          <ChannelRow icon={<InboxIcon />} label="New requests" initial={["Email", "Push"]} />
+          <ChannelRow icon={<ClockIcon />} label="Reminders" initial={["Push"]} />
+          <ChannelRow icon={<DocumentTextIcon />} label="Payments" initial={["Email"]} />
         </List>
       </Section>
 
       <Section title="Security">
         <List>
-          <ListRow icon={<Lock />} description="Asks for a code when you sign in on a new device." action={<Switch aria-label="Two-step sign-in" defaultChecked />}>Two-step sign-in</ListRow>
+          <ListRow icon={<LockClosedIcon />} description="Asks for a code when you sign in on a new device." action={<Switch aria-label="Two-step sign-in" defaultChecked />}>Two-step sign-in</ListRow>
         </List>
       </Section>
 
@@ -71,7 +72,7 @@ export function PageSettings() {
         <div>
           <Confirm
             trigger={<Button>Delete account</Button>}
-            icon={<Trash2 />}
+            icon={<TrashOutline />}
             title="Delete your account?"
             description="Your profile, orders and invoices will be removed. This cannot be undone."
             confirmLabel="Delete account"

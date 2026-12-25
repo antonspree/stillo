@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Popover } from "radix-ui"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/16/solid"
 import { DayPicker, type DayPickerProps } from "react-day-picker"
 
 import { cn } from "./cn"
@@ -37,7 +37,7 @@ function Calendar({ className, classNames, ...props }: DayPickerProps) {
         ...classNames,
       }}
       components={{
-        Chevron: ({ orientation }) => (orientation === "left" ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />),
+        Chevron: ({ orientation }) => (orientation === "left" ? <ChevronLeftIcon className="size-4" /> : <ChevronRightIcon className="size-4" />),
       }}
       {...props}
     />

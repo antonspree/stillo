@@ -80,6 +80,17 @@ css = f'''/* Stillo theme. Change the look of every component here. */
   }}
 }}
 
+/* Milk glass for navigation that floats above the content. */
+@utility glass {{
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  background: color-mix(in oklab, var(--popover), transparent 29%);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow: var(--elevation-dialog), 0 0 0 1px var(--border), inset 0 1px 0 var(--glass-edge);
+  corner-shape: squircle;
+  :where(.dark, [data-theme="dark"]) & {{ --glass-edge: rgba(255, 255, 255, 0.14); }}
+}}
+
 @media (prefers-reduced-motion: reduce) {{
   :root {{
     --default-transition-duration: 0ms;

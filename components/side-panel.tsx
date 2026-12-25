@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Dialog as Primitive } from "radix-ui"
-import { X } from "lucide-react"
+import { XMarkIcon } from "@heroicons/react/16/solid"
 
 import { Button } from "./button"
 import { cn } from "./cn"
@@ -37,7 +37,7 @@ function SidePanelContent({ className, title, meta, actions, closeLabel = "Close
         <header className="flex shrink-0 items-center gap-2 border-b border-border px-2.5 py-2">
           <Primitive.Close asChild>
             <Button variant="ghost" size="icon-sm" aria-label={closeLabel}>
-              <X />
+              <XMarkIcon />
             </Button>
           </Primitive.Close>
           {actions}

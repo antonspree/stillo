@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createRoot } from "react-dom/client"
-import { Moon, Sun } from "lucide-react"
+import { MoonIcon, SunIcon } from "@heroicons/react/16/solid"
 
 import "./index.css"
 import { PageList } from "../../blocks/page-list"
@@ -11,9 +11,11 @@ import { Toaster } from "../../components/toast"
 import { Gallery } from "./gallery"
 import { Landing } from "./landing"
 import { reveal } from "./reveal"
+import { TableBuilder } from "./table"
 
 const views: Record<string, { label: string; short?: string }> = {
   components: { label: "Components" },
+  table: { label: "Table" },
   "page-list": { label: "Overview page", short: "Overview" },
   "page-settings": { label: "Settings page", short: "Settings" },
 }
@@ -45,12 +47,13 @@ function App() {
           </div>
           <div className="ml-auto flex items-center gap-1">
             <Button variant="ghost" size="sm" asChild className="max-sm:hidden"><a href="https://github.com/antonspree/stillo">GitHub</a></Button>
-            <Button variant="ghost" size="icon-sm" aria-label={dark ? "Light mode" : "Dark mode"} onClick={(event) => reveal(event, () => setDark(!dark))}>{dark ? <Sun /> : <Moon />}</Button>
+            <Button variant="ghost" size="icon-sm" aria-label={dark ? "Light mode" : "Dark mode"} onClick={(event) => reveal(event, () => setDark(!dark))}>{dark ? <SunIcon /> : <MoonIcon />}</Button>
           </div>
         </nav>
       </header>
       {view === "home" ? <Landing dark={dark} /> : null}
       {view === "components" ? <Gallery /> : null}
+      {view === "table" ? <TableBuilder /> : null}
       {view === "page-list" ? <PageList /> : null}
       {view === "page-settings" ? <PageSettings /> : null}
       <Toaster />

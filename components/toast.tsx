@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CircleAlert, CircleCheck } from "lucide-react"
+import { CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/16/solid"
 import { Toaster as Sonner, toast } from "sonner"
 
 /** Place it once at the root of your app, then call toast("Invoice sent"). */
@@ -10,7 +10,7 @@ function Toaster(props: React.ComponentProps<typeof Sonner>) {
     <Sonner
       position="bottom-center"
       duration={5000}
-      icons={{ success: <CircleCheck className="size-4" />, error: <CircleAlert className="size-4 text-destructive" /> }}
+      icons={{ success: <CheckCircleIcon className="size-4" />, error: <ExclamationCircleIcon className="size-4 text-destructive" /> }}
       toastOptions={{
         unstyled: true,
         classNames: {

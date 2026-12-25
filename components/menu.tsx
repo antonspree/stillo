@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { DropdownMenu } from "radix-ui"
-import { Check } from "lucide-react"
+import { CheckIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 
@@ -74,7 +74,7 @@ function MenuRadioItem({ className, icon, description, children, ...props }: Men
       {icon}
       <ItemText description={description}>{children}</ItemText>
       <DropdownMenu.ItemIndicator>
-        <Check className="text-foreground!" />
+        <CheckIcon className="text-foreground!" />
       </DropdownMenu.ItemIndicator>
     </DropdownMenu.RadioItem>
   )
@@ -93,7 +93,7 @@ function MenuCheckboxItem({ className, children, onSelect, ...props }: React.Com
     >
       <span className="min-w-0 flex-1">{children}</span>
       <DropdownMenu.ItemIndicator>
-        <Check className="text-foreground!" />
+        <CheckIcon className="text-foreground!" />
       </DropdownMenu.ItemIndicator>
     </DropdownMenu.CheckboxItem>
   )

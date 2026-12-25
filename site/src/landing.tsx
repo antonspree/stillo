@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, CalendarDays, Check, Clock, Copy, Inbox, MapPin, Plus, RotateCcw } from "lucide-react"
+import { ArrowPathIcon, ArrowRightIcon, CalendarDaysIcon, CheckIcon, ClockIcon, InboxIcon, MapPinIcon, PlusIcon, Square2StackIcon } from "@heroicons/react/16/solid"
 
 import { PageList } from "../../blocks/page-list"
 import { Avatar, AvatarGroup } from "../../components/avatar"
@@ -29,8 +29,8 @@ function OrderCard() {
     <Card className="w-72 shadow-popover">
       <span className="block text-subtle-foreground">09:30</span>
       <span className="mt-0.5 mb-1.5 block text-item">Measuring at Café Linde</span>
-      <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4" />Lindenstraße 12</span>
-      <span className="mt-3 flex items-center gap-2"><Badge variant="success"><Check />Confirmed</Badge><AvatarGroup people={[{ name: "Mara Vogt" }, { name: "Jonas Reil" }]} /></span>
+      <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPinIcon className="size-4" />Lindenstraße 12</span>
+      <span className="mt-3 flex items-center gap-2"><Badge variant="success"><CheckIcon />Confirmed</Badge><AvatarGroup people={[{ name: "Mara Vogt" }, { name: "Jonas Reil" }]} /></span>
     </Card>
   )
 }
@@ -43,8 +43,8 @@ function CalendarCard() {
 function SettingsCard() {
   return (
     <List className="w-76 shadow-popover">
-      <ListRow icon={<Clock />} action={<Switch aria-label="Reminders" defaultChecked />}>Reminders</ListRow>
-      <ListRow icon={<Inbox />} action={<Switch aria-label="New requests" />}>New requests</ListRow>
+      <ListRow icon={<ClockIcon />} action={<Switch aria-label="Reminders" defaultChecked />}>Reminders</ListRow>
+      <ListRow icon={<InboxIcon />} action={<Switch aria-label="New requests" />}>New requests</ListRow>
     </List>
   )
 }
@@ -56,7 +56,7 @@ function ViewCard() {
 function InvoiceCard() {
   return (
     <div className="flex w-76 items-center gap-2.5 border border-border bg-popover py-2.5 pr-2.5 pl-3.5 text-sm shadow-popover squircle-lg">
-      <Check className="size-4" /><span className="flex-1">Invoice sent</span>
+      <CheckIcon className="size-4" /><span className="flex-1">Invoice sent</span>
       <Button variant="ghost" size="sm" onClick={() => toast("Sending cancelled")}>Undo</Button>
     </div>
   )
@@ -78,10 +78,10 @@ function Hero() {
         <h1 className="max-w-[11ch] text-[clamp(46px,7vw,84px)] leading-[0.98] font-semibold tracking-[-0.045em]">
           {words.map((word, index) => <React.Fragment key={word}><span className="word" style={{ animationDelay: `${120 + index * 110}ms` }}>{word}</span>{" "}</React.Fragment>)}
         </h1>
-        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">23 components and two starter pages, copied into your project as plain source. Your AI tools get the rules along with them.</p>
+        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">30 components and two starter pages, copied into your project as plain source. Your AI tools get the rules along with them.</p>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Copy />npx stillo init</Button>
+          <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Square2StackIcon />npx stillo init</Button>
           <Button size="lg" asChild><a href="#components">See components</a></Button>
         </div>
       </div>
@@ -125,12 +125,12 @@ function LoudScreen() {
 function QuietScreen() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-background p-4 sm:p-7">
-      <div className="mb-5 flex items-center justify-between gap-3"><span className="text-title">Orders</span><Button variant="primary" size="sm" tabIndex={-1}><Plus />New</Button></div>
+      <div className="mb-5 flex items-center justify-between gap-3"><span className="text-title">Orders</span><Button variant="primary" size="sm" tabIndex={-1}><PlusIcon />New</Button></div>
       <div className="grid gap-3">
         {rows.map(([name, sum, state]) => (
           <Card key={name} className="flex items-center gap-3">
             <span className="min-w-0 flex-1"><span className="block truncate text-item">{name}</span><span className="text-sm text-subtle-foreground tabular-nums">{sum}</span></span>
-            {state === "Waiting" ? <Badge variant="warning"><Clock />Waiting</Badge> : <Badge variant="success"><Check />Confirmed</Badge>}
+            {state === "Waiting" ? <Badge variant="warning"><ClockIcon />Waiting</Badge> : <Badge variant="success"><CheckIcon />Confirmed</Badge>}
           </Card>
         ))}
       </div>
@@ -151,7 +151,7 @@ function Compare() {
           <div inert aria-hidden><QuietScreen /></div>
           <div inert aria-hidden className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${x}%)` }}><LoudScreen /></div>
           <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-foreground" style={{ left: `${x}%` }}>
-            <span className="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-foreground text-background shadow-popover"><ArrowRight className="size-4" style={{ transform: `rotate(${x > 50 ? 180 : 0}deg)`, transition: "transform 200ms" }} /></span>
+            <span className="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-foreground text-background shadow-popover"><ArrowRightIcon className="size-4" style={{ transform: `rotate(${x > 50 ? 180 : 0}deg)`, transition: "transform 200ms" }} /></span>
           </div>
           <input type="range" min={0} max={100} value={x} onChange={(event) => setX(Number(event.target.value))} aria-label="Compare a loud screen with Stillo" aria-valuetext={`${x} percent Stillo`} className="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0" />
         </div>
@@ -213,13 +213,13 @@ function BuildDemo() {
       <div className="flex min-h-72 flex-col bg-[#17191d] p-5 font-mono text-sm text-[#f4f5f6] sm:p-7 dark:bg-[#1b1d21]">
         <p className="min-h-10"><span className="mr-2 text-[#8caaff]">›</span>{script[0].text.slice(0, typed)}{step <= 0 ? <span className="caret ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-current" /> : null}</p>
         <ul className="mt-4 grid gap-2.5">
-          {script.slice(1).map((line, index) => step > index ? <li key={line.text} className="flex animate-rise gap-2.5 text-[#f4f5f6]/75"><Check className="mt-0.5 size-4 shrink-0 text-[#62d391]" />{line.text}</li> : null)}
+          {script.slice(1).map((line, index) => step > index ? <li key={line.text} className="flex animate-rise gap-2.5 text-[#f4f5f6]/75"><CheckIcon className="mt-0.5 size-4 shrink-0 text-[#62d391]" />{line.text}</li> : null)}
         </ul>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6 font-sans text-[#f4f5f6]/65">Scripted example<button type="button" onClick={() => { setTyped(0); setStep(0) }} className="flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 font-strong outline-[#8caaff] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2"><RotateCcw className="size-4" />Replay</button></div>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-6 font-sans text-[#f4f5f6]/65">Scripted example<button type="button" onClick={() => { setTyped(0); setStep(0) }} className="flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 font-strong outline-[#8caaff] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2"><ArrowPathIcon className="size-4" />Replay</button></div>
       </div>
       <div className="min-h-80 bg-background p-5 sm:p-7" aria-live="off">
         <div className="mb-5 flex h-9 items-center justify-between gap-3">
-          {step >= 2 ? <><span className="animate-rise text-title">Customers</span>{step >= 3 ? <Button variant="primary" size="sm" className="animate-rise" onClick={() => toast("This one is only a demo")}><Plus />New customer</Button> : null}</> : <Skeleton className="h-7 w-40" />}
+          {step >= 2 ? <><span className="animate-rise text-title">Customers</span>{step >= 3 ? <Button variant="primary" size="sm" className="animate-rise" onClick={() => toast("This one is only a demo")}><PlusIcon />New customer</Button> : null}</> : <Skeleton className="h-7 w-40" />}
         </div>
         {step >= 2 ? (
           <div className="animate-rise">
@@ -227,7 +227,7 @@ function BuildDemo() {
               <TableHead><TableRow><TableHeader>Customer</TableHeader><TableHeader>State</TableHeader><TableHeader numeric>Open</TableHeader></TableRow></TableHead>
               <TableBody>
                 {customers.map(([name, state, sum]) => (
-                  <TableRow key={name}><TableCell className="font-strong"><span className="flex items-center gap-2.5"><Avatar name={name} size="sm" className="max-sm:hidden" />{name}</span></TableCell><TableCell>{step >= 3 ? <Badge className="animate-pop" variant={state === "Paid" ? "success" : state === "Open" ? "warning" : "destructive"}>{state === "Paid" ? <Check /> : <Clock />}{state}</Badge> : <Skeleton className="h-[22px] w-16 rounded-full" />}</TableCell><TableCell numeric>{sum}</TableCell></TableRow>
+                  <TableRow key={name}><TableCell className="font-strong"><span className="flex items-center gap-2.5"><Avatar name={name} size="sm" className="max-sm:hidden" />{name}</span></TableCell><TableCell>{step >= 3 ? <Badge className="animate-pop" variant={state === "Paid" ? "success" : state === "Open" ? "warning" : "destructive"}>{state === "Paid" ? <CheckIcon /> : <ClockIcon />}{state}</Badge> : <Skeleton className="h-[22px] w-16 rounded-full" />}</TableCell><TableCell numeric>{sum}</TableCell></TableRow>
                 ))}
               </TableBody>
             </Table>
@@ -277,7 +277,7 @@ function ThemeLab({ dark }: { dark: boolean }) {
             <div role="group" aria-label="Accent color" className="flex flex-wrap gap-2.5">
               {(Object.keys(accents) as Accent[]).map((name) => (
                 <button key={name} type="button" aria-pressed={accent === name} onClick={(event) => reveal(event, () => setAccent(name))} className="flex h-11 items-center gap-2.5 rounded-full border border-border bg-card pr-4 pl-2 text-sm font-strong outline-ring transition-colors hover:border-control focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-foreground">
-                  <i className="grid size-7 place-items-center rounded-full" style={{ background: accents[name][dark ? "dark" : "light"][0], color: accents[name][dark ? "dark" : "light"][1] }}>{accent === name ? <Check className="size-4" /> : null}</i>{name}
+                  <i className="grid size-7 place-items-center rounded-full" style={{ background: accents[name][dark ? "dark" : "light"][0], color: accents[name][dark ? "dark" : "light"][1] }}>{accent === name ? <CheckIcon className="size-4" /> : null}</i>{name}
                 </button>
               ))}
             </div>
@@ -287,7 +287,7 @@ function ThemeLab({ dark }: { dark: boolean }) {
         <div className="rise relative overflow-hidden bg-[#17191d] p-6 font-mono text-[15px] leading-7 text-[#f4f5f6] squircle-xl sm:p-8 dark:bg-[#1b1d21]">
           <p className="text-[#f4f5f6]/65">stillo.css</p>
           <pre className="mt-3 overflow-x-auto whitespace-pre-wrap">{code}</pre>
-          <button type="button" onClick={() => copy(code, "Lines copied")} className="mt-6 flex h-10 items-center gap-2 rounded-[10px] bg-white/10 px-3.5 font-sans font-strong outline-white transition-colors hover:bg-white/20 focus-visible:outline-2"><Copy className="size-4" />Copy lines</button>
+          <button type="button" onClick={() => copy(code, "Lines copied")} className="mt-6 flex h-10 items-center gap-2 rounded-[10px] bg-white/10 px-3.5 font-sans font-strong outline-white transition-colors hover:bg-white/20 focus-visible:outline-2"><Square2StackIcon className="size-4" />Copy lines</button>
         </div>
       </div>
     </section>
@@ -307,7 +307,7 @@ export function Landing({ dark }: { dark: boolean }) {
       <section className={`${wrap} pt-28 max-sm:pt-20`}>
         <div className="rise mb-10 grid gap-x-14 gap-y-4 lg:grid-cols-2 lg:items-end">
           <h2 className={bigTitle}>Your AI gets the rules, too.</h2>
-          <p className="max-w-[50ch] text-lg text-muted-foreground max-sm:text-base">Stillo writes 13 design rules and every component into <code className="font-mono text-[0.9em]">AGENTS.md</code>. Claude Code, Cursor and Codex read that file on their own.</p>
+          <p className="max-w-[50ch] text-lg text-muted-foreground max-sm:text-base">Stillo writes 14 design rules and every component into <code className="font-mono text-[0.9em]">AGENTS.md</code>. Claude Code, Cursor and Codex read that file on their own.</p>
         </div>
         <BuildDemo />
       </section>
@@ -317,7 +317,7 @@ export function Landing({ dark }: { dark: boolean }) {
           <div>
             <h2 className={bigTitle}>Three commands.</h2>
             <p className="mt-4 max-w-[42ch] text-lg text-muted-foreground max-sm:text-base">You need React 19 and Tailwind CSS 4. The code is yours afterwards. Nothing changes behind your back.</p>
-            <Button className="mt-7" asChild><a href="#components"><CalendarDays />See all components</a></Button>
+            <Button className="mt-7" asChild><a href="#components"><CalendarDaysIcon />See all components</a></Button>
           </div>
           <ol className="grid content-start divide-y divide-border">
             {steps.map(([label, command]) => <li key={command} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 first:pt-0"><span className="text-item">{label}</span><Command>{command}</Command></li>)}

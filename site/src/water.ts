@@ -94,7 +94,8 @@ export function createWater(host: HTMLElement, canvas: HTMLCanvasElement): Water
     colors = { ground: read("background"), ink: read("foreground"), brand: read("brand") }
     probe.remove()
     night = colors.ground[0] < 0.5 ? 1 : 0
-    if (still.matches) draw(performance.now())
+    // An empty canvas would be black until the next frame.
+    draw(performance.now())
   }
 
   function measure() {
@@ -116,7 +117,8 @@ export function createWater(host: HTMLElement, canvas: HTMLCanvasElement): Water
       float.y = b.top - box.top + b.height / 2
       float.el.style.transform = old
     }
-    if (still.matches) draw(performance.now())
+    // An empty canvas would be black until the next frame.
+    draw(performance.now())
   }
 
   function wave(x: number, y: number, now: number) {

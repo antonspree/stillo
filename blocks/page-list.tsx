@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRight, Bell, CalendarDays, Check, Clock, Copy, Ellipsis, MapPin, Pencil, Plus, Receipt, Trash2, Users } from "lucide-react"
+import { ArrowUpRightIcon, BellIcon, CalendarDaysIcon, CheckIcon, ClockIcon, DocumentTextIcon, EllipsisHorizontalIcon, MapPinIcon, PencilIcon, PlusIcon, Square2StackIcon, TrashIcon, UsersIcon } from "@heroicons/react/16/solid"
+import { CalendarDaysIcon as CalendarDaysOutline, TrashIcon as TrashOutline } from "@heroicons/react/24/outline"
 
 import { Avatar, AvatarGroup } from "./avatar"
 import { Badge } from "./badge"
@@ -33,7 +34,7 @@ const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long" })
 const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" })
 
 function Status({ confirmed }: { confirmed: boolean }) {
-  return confirmed ? <Badge variant="success"><Check />Confirmed</Badge> : <Badge variant="warning"><Clock />Waiting</Badge>
+  return confirmed ? <Badge variant="success"><CheckIcon />Confirmed</Badge> : <Badge variant="warning"><ClockIcon />Waiting</Badge>
 }
 
 function NewOrder({ onCreate }: { onCreate: (order: Order) => void }) {
@@ -53,7 +54,7 @@ function NewOrder({ onCreate }: { onCreate: (order: Order) => void }) {
 
   return (
     <Dialog open={open} onOpenChange={(next) => { setOpen(next); setError(undefined) }}>
-      <DialogTrigger asChild><Button variant="primary" size="sm"><Plus />New</Button></DialogTrigger>
+      <DialogTrigger asChild><Button variant="primary" size="sm"><PlusIcon />New</Button></DialogTrigger>
       <DialogContent title="New order">
         <form onSubmit={submit} onChange={() => setError(undefined)} noValidate className="contents">
           <DialogBody>
@@ -95,10 +96,10 @@ export function PageList() {
 
   return (
     <>
-      <AppNav brand="Studio" aria-label="Main" actions={<><Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell /></Button><Avatar name="Mara Vogt" size="sm" /></>}>
-        <AppNavLink href="#" active icon={<CalendarDays />}>Orders</AppNavLink>
-        <AppNavLink href="#" icon={<Users />}>Customers</AppNavLink>
-        <AppNavLink href="#" icon={<Receipt />}>Invoices</AppNavLink>
+      <AppNav brand="Studio" aria-label="Main" actions={<><Button variant="ghost" size="icon-sm" aria-label="Notifications"><BellIcon /></Button><Avatar name="Mara Vogt" size="sm" /></>}>
+        <AppNavLink href="#" active icon={<CalendarDaysIcon />}>Orders</AppNavLink>
+        <AppNavLink href="#" icon={<UsersIcon />}>Customers</AppNavLink>
+        <AppNavLink href="#" icon={<DocumentTextIcon />}>Invoices</AppNavLink>
       </AppNav>
       <Page>
         <PageHeader
@@ -114,7 +115,7 @@ export function PageList() {
           }
         />
         {days.size === 0 ? (
-          <EmptyState icon={<CalendarDays />} title={view === "past" ? "No past orders" : "No orders yet"} description={view === "past" ? "Finished orders show up here." : "Create the first one with “New” at the top."} />
+          <EmptyState icon={<CalendarDaysOutline />} title={view === "past" ? "No past orders" : "No orders yet"} description={view === "past" ? "Finished orders show up here." : "Create the first one with “New” at the top."} />
         ) : (
           <Timeline>
             {[...days].map(([label, items]) => (
@@ -124,7 +125,7 @@ export function PageList() {
                     <button type="button" onClick={() => { setSelectedId(order.id); setOpen(true) }}>
                       <span className="block text-subtle-foreground">{time.format(order.date)}</span>
                       <span className="mt-0.5 mb-1.5 block text-item">{order.title}</span>
-                      <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4" />{order.place}</span>
+                      <span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPinIcon className="size-4" />{order.place}</span>
                       <span className="mt-3 flex items-center gap-2"><Status confirmed={order.confirmed} /><AvatarGroup people={order.people} /></span>
                     </button>
                   </Card>
@@ -142,14 +143,14 @@ export function PageList() {
             meta={<><Status confirmed={selected.confirmed} />Order {selected.id}</>}
             actions={
               <>
-                <Button size="sm" onClick={() => { void navigator.clipboard?.writeText(selected.id).then(() => toast.success("Number copied"), () => toast.error("Copying is blocked in this browser")) }}><Copy />Copy number</Button>
-                <Button size="sm"><ArrowUpRight />Full page</Button>
+                <Button size="sm" onClick={() => { void navigator.clipboard?.writeText(selected.id).then(() => toast.success("Number copied"), () => toast.error("Copying is blocked in this browser")) }}><Square2StackIcon />Copy number</Button>
+                <Button size="sm"><ArrowUpRightIcon />Full page</Button>
                 <Menu>
-                  <MenuTrigger asChild><Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="More"><Ellipsis /></Button></MenuTrigger>
+                  <MenuTrigger asChild><Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="More"><EllipsisHorizontalIcon /></Button></MenuTrigger>
                   <MenuContent align="end">
-                    <MenuItem icon={<Pencil />} onSelect={() => setOrders(orders.map((order) => (order.id === selected.id ? { ...order, confirmed: !order.confirmed } : order)))}>{selected.confirmed ? "Mark as waiting" : "Confirm"}</MenuItem>
+                    <MenuItem icon={<PencilIcon />} onSelect={() => setOrders(orders.map((order) => (order.id === selected.id ? { ...order, confirmed: !order.confirmed } : order)))}>{selected.confirmed ? "Mark as waiting" : "Confirm"}</MenuItem>
                     <MenuSeparator />
-                    <MenuItem icon={<Trash2 />} destructive onSelect={() => setRemoving(true)}>Delete</MenuItem>
+                    <MenuItem icon={<TrashIcon />} destructive onSelect={() => setRemoving(true)}>Delete</MenuItem>
                   </MenuContent>
                 </Menu>
               </>
@@ -157,8 +158,8 @@ export function PageList() {
           >
             <div className="mt-1 grid gap-4 sm:grid-cols-2">
               {[
-                { icon: <CalendarDays />, title: `${weekday.format(selected.date)}, ${day.format(selected.date)}`, text: time.format(selected.date) },
-                { icon: <MapPin />, title: selected.place.split(", ")[0], text: selected.place.split(", ")[1] },
+                { icon: <CalendarDaysIcon />, title: `${weekday.format(selected.date)}, ${day.format(selected.date)}`, text: time.format(selected.date) },
+                { icon: <MapPinIcon />, title: selected.place.split(", ")[0], text: selected.place.split(", ")[1] },
               ].map((fact) => (
                 <div key={fact.title} className="flex items-center gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground [&_svg]:size-4">{fact.icon}</span>
@@ -173,7 +174,7 @@ export function PageList() {
       <Confirm
         open={removing}
         onOpenChange={setRemoving}
-        icon={<Trash2 />}
+        icon={<TrashOutline />}
         title="Delete this order?"
         description={`“${selected?.title ?? "The order"}” will be removed for everyone on the team.`}
         confirmLabel="Delete order"

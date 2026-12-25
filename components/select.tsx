@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Select as Primitive } from "radix-ui"
-import { Check, ChevronDown } from "lucide-react"
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 import { controlStyles } from "./input"
@@ -24,7 +24,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
     >
       {children}
       <Primitive.Icon asChild>
-        <ChevronDown className="size-4 shrink-0 text-subtle-foreground" />
+        <ChevronDownIcon className="size-4 shrink-0 text-subtle-foreground" />
       </Primitive.Icon>
     </Primitive.Trigger>
   )
@@ -54,7 +54,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     <Primitive.Item className={cn(menuItemStyles, "justify-between", className)} {...props}>
       <Primitive.ItemText>{children}</Primitive.ItemText>
       <Primitive.ItemIndicator>
-        <Check className="text-foreground!" />
+        <CheckIcon className="text-foreground!" />
       </Primitive.ItemIndicator>
     </Primitive.Item>
   )

@@ -2,6 +2,8 @@
 
 Quiet React components you own. One clear action per view, details without page changes.
 
+**[See it live](https://antonspree.github.io/stillo/)** · [Table builder](https://antonspree.github.io/stillo/#table) · [Changelog](CHANGELOG.md)
+
 ```bash
 npx stillo init
 npx stillo add button page
@@ -35,6 +37,37 @@ export function Orders() {
   )
 }
 ```
+
+## Table
+
+```tsx
+import { DataTable, type DataTableColumn } from "./components/stillo/data-table"
+
+const columns: DataTableColumn<Order>[] = [
+  { id: "customer", label: "Customer", type: "person", sub: (order) => order.email, pin: "left" },
+  { id: "status", label: "Status", type: "status", tones: { Waiting: "warning", Confirmed: "success" } },
+  { id: "amount", label: "Amount", type: "currency", total: "sum" },
+  { id: "date", label: "Date", type: "date" },
+]
+
+<DataTable data={orders} columns={columns} title="Orders" selectable exportName="orders" />
+```
+
+The type of a column decides its format, filter and alignment. Everything else is a prop. The [table builder](https://antonspree.github.io/stillo/#table) shows them all and writes the code for you.
+
+## Navigation
+
+| Component | When |
+| --- | --- |
+| `topbar` | Three to six areas, wide content |
+| `sidebar` | Many areas, long sessions |
+| `dock` | The content should fill the window |
+
+`command` adds a search with ⌘K to each of them.
+
+## Icons
+
+Stillo uses [Heroicons](https://heroicons.com): solid at 16px in buttons and menus, outline from 20px up.
 
 ## Dark mode
 

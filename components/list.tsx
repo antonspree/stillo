@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronsUpDown } from "lucide-react"
+import { ChevronUpDownIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 
@@ -54,7 +54,7 @@ function ListButton({ className, icon, description, value, children, ...props }:
       <RowBody icon={icon} description={description}>{children}</RowBody>
       <span className="flex min-w-0 items-center gap-1.5 text-subtle-foreground">
         <span className="truncate">{value}</span>
-        <ChevronsUpDown className="size-4 shrink-0" />
+        <ChevronUpDownIcon className="size-4 shrink-0" />
       </span>
     </button>
   )

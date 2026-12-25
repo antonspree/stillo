@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Command } from "cmdk"
 import { Popover } from "radix-ui"
-import { Check, ChevronDown } from "lucide-react"
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 import { controlStyles } from "./input"
@@ -45,7 +45,7 @@ function Combobox({
         {...props}
       >
         <span className="truncate">{current?.label ?? placeholder}</span>
-        <ChevronDown className="size-4 shrink-0 text-subtle-foreground" />
+        <ChevronDownIcon className="size-4 shrink-0 text-subtle-foreground" />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -79,7 +79,7 @@ function Combobox({
                       <span className="block text-caption font-normal text-subtle-foreground">{option.description}</span>
                     ) : null}
                   </span>
-                  {option.value === value ? <Check className="text-foreground!" /> : null}
+                  {option.value === value ? <CheckIcon className="text-foreground!" /> : null}
                 </Command.Item>
               ))}
             </Command.List>
