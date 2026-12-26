@@ -24,7 +24,7 @@ css = f'''/* Stillo theme. Change the look of every component here. */
 @custom-variant dark (&:is(.dark *, [data-theme="dark"] *, .dark, [data-theme="dark"]));
 
 @layer base {{
-  :root {{
+  :root, [data-theme="light"] {{
 {block("light")}
   }}
   .dark, [data-theme="dark"] {{

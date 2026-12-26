@@ -200,9 +200,24 @@
  "onboarding.tsx": [
   "dcf7547158d0"
  ],
+ "page-calendar.tsx": [
+  "a11e93f54be5"
+ ],
+ "page-invoice.tsx": [
+  "68e6d6f108db"
+ ],
+ "page-landing.tsx": [
+  "aec3a20884a8"
+ ],
  "page-list.tsx": [
   "8f15b2fde3c6",
   "c5a68253cd4c"
+ ],
+ "page-pricing.tsx": [
+  "3e854ec5c3d1"
+ ],
+ "page-profile.tsx": [
+  "5c52297ecef7"
  ],
  "page-settings.tsx": [
   "f4b270fd0145",
@@ -231,6 +246,12 @@
  ],
  "resizable.tsx": [
   "07c84986706c"
+ ],
+ "ruler.tsx": [
+  "0ea5c644865a"
+ ],
+ "schedule.tsx": [
+  "3eab4a1d97af"
  ],
  "scroll-area.tsx": [
   "67a932e60434"
@@ -290,7 +311,8 @@
   "a660f64eb62e",
   "9cab46425f98",
   "daa604bf9ff5",
-  "6d4760f2dc46"
+  "6d4760f2dc46",
+  "eae4d67bedd5"
  ],
  "table.tsx": [
   "795aaa8925ba"
@@ -326,5 +348,8 @@
  "usage.tsx": [
   "0745aff45905",
   "15163f87a4b4"
+ ],
+ "workload.tsx": [
+  "a5bf0f378eb8"
  ]
 }

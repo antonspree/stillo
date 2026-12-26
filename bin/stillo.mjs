@@ -75,7 +75,7 @@ function topUpTheme(target, report) {
   }).join("\n")
   const wrap = (open, lines) => (lines ? `\n${open} {\n${lines}\n}\n` : "")
   const utilities = [...ours.matchAll(/^@utility ([\w-]+\*?) \{\n[\s\S]*?\n\}\n/gm)].filter(([, name]) => !own.includes(`@utility ${name} `)).map(([code]) => `\n${code}`)
-  const extra = wrap(":root", missing("  :root")) + wrap('.dark, [data-theme="dark"]', missing('  .dark, [data-theme="dark"]')) + wrap("@theme inline", missing("@theme inline")) + wrap("@theme", missing("@theme")) + utilities.join("")
+  const extra = wrap(':root, [data-theme="light"]', missing('  :root, [data-theme="light"]')) + wrap('.dark, [data-theme="dark"]', missing('  .dark, [data-theme="dark"]')) + wrap("@theme inline", missing("@theme inline")) + wrap("@theme", missing("@theme")) + utilities.join("")
   if (!extra) return
   writeFileSync(path, `${own.trimEnd()}\n\n/* Added by stillo ${version} */${extra}`)
   report.replaced.push(`${target} (new values at the end)`)

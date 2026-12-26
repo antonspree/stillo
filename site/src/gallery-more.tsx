@@ -23,11 +23,14 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuEntry, NavigationM
 import { Pagination } from "../../components/pagination"
 import { Questionnaire, type QuestionnaireAnswers } from "../../components/questionnaire"
 import { Resizable } from "../../components/resizable"
+import { Ruler, RulerContent, RulerList, RulerTrigger } from "../../components/ruler"
+import { Schedule, scheduleDays, type ScheduleEvent } from "../../components/schedule"
 import { ScrollArea } from "../../components/scroll-area"
 import { Slider, SliderField } from "../../components/slider"
 import { Spinner } from "../../components/spinner"
 import { toast } from "../../components/toast"
 import { Toggle, ToggleGroup, ToggleGroupItem } from "../../components/toggle"
+import { Workload } from "../../components/workload"
 import { Trace, TraceSource, TraceSources, TraceStep } from "../../components/trace"
 
 const row = "flex flex-wrap items-center gap-3"
@@ -164,6 +167,30 @@ function TraceDemo() {
   )
 }
 
+function ScheduleDemo() {
+  const [events, setEvents] = React.useState<ScheduleEvent[]>(() => {
+    const [monday] = scheduleDays(new Date(), "week"), at = (day: number, hour: number) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + day, 0, hour * 60)
+    return ([[0, 9, 2, "Cut the counter", "a"], [1, 8.5, 3, "Edges and sanding", "a"], [1, 10, 1.5, "Measure the practice", "b"], [2, 11, 2, "Team meeting", "c"], [3, 9, 3.5, "Oil the surface", "b"], [4, 8, 4, "Set up Café Linde", "a"]] as const).map(([day, hour, length, title, group], index) => ({ id: String(index), title, group, start: at(day, hour), end: at(day, hour + length) }))
+  })
+  const [narrow] = React.useState(() => innerWidth < 700)
+  return (
+    <Card className="overflow-hidden p-0">
+      <Schedule date={narrow ? events[2].start : new Date()} view={narrow ? "day" : "week"} hours={[8, 14]} language="en-GB" events={events} groups={[{ id: "a", name: "Jonas" }, { id: "b", name: "Mei" }, { id: "c", name: "Mara" }]}
+        onEventChange={(next) => setEvents(events.map((event) => (event.id === next.id ? next : event)))}
+        onCreate={(start, end) => { const id = `new-${start.getTime()}`; setEvents([...events, { id, title: "New event", start, end, group: "c" }]); return id }}
+        renderDetails={(event, close) => <div className="grid gap-3"><p className="font-strong">{event.title}</p><Button size="sm" onClick={() => { setEvents(events.filter((other) => other.id !== event.id)); close() }}><TrashIcon />Delete</Button></div>} />
+    </Card>
+  )
+}
+function WorkloadDemo() {
+  const [monday] = React.useState(() => scheduleDays(new Date(), "week")[0])
+  const days = [8, 6, 6, 5, 6, 3, 6, 0, 2, 0].map((planned, index) => ({ date: new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index + (index > 4 ? 2 : 0)), planned, capacity: index === 7 ? 0 : index % 5 === 4 ? 6 : 8 }))
+  const [day, setDay] = React.useState(days[3].date)
+  const picked = days.find(({ date }) => date.getTime() === day.getTime())!, room = picked.capacity - picked.planned
+  return <Card className="grid max-w-[560px] gap-4 p-5"><Workload aria-label="The next two weeks" language="en-GB" days={days} value={day} onValueChange={setDay} /><p aria-live="polite" className="text-muted-foreground">{day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}: {picked.capacity === 0 ? "not here" : room > 0 ? `${room} hours free` : "full"}</p></Card>
+}
+const stations = [["request", "Request", "Someone writes to you."], ["measuring", "Measuring", "You look at it on site."], ["offer", "Offer", "They know what it costs."], ["making", "Making", "The workshop gets going."], ["invoice", "Invoice", "And it is paid."]]
+
 const code = `import { Slider } from "./slider"
 
 export function Price() {
@@ -174,6 +201,9 @@ export function Price() {
 const customers = [["Lena Kurz", 3], ["Daniel Okafor", 1], ["Mei Lin Chen", 2], ["Tomás Herrera", 5], ["Aisha Bello", 1], ["Lucas Moreau", 2], ["Hannah Weiss", 4], ["Kenji Sato", 1], ["Emil Brandt", 2], ["Olivia Brooks", 1]] as const
 
 export const moreDemos: Record<string, React.ReactNode> = {
+  schedule: <ScheduleDemo />,
+  ruler: <Card className="overflow-hidden p-0"><Ruler defaultValue="measuring"><RulerList aria-label="Stations">{stations.map(([value, name]) => <RulerTrigger key={value} value={value}>{name}</RulerTrigger>)}</RulerList>{stations.map(([value, name, text]) => <RulerContent key={value} value={value} className="px-6 py-7"><p className="text-heading">{name}</p><p className="mt-1 text-muted-foreground">{text}</p></RulerContent>)}</Ruler></Card>,
+  workload: <WorkloadDemo />,
   "navigation-menu": <NavigationDemo />,
   breadcrumb: <Breadcrumb><BreadcrumbLink href="#">Orders</BreadcrumbLink><BreadcrumbMore><MenuItem>Leipzig</MenuItem><MenuItem>Restaurants</MenuItem></BreadcrumbMore><BreadcrumbLink href="#">Café Linde</BreadcrumbLink><BreadcrumbPage>Measurements</BreadcrumbPage></Breadcrumb>,
   pagination: <PaginationDemo />,

@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *, [data-theme="dark"] *, .dark, [data-theme="dark"]));
 
 @layer base {
-  :root {
+  :root, [data-theme="light"] {
     --background: #f5f6f7;
     --foreground: #17191d;
     --card: #ffffff;

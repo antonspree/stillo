@@ -19,7 +19,12 @@ import { FormPlan } from "../../blocks/form-plan"
 import { FormProfile } from "../../blocks/form-profile"
 import { Inbox } from "../../blocks/inbox"
 import { Onboarding } from "../../blocks/onboarding"
+import { PageCalendar } from "../../blocks/page-calendar"
+import { PageInvoice } from "../../blocks/page-invoice"
+import { PageLanding } from "../../blocks/page-landing"
 import { PageList } from "../../blocks/page-list"
+import { PagePricing } from "../../blocks/page-pricing"
+import { PageProfile } from "../../blocks/page-profile"
 import { PageSettings } from "../../blocks/page-settings"
 import { Pipeline } from "../../blocks/pipeline"
 import { Search } from "../../blocks/search"
@@ -51,7 +56,14 @@ const groups: Record<string, Record<string, Block>> = {
     "sidebar-app": { kind: "app", views: { Floating: <SidebarApp />, Inset: <SidebarApp variant="inset" /> } },
     "sidebar-areas": { kind: "app", views: { Beside: <SidebarAreas />, Replace: <SidebarAreas mode="replace" /> } },
   },
+  Website: {
+    "page-landing": { kind: "app", views: { "": <PageLanding onSignIn={() => toast("This is a demo, signing in is not connected")} /> } },
+    "page-pricing": { kind: "page", views: { "": <PagePricing onChoose={({ people, period }) => toast(`${people} ${people === 1 ? "person" : "people"}, paid ${period}`)} /> } },
+  },
   Pages: {
+    "page-calendar": { kind: "page", views: { Week: <PageCalendar />, Month: <PageCalendar view="month" /> } },
+    "page-invoice": { kind: "page", views: { Draft: <PageInvoice />, Sent: <PageInvoice sent paid={2000} history={[{ kind: "sent", title: "Sent to Café Linde", date: new Date(2027, 0, 29) }, { kind: "payment", title: "Payment of €2,000.00", date: new Date(2027, 1, 3) }]} /> } },
+    "page-profile": { kind: "page", views: { "": <PageProfile onMessage={() => toast("This is a demo, messages are not connected")} /> } },
     "page-list": { kind: "page", views: { "": <PageList /> } },
     "page-settings": { kind: "page", views: { "": <PageSettings /> } },
     usage: { kind: "page", views: { "": <Usage /> } },
@@ -102,8 +114,17 @@ const items = registry.items as Record<string, { about: string; use: string }>
 /** One block alone, for the start page. */
 export const Preview = ({ name, className }: { name: string; className?: string }) => <Stage block={all[name]} view={Object.keys(all[name].views)[0]} className={className} />
 
+/** Links inside a block scroll the block, the address belongs to this website. */
+function follow(event: React.MouseEvent<HTMLElement>) {
+  const href = (event.target as Element).closest("a")?.getAttribute("href")
+  if (!href?.startsWith("#")) return
+  event.preventDefault()
+  if (href.length > 1) event.currentTarget.querySelector(`[id="${href.slice(1)}"]`)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
+}
+
 const Stage = ({ block, view, full, className }: { block: Block; view: string; full?: boolean; className?: string }) => (
   <div
+    onClickCapture={follow}
     className={cn(
       "relative bg-background",
       full ? "h-svh" : "h-[max(620px,calc(100svh-210px))] border border-border squircle-lg max-sm:h-[calc(100svh-230px)]",

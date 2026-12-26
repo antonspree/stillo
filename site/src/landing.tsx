@@ -79,7 +79,7 @@ function Hero() {
         <h1 className="max-w-[11ch] text-[clamp(46px,7vw,84px)] leading-[0.98] font-semibold tracking-[-0.045em]">
           {words.map((word, index) => <React.Fragment key={word}><span className="word" style={{ animationDelay: `${120 + index * 110}ms` }}>{word}</span>{" "}</React.Fragment>)}
         </h1>
-        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">70 components and 27 blocks, copied into your project as plain source. Your AI tools get the rules along with them.</p>
+        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">73 components and 32 blocks, copied into your project as plain source. Your AI tools get the rules along with them.</p>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Square2StackIcon />npx stillo init</Button>
@@ -187,7 +187,7 @@ function BlockShow() {
   return (
     <section className={`${wrap} pt-28 max-sm:pt-20`}>
       <div className="rise flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div><h2 className={bigTitle}>Whole screens, ready to change.</h2><p className="mt-4 max-w-[52ch] text-lg text-muted-foreground max-sm:text-base">27 blocks from sign-in to dashboard. Every one of them works: send a message, pick a plan, archive a mail.</p></div>
+        <div><h2 className={bigTitle}>Whole screens, ready to change.</h2><p className="mt-4 max-w-[52ch] text-lg text-muted-foreground max-sm:text-base">32 blocks from the start page to the invoice. Every one of them works: send a message, drag an event, archive a mail.</p></div>
         <Button asChild><a href="#blocks">See all blocks</a></Button>
       </div>
       <Segment value={name} onValueChange={(value) => setName(value as keyof typeof picks)} aria-label="Block" className="mt-8 mb-4 max-w-full overflow-x-auto [scrollbar-width:none]">{Object.entries(picks).map(([id, label]) => <SegmentItem key={id} value={id}>{label}</SegmentItem>)}</Segment>

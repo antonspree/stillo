@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.0
+
+New blocks
+
+- `page-landing`: a start page for a product, with a ruler that walks through how it works.
+- `page-pricing`: prices that follow the size of the team, with a table that compares the plans.
+- `page-invoice`: from draft to paid, with payments, reminders and printing.
+- `page-calendar`: a team calendar with day, week and month.
+- `page-profile`: a person, when they have time and what they work on.
+
+New components
+
+- `schedule`: events by day, week or month. Drag to move, pull the edge to change the length, works with touch and keyboard.
+- `ruler`: stations along a scale, for something that happens one after the other.
+- `workload`: shows on which days someone has time.
+
+Changed
+
+- `data-theme="light"` on an element keeps it light inside a dark page. The paper of `page-invoice` uses it. If you edited `stillo.css`, write `:root, [data-theme="light"]` where it says `:root`.
+
+No new packages are needed.
+
 ## 0.4.0
 
 New
