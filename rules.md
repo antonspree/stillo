@@ -6,7 +6,7 @@ This project uses Stillo. The components are in `{dir}` and belong to this proje
 
 1. Look for a component below. If its file is missing in `{dir}`, run `npx stillo add <name>`.
 2. Run `npx stillo docs <name>` before you use it. It shows when to use it, what to avoid and an example.
-3. Look at the blocks before you build a screen: sign in, dashboard, chat, inbox, forms, dialogs. Take the closest one and replace the sample data. Every other screen starts from `page-list` or `page-settings`.
+3. Look at the blocks before you build a screen: sign in, dashboard, shop, blog, help, chat, inbox, forms, dialogs, mails. Take the closest one and replace the sample data. Every other screen starts from `page-list` or `page-settings`.
 4. Only build something new when nothing fits, and say why.
 
 ### Rules

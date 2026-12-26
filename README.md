@@ -25,6 +25,7 @@ Stillo copies the source into your project, so you can change everything. You ne
 | `npx stillo add --all` | Copies all components and blocks |
 | `npx stillo list` | Shows what is available |
 | `npx stillo docs <name>` | Shows usage and an example |
+| `npx stillo mcp` | Connects Stillo to an AI assistant |
 
 `add` updates files from an older version that you have not touched. Files you have changed are never replaced unless you pass `--overwrite`.
 
@@ -50,7 +51,8 @@ Blocks are whole screens and dialogs with sample data. Copy one and replace what
 | For | Blocks |
 | --- | --- |
 | Apps | `dashboard`, `chat-page`, `inbox`, `sidebar-app`, `sidebar-areas` |
-| Pages | `page-list`, `page-settings`, `usage` |
+| Website | `page-landing`, `page-pricing`, `page-shop`, `page-blog`, `page-help`, `page-status`, `page-not-found`, `emails` |
+| Pages | `page-calendar`, `page-invoice`, `page-profile`, `page-list`, `page-settings`, `usage` |
 | Sign in | `sign-in`, `sign-up` |
 | First steps | `onboarding`, `dialog-setup`, `pipeline` |
 | Assistant | `chat-start`, `chat-widget` |
@@ -104,6 +106,22 @@ const columns: DataTableColumn<Order>[] = [
 
 The type of a column decides its format, filter and alignment. Everything else is a prop. The [table builder](https://stilloui.com/#table) shows them all and writes the code for you.
 
+## Emails
+
+`email` holds the parts for mails that work in every mail program, the block `emails` five ready texts. Render them on your server:
+
+```tsx
+import { renderToStaticMarkup } from "react-dom/server"
+import { Email, EmailCode, EmailTitle } from "./components/stillo/email"
+
+const html = "<!doctype html>" + renderToStaticMarkup(
+  <Email preview="It works for ten minutes." footer="Studio, Werkhof 4, Leipzig">
+    <EmailTitle>Your code to sign in</EmailTitle>
+    <EmailCode>482 915</EmailCode>
+  </Email>
+)
+```
+
 ## Navigation
 
 | Component | When |
@@ -127,6 +145,15 @@ The logo as SVG and PNG is in [`site/public/brand`](site/public/brand): one view
 Set `class="dark"` or `data-theme="dark"` on the `html` element.
 
 ## Built for AI tools
+
+Connect your assistant and it searches Stillo itself, reads examples and adds what fits:
+
+```bash
+claude mcp add stillo -- npx -y stillo mcp
+codex mcp add stillo -- npx -y stillo mcp
+```
+
+Cursor and VS Code read a file instead, [stilloui.com/#ai](https://stilloui.com/#ai) shows both. Four of the five tools only read. `add_components` does the same as `npx stillo add` and never replaces files you changed.
 
 `init` writes a section into `AGENTS.md` with the components and the design rules. Claude Code, Cursor, Codex and others read it on their own. Your own text in that file stays as it is. The section is updated with every `add`.
 

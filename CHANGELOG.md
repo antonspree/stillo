@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.0
+
+Stillo for AI assistants
+
+- `npx stillo mcp` connects Claude Code, Codex, Cursor, VS Code and others. The assistant searches by what something should do, reads examples, props and rules, adds components and compares your files with the newest version. How to connect: [stilloui.com/#ai](https://stilloui.com/#ai).
+
+New components
+
+- `editor`: text with headings, lists, tasks, quotes and links. `/` opens a menu, pasted text is cleaned.
+- `tree`: folders inside folders, to open, move and rename.
+- `gantt`: work as bars along the days. What waits for a task slides along.
+- `lightbox`: pictures over the whole window with zoom, and `Gallery` as the grid in front of it.
+- `email`: parts for mails that hold up in every mail program.
+
+New blocks
+
+- `page-shop`: list, product, cart, checkout and confirmation.
+- `page-blog`: overview with topics and the article.
+- `page-help`: search while typing, topics and contact.
+- `page-status`: 90 days per service and what happened.
+- `page-not-found`: 404, laid out with folding rulers.
+- `emails`: welcome, code, order, reminder and invitation.
+
+No new packages are needed.
+
 ## 0.5.1
 
 - `calendar`: `language` writes months and weekdays in any language. `page-calendar` uses it, so the small month follows the big calendar.

@@ -1,6 +1,6 @@
 {
   "name": "stillo",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Quiet React components and blocks you own: dashboard, chat, sign in, table, sidebar and everything around them. With design rules for AI tools.",
   "license": "MIT",
   "author": "Anton Spreemann",
@@ -51,7 +51,14 @@
     "scheduler",
     "pricing",
     "landing-page",
-    "heroicons"
+    "heroicons",
+    "mcp",
+    "gantt",
+    "rich-text-editor",
+    "tree-view",
+    "lightbox",
+    "ecommerce",
+    "email-templates"
   ],
   "scripts": {
     "theme": "python3 scripts/theme.py",

@@ -15,17 +15,23 @@ import { DialogSchedule } from "../../blocks/dialog-schedule"
 import { DialogSetup } from "../../blocks/dialog-setup"
 import { DialogShare } from "../../blocks/dialog-share"
 import { DialogSuccess } from "../../blocks/dialog-success"
+import { Emails } from "../../blocks/emails"
 import { FormPlan } from "../../blocks/form-plan"
 import { FormProfile } from "../../blocks/form-profile"
 import { Inbox } from "../../blocks/inbox"
 import { Onboarding } from "../../blocks/onboarding"
+import { PageBlog } from "../../blocks/page-blog"
 import { PageCalendar } from "../../blocks/page-calendar"
+import { PageHelp } from "../../blocks/page-help"
 import { PageInvoice } from "../../blocks/page-invoice"
 import { PageLanding } from "../../blocks/page-landing"
 import { PageList } from "../../blocks/page-list"
+import { PageNotFound } from "../../blocks/page-not-found"
 import { PagePricing } from "../../blocks/page-pricing"
 import { PageProfile } from "../../blocks/page-profile"
 import { PageSettings } from "../../blocks/page-settings"
+import { PageShop } from "../../blocks/page-shop"
+import { PageStatus } from "../../blocks/page-status"
 import { Pipeline } from "../../blocks/pipeline"
 import { Search } from "../../blocks/search"
 import { SidebarApp } from "../../blocks/sidebar-app"
@@ -48,6 +54,8 @@ const Mark = () => <span aria-hidden className="grid size-10 place-items-center 
 const other = (name: string) => () => { toast(`This is a demo, ${name} is not connected`) }
 const google = { name: "Google", onSelect: other("Google") }, github = { name: "GitHub", onSelect: other("GitHub") }
 
+const cart = [{ product: "stool", variant: "oak", amount: 2 }, { product: "board", variant: "oak", amount: 1 }]
+
 const groups: Record<string, Record<string, Block>> = {
   Apps: {
     dashboard: { kind: "app", views: { "": <Dashboard /> } },
@@ -59,6 +67,12 @@ const groups: Record<string, Record<string, Block>> = {
   Website: {
     "page-landing": { kind: "app", views: { "": <PageLanding onSignIn={() => toast("This is a demo, signing in is not connected")} /> } },
     "page-pricing": { kind: "page", views: { "": <PagePricing onChoose={({ people, period }) => toast(`${people} ${people === 1 ? "person" : "people"}, paid ${period}`)} /> } },
+    "page-shop": { kind: "page", views: { Shop: <PageShop defaultLines={cart} />, Product: <PageShop view="product" defaultLines={cart} />, Checkout: <PageShop view="checkout" defaultLines={cart} /> } },
+    "page-blog": { kind: "page", views: { List: <PageBlog />, Post: <PageBlog defaultPost="dovetails" /> } },
+    "page-help": { kind: "page", views: { "": <PageHelp /> } },
+    "page-status": { kind: "page", views: { "Everything runs": <PageStatus onSubscribe={(on) => { if (on) toast("This is a demo, nobody will write to you") }} />, Trouble: <PageStatus problem={{ title: "Checkout is out of order", text: "We found the cause and are working on it. Next news at 14:30." }} /> } },
+    "page-not-found": { kind: "center", views: { "": <PageNotFound homeHref="#" action={<Button asChild><a href="#blocks/page-help">Open help</a></Button>} /> } },
+    emails: { kind: "page", views: { "": <Emails defaultMail="Order" /> } },
   },
   Pages: {
     "page-calendar": { kind: "page", views: { Week: <PageCalendar />, Month: <PageCalendar view="month" /> } },

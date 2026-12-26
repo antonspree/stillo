@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AdjustmentsHorizontalIcon, ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, Bars3Icon, BoldIcon, BookOpenIcon, BookmarkIcon, BriefcaseIcon, BuildingStorefrontIcon, CalculatorIcon, CalendarDaysIcon, CalendarIcon, ChatBubbleLeftIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardDocumentListIcon, ClockIcon, CubeIcon, DocumentDuplicateIcon, DocumentTextIcon, ExclamationCircleIcon, FolderIcon, ItalicIcon, LinkIcon, ListBulletIcon, MagnifyingGlassIcon, MinusIcon, NumberedListIcon, PencilIcon, PlusIcon, SparklesIcon, TrashIcon, UnderlineIcon } from "@heroicons/react/16/solid"
+import { AdjustmentsHorizontalIcon, ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, Bars3Icon, BoldIcon, BookOpenIcon, BookmarkIcon, ArrowUturnLeftIcon, BriefcaseIcon, CheckCircleIcon, ExclamationTriangleIcon, FolderPlusIcon, PhotoIcon, TableCellsIcon, BuildingStorefrontIcon, CalculatorIcon, CalendarDaysIcon, CalendarIcon, ChatBubbleLeftIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardDocumentListIcon, ClockIcon, CubeIcon, DocumentDuplicateIcon, DocumentTextIcon, ExclamationCircleIcon, FolderIcon, ItalicIcon, LinkIcon, ListBulletIcon, MagnifyingGlassIcon, MinusIcon, NumberedListIcon, PencilIcon, PlusIcon, SparklesIcon, TrashIcon, UnderlineIcon } from "@heroicons/react/16/solid"
 
 import { AspectRatio } from "../../components/aspect-ratio"
 import { Avatar } from "../../components/avatar"
@@ -12,9 +12,13 @@ import { Carousel, CarouselItem } from "../../components/carousel"
 import { CodeBlock } from "../../components/code-block"
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "../../components/context-menu"
 import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerFooter, DrawerTrigger } from "../../components/drawer"
+import { Editor } from "../../components/editor"
+import { EmailCode, EmailFrame, EmailText, EmailTitle } from "../../components/email"
 import { Field } from "../../components/field"
+import { Gantt, ganttSlack, type GanttTask } from "../../components/gantt"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "../../components/hover-card"
 import { InputOTP } from "../../components/input-otp"
+import { Gallery } from "../../components/lightbox"
 import { List, ListRow } from "../../components/list"
 import { Marker, MarkerAction } from "../../components/marker"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../../components/menu"
@@ -30,6 +34,7 @@ import { Slider, SliderField } from "../../components/slider"
 import { Spinner } from "../../components/spinner"
 import { toast } from "../../components/toast"
 import { Toggle, ToggleGroup, ToggleGroupItem } from "../../components/toggle"
+import { Tree, treeChildren, treePath, type TreeItem } from "../../components/tree"
 import { Workload } from "../../components/workload"
 import { Trace, TraceSource, TraceSources, TraceStep } from "../../components/trace"
 
@@ -189,6 +194,51 @@ function WorkloadDemo() {
   const picked = days.find(({ date }) => date.getTime() === day.getTime())!, room = picked.capacity - picked.planned
   return <Card className="grid max-w-[560px] gap-4 p-5"><Workload aria-label="The next two weeks" language="en-GB" days={days} value={day} onValueChange={setDay} /><p aria-live="polite" className="text-muted-foreground">{day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}: {picked.capacity === 0 ? "not here" : room > 0 ? `${room} hours free` : "full"}</p></Card>
 }
+const note = `<h1>Measuring at Café Linde</h1><p>We were on site with Lena today. The counter gets <strong>3.12 m wide</strong> and stands with its back to the window. Water comes from the left, power from below.</p><h2>Still open</h2><ul data-checklist><li data-done>Sizes of the window front</li><li>Agree on the color of the back wall</li><li>Three lamps instead of two?</li></ul><blockquote>“The counter may look like a workshop. As long as people get past it.”</blockquote><p>The draft is in <a href="https://example.com/plans">Plans</a>. Tuana works out the wood until Friday.</p>`
+function EditorDemo() {
+  const [status, setStatus] = React.useState("Saved")
+  React.useEffect(() => { if (status === "Saved") return; const timer = setTimeout(() => setStatus("Saved"), 800); return () => clearTimeout(timer) }, [status])
+  return <Editor label="Notes" defaultValue={note} status={status} onValueChange={() => setStatus("Saving ...")} />
+}
+const files: TreeItem[] = [
+  { id: "linde", name: "Café Linde", folder: true }, { id: "plans", name: "Plans", parent: "linde", folder: true }, { id: "p1", name: "Counter from above.pdf", parent: "plans" }, { id: "p2", name: "Counter from the front.pdf", parent: "plans" }, { id: "p3", name: "Wood list.xlsx", parent: "plans", icon: <TableCellsIcon /> },
+  { id: "photos", name: "Photos", parent: "linde", folder: true }, { id: "f1", name: "Empty room.jpg", parent: "photos", icon: <PhotoIcon /> }, { id: "f2", name: "Window front.jpg", parent: "photos", icon: <PhotoIcon /> }, { id: "a1", name: "Offer.pdf", parent: "linde" },
+  { id: "seidel", name: "Practice Dr. Seidel", folder: true }, { id: "s1", name: "Sketch.jpg", parent: "seidel", icon: <PhotoIcon /> }, { id: "drafts", name: "Templates", folder: true }, { id: "v1", name: "Invoice.docx", parent: "drafts" },
+]
+function TreeDemo() {
+  const [items, setItems] = React.useState(files), [open, setOpen] = React.useState(["linde", "plans"]), [id, setId] = React.useState("plans"), [editing, setEditing] = React.useState<string | null>(null)
+  const item = items.find((entry) => entry.id === id)!, folder = item.folder ? item : items.find((entry) => entry.id === item.parent), inside = treeChildren(items, folder?.id ?? null)
+  const add = () => { const next = `new-${Date.now()}`; setItems([...items, { id: next, name: "New folder", folder: true, parent: folder?.id ?? null }]); if (folder) setOpen([...open, folder.id]); setId(next); setEditing(next) }
+  return (
+    <Card className="grid overflow-hidden p-0 sm:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="border-border p-3 max-sm:border-b sm:border-r">
+        <div className="flex items-center justify-between pb-2 pl-2.5"><p className="font-strong">Files</p><Button variant="ghost" size="icon-sm" aria-label="New folder" onClick={add}><FolderPlusIcon /></Button></div>
+        <Tree aria-label="Files" items={items} open={open} onOpenChange={setOpen} selected={id} onSelect={(entry) => setId(entry.id)} editing={editing} onEditingChange={setEditing}
+          onMove={(moved, parent) => { const before = items; setItems(items.map((entry) => (entry.id === moved ? { ...entry, parent } : entry))); toast("Moved", { action: { label: "Undo", onClick: () => setItems(before) } }) }}
+          onRename={(changed, name) => setItems((list) => list.map((entry) => (entry.id === changed ? { ...entry, name } : entry)))} />
+      </div>
+      <div className="p-5"><p className="text-sm text-subtle-foreground">{treePath(items, folder?.id).map((entry) => entry.name).join(" / ") || "Files"}</p><p className="mt-1 text-heading">{item.name}</p><ul className="mt-4 grid gap-1 text-muted-foreground">{inside.map((entry) => <li key={entry.id} className={entry.id === id ? "font-strong text-foreground" : undefined}>{entry.name}</li>)}</ul>{inside.length ? null : <p className="text-muted-foreground">Nothing in here yet. Drag a file onto the folder.</p>}</div>
+    </Card>
+  )
+}
+function GanttDemo() {
+  const [monday] = React.useState(() => scheduleDays(new Date(), "week")[0])
+  const at = (days: number) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7 + days)
+  const plan: GanttTask[] = [
+    { id: "measure", title: "Measuring", start: at(0), days: 2, progress: 100, person: "Tuana Sari" }, { id: "plans", title: "Draw plans", start: at(2), days: 3, progress: 100, person: "Tuana Sari", after: ["measure"] }, { id: "wood", title: "Order wood", start: at(4), days: 4, progress: 100, person: "Mara Vogt", after: ["plans"] },
+    { id: "counter", title: "Build the counter", start: at(8), days: 9, progress: 35, person: "Jonas Reil", after: ["wood"] }, { id: "shelves", title: "Build shelves", start: at(11), days: 7, person: "Mara Vogt", after: ["wood"] }, { id: "oil", title: "Oil and dry", start: at(18), days: 4, person: "Jonas Reil", after: ["counter", "shelves"] }, { id: "setup", title: "Set up on site", start: at(24), days: 5, person: "Jonas Reil", after: ["oil"] },
+  ]
+  const [tasks, setTasks] = React.useState(plan)
+  const goal = { title: "Opening", date: at(32) }, left = ganttSlack(tasks, goal.date), days = (count: number) => `${count} ${count === 1 ? "day" : "days"}`
+  return (
+    <div className="grid gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3"><p role="status" className="flex items-center gap-2 font-strong [&_svg]:size-4">{left >= 0 ? <CheckCircleIcon className="text-success" /> : <ExclamationTriangleIcon className="text-destructive" />}{left > 0 ? `${days(left)} to spare until the opening` : left === 0 ? "Just in time, nothing to spare" : `${days(-left)} too late for the opening`}</p><Button size="sm" disabled={tasks.every((task, index) => task.days === plan[index].days && task.start.getTime() === plan[index].start.getTime())} onClick={() => setTasks(plan)}><ArrowUturnLeftIcon />Start over</Button></div>
+      <Card className="overflow-hidden p-0"><Gantt tasks={tasks} onTasksChange={setTasks} goal={goal} /></Card>
+    </div>
+  )
+}
+const EmailDemo = () => <div data-theme="light" className="overflow-hidden border border-border bg-background squircle-xl"><div className="mx-auto max-w-[620px]"><EmailFrame brand="Studio" footer="Studio, Werkhof 4, Leipzig"><EmailTitle>Your code to sign in</EmailTitle><EmailCode>482 915</EmailCode><EmailText>It works for ten minutes. You did not try to sign in? Then delete this mail.</EmailText></EmailFrame></div></div>
+const pictures = [["counter", "Counter Café Linde", "Oiled oak, 3.12 m", "Counter made of oak below three lamps"], ["shelf-oak", "Shelf for a bookshop", "Four boards, two boxes", "Shelf with books"], ["table-oak", "Table for eight", "A top from a single trunk", "Long table with a bowl of fruit"], ["bench-walnut", "Bench in the hallway", "Room for shoes below", "Bench with two cushions"], ["joint", "Dovetails by hand", "Hold without glue", "Two boards joined by dovetails"], ["workshop", "Our workbench", "In use since 1998", "Workbench below a window"]].map(([name, title, description, alt]) => ({ src: `./samples/${name}.svg`, title, description, alt }))
 const stations = [["request", "Request", "Someone writes to you."], ["measuring", "Measuring", "You look at it on site."], ["offer", "Offer", "They know what it costs."], ["making", "Making", "The workshop gets going."], ["invoice", "Invoice", "And it is paid."]]
 
 const code = `import { Slider } from "./slider"
@@ -201,6 +251,11 @@ export function Price() {
 const customers = [["Lena Kurz", 3], ["Daniel Okafor", 1], ["Mei Lin Chen", 2], ["Tomás Herrera", 5], ["Aisha Bello", 1], ["Lucas Moreau", 2], ["Hannah Weiss", 4], ["Kenji Sato", 1], ["Emil Brandt", 2], ["Olivia Brooks", 1]] as const
 
 export const moreDemos: Record<string, React.ReactNode> = {
+  editor: <EditorDemo />,
+  tree: <TreeDemo />,
+  gantt: <GanttDemo />,
+  lightbox: <Gallery images={pictures} />,
+  email: <EmailDemo />,
   schedule: <ScheduleDemo />,
   ruler: <Card className="overflow-hidden p-0"><Ruler defaultValue="measuring"><RulerList aria-label="Stations">{stations.map(([value, name]) => <RulerTrigger key={value} value={value}>{name}</RulerTrigger>)}</RulerList>{stations.map(([value, name, text]) => <RulerContent key={value} value={value} className="px-6 py-7"><p className="text-heading">{name}</p><p className="mt-1 text-muted-foreground">{text}</p></RulerContent>)}</Ruler></Card>,
   workload: <WorkloadDemo />,

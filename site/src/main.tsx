@@ -6,6 +6,7 @@ import "./index.css"
 import { Button } from "../../components/button"
 import { TabNavLink } from "../../components/tabs"
 import { Toaster } from "../../components/toast"
+import { Ai } from "./ai"
 import { Blocks } from "./blocks"
 import { Logo } from "./logo"
 import { Gallery } from "./gallery"
@@ -17,6 +18,7 @@ const views: Record<string, { label: string }> = {
   components: { label: "Components" },
   table: { label: "Table" },
   blocks: { label: "Blocks" },
+  ai: { label: "AI" },
 }
 
 function App() {
@@ -44,9 +46,9 @@ function App() {
   return (
     <>
       <header className="sticky top-0 z-45 border-b border-border bg-background/82 backdrop-blur-lg">
-        <nav aria-label="Stillo" className="flex h-14 items-center gap-5 px-4 sm:px-6">
+        <nav aria-label="Stillo" className="flex h-14 items-center gap-5 px-4 max-sm:gap-3 sm:px-6">
           <a data-home href="#" aria-label="Stillo, start page" className="group/logo shrink-0 rounded-sm text-foreground outline-ring focus-visible:outline-2 focus-visible:outline-offset-4"><Logo /></a>
-          <div className="flex min-w-0 gap-4 overflow-x-auto text-sm font-strong sm:gap-5">
+          <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none] max-sm:gap-2.5 text-sm font-strong sm:gap-5">
             {Object.entries(views).map(([id, { label }]) => <TabNavLink key={id} href={`#${id}`} active={view === id} className="py-[18px]">{label}</TabNavLink>)}
           </div>
           <div className="ml-auto flex items-center gap-1">
@@ -59,6 +61,7 @@ function App() {
       {view === "components" ? <Gallery /> : null}
       {view === "table" ? <TableBuilder /> : null}
       {view === "blocks" ? <Blocks name={name} /> : null}
+      {view === "ai" ? <Ai /> : null}
       <Toaster />
     </>
   )

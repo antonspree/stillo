@@ -598,6 +598,46 @@
       "avoid": "Uploading without a way to cancel. Hiding the limits until something fails.",
       "example": "<Dropzone accept=\"image/*,.pdf\" maxSize={20 * 1024 * 1024} hint=\"Photos and PDF up to 20 MB\" onFiles={add} />\n<FileList>\n  <FileItem name=\"plan.pdf\" size={412000} progress={62} onRemove={cancel} />\n</FileList>\n<ImageInput name=\"Mara Vogt\" onFile={(file) => upload(file)} />"
     },
+    "editor": {
+      "type": "component",
+      "file": "components/editor.tsx",
+      "needs": [
+        "button",
+        "menu",
+        "toggle"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Editor"
+      ],
+      "about": "Text with headings, lists, tasks, quotes and links.",
+      "use": "For notes, offers and descriptions. defaultValue takes HTML, onValueChange returns it cleaned. / opens the menu, selecting text shows the formats, # and - work at the start of a line. Clean HTML on your server as well before other people see it.",
+      "avoid": "One or two sentences, use Textarea. Changing defaultValue later, give the editor a new key instead.",
+      "example": "<Editor label=\"Notes\" defaultValue={note.html} status={saved ? \"Saved\" : \"Saving ...\"} onValueChange={save} />"
+    },
+    "email": {
+      "type": "component",
+      "file": "components/email.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Email",
+        "EmailButton",
+        "EmailCode",
+        "EmailFrame",
+        "EmailImage",
+        "EmailLines",
+        "EmailSteps",
+        "EmailText",
+        "EmailTitle"
+      ],
+      "about": "Building blocks for mails that hold up in every mail program.",
+      "use": "Only on the server: put EmailTitle, EmailText and one EmailButton into Email, run renderToStaticMarkup from react-dom/server and hand the text to your mail service with <!doctype html> in front. Pictures need an absolute address and png or jpg. Ready texts are in the block emails.",
+      "avoid": "Theme classes, they do nothing in a mail. More than one button.",
+      "example": "const html = \"<!doctype html>\" + renderToStaticMarkup(\n  <Email preview=\"It works for ten minutes.\" brand=\"Studio\" footer=\"Studio, Werkhof 4, Leipzig\">\n    <EmailTitle>Your code to sign in</EmailTitle>\n    <EmailCode>482 915</EmailCode>\n    <EmailText>You did not try to sign in? Then delete this mail.</EmailText>\n  </Email>\n)"
+    },
     "empty-state": {
       "type": "component",
       "file": "components/empty-state.tsx",
@@ -640,6 +680,21 @@
       "use": "FormSection titles a part, next to the fields on wide screens or above them with layout=\"stack\". FormGrid puts fields in two columns. FormActions holds the buttons at the end.",
       "avoid": "Short forms with fewer than five fields, use Dialog or a plain grid.",
       "example": "<form>\n  <FormSection title=\"About you\" description=\"Customers see it on offers.\">\n    <FormGrid><Field label=\"First name\"><Input /></Field><Field label=\"Last name\"><Input /></Field></FormGrid>\n  </FormSection>\n  <FormActions><Button type=\"submit\" variant=\"primary\">Save changes</Button></FormActions>\n</form>"
+    },
+    "gantt": {
+      "type": "component",
+      "file": "components/gantt.tsx",
+      "needs": [
+        "avatar"
+      ],
+      "packages": [],
+      "exports": [
+        "Gantt"
+      ],
+      "about": "Work as bars along the days, with what has to wait for what.",
+      "use": "For a project with up to about twenty tasks. after names the tasks that come first, everything behind them slides along. goal is the date that counts: write above the plan what ganttSlack returns, for example “3 days to spare”.",
+      "avoid": "Hours of a day, use Schedule. Tasks without dates, use Checklist.",
+      "example": "const [tasks, setTasks] = useState([\n  { id: \"plan\", title: \"Draw plans\", start: new Date(2027, 0, 13), days: 3, progress: 100 },\n  { id: \"build\", title: \"Build the counter\", start: new Date(2027, 0, 19), days: 9, progress: 35, person: \"Jonas Reil\", after: [\"plan\"] },\n])\nconst goal = { title: \"Opening\", date: new Date(2027, 1, 12) }\n<p>{ganttSlack(tasks, goal.date)} days to spare</p>\n<Card className=\"overflow-hidden p-0\"><Gantt tasks={tasks} onTasksChange={setTasks} goal={goal} /></Card>"
     },
     "glide": {
       "type": "component",
@@ -719,6 +774,25 @@
       "use": "In menus, tooltips and search. KbdGroup takes the keys of one shortcut.",
       "avoid": "Shortcuts that do not work.",
       "example": "<Kbd>Esc</Kbd>\n<KbdGroup keys={[\"⌘\", \"K\"]} />"
+    },
+    "lightbox": {
+      "type": "component",
+      "file": "components/lightbox.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Gallery",
+        "Lightbox"
+      ],
+      "about": "Pictures over the whole window, with zoom and a row of small ones.",
+      "use": "Gallery is the grid that opens it. Use Lightbox alone when your pictures already sit somewhere: index says which one shows, null closes it. alt describes the picture, title is what people read.",
+      "avoid": "Pictures that only decorate. A single small picture inside a text.",
+      "example": "<Gallery images={[{ src: \"/counter.jpg\", alt: \"Counter made of oak\", title: \"Counter Café Linde\", description: \"Oiled oak, 3.12 m\" }]} />"
     },
     "list": {
       "type": "component",
@@ -1396,6 +1470,21 @@
       "avoid": "The state of an order, use Steps. Inner thoughts, Chat shows those.",
       "example": "<Trace busy title=\"Working on your offer\">\n  <TraceStep icon={<MagnifyingGlassIcon />} title=\"Searched orders\" time=\"0.8 s\" />\n  <TraceStep icon={<DocumentTextIcon />} title=\"Read 3 files\" time=\"2.1 s\"><TraceSources><TraceSource href=\"#\">measurements.pdf</TraceSource></TraceSources></TraceStep>\n  <TraceStep status=\"busy\" title=\"Calculating the price\" />\n</Trace>"
     },
+    "tree": {
+      "type": "component",
+      "file": "components/tree.tsx",
+      "needs": [],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Tree"
+      ],
+      "about": "Folders inside folders, to open, move and rename.",
+      "use": "For files, categories and pages with more than one level. items is one flat list, parent says where something lies. onMove turns dragging on, onRename double click and F2. treePath gives you the way to an item for a Breadcrumb. Offer moving in a Menu too, touch screens do not drag.",
+      "avoid": "One level, use List. Navigation of an app, use SidebarTree.",
+      "example": "<Tree\n  aria-label=\"Files\"\n  items={[{ id: \"plans\", name: \"Plans\", folder: true }, { id: \"p1\", name: \"Counter.pdf\", parent: \"plans\" }]}\n  defaultOpen={[\"plans\"]} selected={id} onSelect={(item) => setId(item.id)}\n  onMove={(id, parent) => move(id, parent)} onRename={(id, name) => rename(id, name)}\n/>"
+    },
     "workload": {
       "type": "component",
       "file": "components/workload.tsx",
@@ -1688,6 +1777,24 @@
       "avoid": "Small things, use toast.",
       "example": "<DialogSuccess open={open} onOpenChange={setOpen} title=\"Payment received\" actionLabel=\"Open invoice\" onAction={go} />"
     },
+    "emails": {
+      "type": "block",
+      "file": "blocks/emails.tsx",
+      "needs": [
+        "email",
+        "segment"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Emails"
+      ],
+      "about": "Five ready mails to look at: welcome, code, order, reminder, invitation.",
+      "use": "Copy the content of one into Email on your server and replace the values. Keep Emails itself for your own preview while you write.",
+      "avoid": "Sending without a text version and without your address in the footer.",
+      "example": "<Emails brand=\"Studio\" footer=\"Studio, Werkhof 4, Leipzig\" />"
+    },
     "form-plan": {
       "type": "block",
       "file": "blocks/form-plan.tsx",
@@ -1778,6 +1885,24 @@
       "avoid": "Showing it after everything is done.",
       "example": "<Onboarding tasks={tasks} defaultDone={[]} onDoneChange={save} />"
     },
+    "page-blog": {
+      "type": "block",
+      "file": "blocks/page-blog.tsx",
+      "needs": [
+        "button",
+        "segment"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "PageBlog"
+      ],
+      "about": "A blog: filter by topic, a large first post, the article itself.",
+      "use": "Pass your posts, content is your rendered text. onOpen tells you to change the address. For search engines give every post its own page and use defaultPost there.",
+      "avoid": "Pictures without alt. More than about six topics.",
+      "example": "<PageBlog posts={posts} defaultPost={slug} onOpen={(id) => router.push(id ? `/blog/${id}` : \"/blog\")} />"
+    },
     "page-calendar": {
       "type": "block",
       "file": "blocks/page-calendar.tsx",
@@ -1800,6 +1925,26 @@
       "use": "Start here for appointments and planning. onChange gets all events after every change. Uses schedule and calendar.",
       "avoid": "A single date in a form, use DatePicker.",
       "example": "<PageCalendar events={events} people={people} onChange={save} />"
+    },
+    "page-help": {
+      "type": "block",
+      "file": "blocks/page-help.tsx",
+      "needs": [
+        "avatar",
+        "button",
+        "accordion",
+        "input"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "PageHelp"
+      ],
+      "about": "Help that searches while people type, with topics and someone to talk to.",
+      "use": "Write questions the way customers ask them, the answer starts with yes, no or the first step. onFeedback says which answers do not help. contact is always there.",
+      "avoid": "Hiding how to reach you. Answers with only a link.",
+      "example": "<PageHelp topics={topics} questions={questions} onFeedback={(id, helped) => save(id, helped)} />"
     },
     "page-invoice": {
       "type": "block",
@@ -1884,6 +2029,21 @@
       "avoid": "Metric tiles above the list that nobody asked for.",
       "example": "<PageList />"
     },
+    "page-not-found": {
+      "type": "block",
+      "file": "blocks/page-not-found.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [],
+      "exports": [
+        "PageNotFound"
+      ],
+      "about": "404, laid out with folding rulers.",
+      "use": "In Next.js as app/not-found.tsx, in React Router as the path *. action adds a second way out, for example help.",
+      "avoid": "Blaming people. Leading them away by itself.",
+      "example": "<PageNotFound homeHref=\"/\" action={<Button asChild><a href=\"/help\">Open help</a></Button>} />"
+    },
     "page-pricing": {
       "type": "block",
       "file": "blocks/page-pricing.tsx",
@@ -1954,6 +2114,46 @@
       "use": "Start here for settings and accounts. Deleting comes last.",
       "avoid": "A sidebar for fewer than eight sub pages.",
       "example": "<PageSettings />"
+    },
+    "page-shop": {
+      "type": "block",
+      "file": "blocks/page-shop.tsx",
+      "needs": [
+        "button",
+        "empty-state",
+        "field",
+        "input",
+        "side-panel",
+        "spinner"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "PageShop"
+      ],
+      "about": "A shop from the first look to the order: list, product, cart, checkout.",
+      "use": "Pass products with their variants. onOrder gets lines, address and choices. Work out prices again on your server and take cards only through your payment provider.",
+      "avoid": "Fields for card numbers in this form. Costs that first show up at the end.",
+      "example": "<PageShop products={products} shipping={shipping} payments={payments} currency=\"EUR\" onOrder={async (order) => (await create(order)) ? undefined : \"This piece is sold out.\"} />"
+    },
+    "page-status": {
+      "type": "block",
+      "file": "blocks/page-status.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "PageStatus"
+      ],
+      "about": "Says if everything runs, with 90 days per service and what happened.",
+      "use": "problem replaces “Everything runs” while something is broken. Write incidents plainly: what did not work, why, and what is different now. Host the page away from your app.",
+      "avoid": "Green while customers cannot work.",
+      "example": "<PageStatus now={new Date()} services={services} incidents={incidents} problem={{ title: \"Checkout is down\", text: \"We found the cause and are working on it.\" }} />"
     },
     "pipeline": {
       "type": "block",
@@ -2262,6 +2462,15 @@
     "dropzone.tsx": [
       "d44e0de6bce6"
     ],
+    "editor.tsx": [
+      "dfc81498950e"
+    ],
+    "email.tsx": [
+      "57850675b167"
+    ],
+    "emails.tsx": [
+      "5ad3598c8c62"
+    ],
     "empty-state.tsx": [
       "6bf047dcf621"
     ],
@@ -2277,6 +2486,9 @@
     ],
     "form.tsx": [
       "e472d089e779"
+    ],
+    "gantt.tsx": [
+      "c8390122e09a"
     ],
     "glide.tsx": [
       "dd0140c71919"
@@ -2296,6 +2508,9 @@
     ],
     "kbd.tsx": [
       "96c016f5d731"
+    ],
+    "lightbox.tsx": [
+      "c7ff3b75f196"
     ],
     "list.tsx": [
       "ad135b263163",
@@ -2321,9 +2536,15 @@
     "onboarding.tsx": [
       "dcf7547158d0"
     ],
+    "page-blog.tsx": [
+      "479e172e5af5"
+    ],
     "page-calendar.tsx": [
       "a11e93f54be5",
       "266847bccc2c"
+    ],
+    "page-help.tsx": [
+      "9fde4f180a28"
     ],
     "page-invoice.tsx": [
       "68e6d6f108db"
@@ -2335,6 +2556,9 @@
       "8f15b2fde3c6",
       "c5a68253cd4c"
     ],
+    "page-not-found.tsx": [
+      "4f1a54e7166f"
+    ],
     "page-pricing.tsx": [
       "3e854ec5c3d1"
     ],
@@ -2344,6 +2568,12 @@
     "page-settings.tsx": [
       "f4b270fd0145",
       "6967e6f349af"
+    ],
+    "page-shop.tsx": [
+      "afb3c1757dd0"
+    ],
+    "page-status.tsx": [
+      "130ea9c244b9"
     ],
     "page.tsx": [
       "4130790478a3"
@@ -2464,6 +2694,9 @@
     ],
     "trace.tsx": [
       "d4bf2ca9ac87"
+    ],
+    "tree.tsx": [
+      "b3e46e774e53"
     ],
     "upload-files.tsx": [
       "2de730732f33"

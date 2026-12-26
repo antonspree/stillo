@@ -17,6 +17,7 @@ const HELP = `stillo ${version}
   npx stillo add --all         copy everything
   npx stillo list              show all components and blocks
   npx stillo docs button       show how to use one component
+  npx stillo mcp               connect Stillo to an AI assistant
 
 Options
   --dir <path>    folder for the components (default: components/stillo)
@@ -228,11 +229,16 @@ function docs() {
   }
 }
 
-const commands = { init, add, list, docs }
+async function mcp() {
+  const { serve } = await import("./mcp.mjs")
+  await serve({ registry, version, pkgRoot, cwd })
+}
+
+const commands = { init, add, list, docs, mcp }
 try {
   if (options.version) console.log(version)
   else if (options.help || !command) console.log(HELP)
-  else if (Object.hasOwn(commands, command)) commands[command]()
+  else if (Object.hasOwn(commands, command)) await commands[command]()
   else throw new UserError(`Unknown command "${command}".\n\n${HELP}`)
 } catch (error) {
   if (!(error instanceof UserError)) throw error
