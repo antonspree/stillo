@@ -1,10 +1,10 @@
 {
   "name": "stillo",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Quiet React components and blocks you own: dashboard, chat, sign in, table, sidebar and everything around them. With design rules for AI tools.",
   "license": "MIT",
   "author": "Anton Spreemann",
-  "homepage": "https://antonspree.github.io/stillo/",
+  "homepage": "https://stilloui.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/antonspree/stillo.git"

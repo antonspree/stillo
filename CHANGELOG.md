@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- `calendar`: `language` writes months and weekdays in any language. `page-calendar` uses it, so the small month follows the big calendar.
+- `schedule`: in narrow windows the titles of events next to each other run downwards and stay readable.
+- Stillo has its own address: [stilloui.com](https://stilloui.com/).
+
 ## 0.5.0
 
 New blocks
@@ -50,7 +56,7 @@ No new packages are needed.
 
 New
 
-- 25 blocks: dashboard, chat, inbox, sign in, sign up, onboarding, plans, uploads, usage, search, seven dialogs and more. [See them all](https://antonspree.github.io/stillo/#blocks). Many are adapted from [blocks.so](https://blocks.so) by Ephraim Duncan.
+- 25 blocks: dashboard, chat, inbox, sign in, sign up, onboarding, plans, uploads, usage, search, seven dialogs and more. [See them all](https://stilloui.com/#blocks). Many are adapted from [blocks.so](https://blocks.so) by Ephraim Duncan.
 - 19 components: `accordion`, `callout`, `chart`, `chat`, `checklist`, `choice-card`, `collapsible`, `dropzone`, `form`, `kbd`, `notifications`, `popover`, `progress`, `prompt`, `separator`, `sidebar-parts`, `stat`, `steps` and `tile`.
 - `input`: `IconInput`, `PasswordInput` and `CopyInput`.
 - `command`: `CommandText`, `CommandFilters` and `CommandFooter`.
@@ -66,7 +72,7 @@ Changed
 
 New
 
-- `data-table`: search, filters, sorting, columns, selection, groups, totals and editing, each of them optional. Try it in the [table builder](https://antonspree.github.io/stillo/#table).
+- `data-table`: search, filters, sorting, columns, selection, groups, totals and editing, each of them optional. Try it in the [table builder](https://stilloui.com/#table).
 - `sidebar`, `topbar` and `dock`: three kinds of navigation in one look.
 - `command`: search that jumps anywhere, opened with ⌘K.
 - `tooltip` and `glide`.

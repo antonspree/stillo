@@ -103,6 +103,7 @@ export function PageCalendar({ events: given, people = team, onChange, view: fir
             month={date}
             onMonthChange={go}
             today={now}
+            language={language}
             onDayClick={go}
             modifiers={{ shown: view === "month" ? [] : days }}
             modifiersClassNames={{ shown: view === "week" ? "bg-accent first:rounded-l-[8px] last:rounded-r-[8px]" : "bg-accent rounded-[8px]" }}

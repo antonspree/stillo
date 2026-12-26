@@ -323,12 +323,14 @@ function Schedule({ events, groups = [], date, view = "week", hours = [7, 18], w
           >
             {layout(timed[column].map((event) => ({ event, from: event.start < day ? first : Math.max(first, hourOf(event.start)), to: event.end >= addDays(day, 1) ? last : Math.min(last, hourOf(event.end)) }))).map(({ event, from, to, lane, lanes }) => {
               const slim = view === "week" && (lanes > 1 || weekend(day)), short = to - from < 0.8
+              // Next to each other in a narrow window, titles run downwards instead of breaking inside words.
+              const turn = slim && to - from >= 1.4
               return (
                 <React.Fragment key={event.id}>
                   {details(event,
                     <div
                       style={{ ...paint(event), top: (from - first) * HOUR + 1, height: Math.max(18, (to - from) * HOUR - 3), left: `calc(${(lane / lanes) * 100}% + 3px)`, width: `calc(${100 / lanes}% - 6px)` }}
-                      className={cn("absolute", draft?.id === event.id ? "z-20" : open === event.id ? "z-10" : "")}
+                      className={cn("absolute", slim && "@container", draft?.id === event.id ? "z-20" : open === event.id ? "z-10" : "")}
                     >
                       <button
                         type="button"
@@ -339,9 +341,9 @@ function Schedule({ events, groups = [], date, view = "week", hours = [7, 18], w
                         onContextMenu={(menu) => { if (dragging.current) menu.preventDefault() }}
                         onKeyDown={keys(event)}
                         onClick={toggle(event)}
-                        className={cn(tile, "flex size-full flex-col overflow-hidden rounded-[8px] px-[9px] hover:shadow-hover [-webkit-touch-callout:none]", short ? "justify-center py-0" : "py-[5px]", slim && "px-[7px] text-[12px] leading-4", onEventChange && "cursor-grab", draft?.id === event.id && "cursor-grabbing shadow-popover", open === event.id && "shadow-[inset_0_0_0_1.5px_var(--event)]")}
+                        className={cn(tile, "flex size-full flex-col overflow-hidden rounded-[8px] px-[9px] hover:shadow-hover [-webkit-touch-callout:none]", short ? "justify-center py-0" : "py-[5px]", slim && "px-[7px] text-[12px] leading-4", turn ? "@max-[64px]:items-center @max-[64px]:px-0 @max-[64px]:py-[7px]" : slim && "@max-[64px]:px-1", onEventChange && "cursor-grab", draft?.id === event.id && "cursor-grabbing shadow-popover", open === event.id && "shadow-[inset_0_0_0_1.5px_var(--event)]")}
                       >
-                        <span lang={language} className={cn("max-w-full shrink-0 font-semibold", slim && !short ? "wrap-break-word hyphens-auto" : "truncate")}>{nameOf(event)}</span>
+                        <span lang={language} className={cn("max-w-full shrink-0 font-semibold", slim && !short ? "wrap-break-word hyphens-auto" : "truncate", slim && !short && !turn && "line-clamp-2", turn && "@max-[64px]:max-h-full @max-[64px]:truncate @max-[64px]:[writing-mode:vertical-rl]")}>{nameOf(event)}</span>
                         {slim || short ? null : <span className="max-w-full shrink-0 truncate text-muted-foreground tabular-nums">{span(event)}</span>}
                       </button>
                       {onEventChange && sameDay(event.start, event.end) ? <span aria-hidden onPointerDown={grab(event, true)} className="absolute inset-x-1 -bottom-[3px] h-2 cursor-ns-resize touch-none pointer-coarse:hidden" /> : null}

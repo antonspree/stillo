@@ -15,14 +15,29 @@ const picked = "[&>button]:bg-brand! [&>button]:font-semibold [&>button]:text-br
 type CalendarProps = DayPickerProps & {
   /** fill has larger days and takes the whole width. */
   size?: "sm" | "fill"
+  /** Language tag for months and weekdays, for example "de-DE". */
+  language?: string
 }
 
-function Calendar({ size = "sm", className, classNames, ...props }: CalendarProps) {
+/** Month and weekday names from the browser, so no language files are needed. */
+function names(language: string): Pick<DayPickerProps, "formatters" | "labels"> {
+  const month = new Intl.DateTimeFormat(language, { month: "long", year: "numeric" }), short = new Intl.DateTimeFormat(language, { weekday: "short" })
+  const long = new Intl.DateTimeFormat(language, { weekday: "long" }), full = new Intl.DateTimeFormat(language, { dateStyle: "full" })
+  return {
+    formatters: { formatCaption: (day) => month.format(day), formatWeekdayName: (day) => short.format(day).replace(".", "").slice(0, 2) },
+    labels: { labelGrid: (day) => month.format(day), labelWeekday: (day) => long.format(day), labelDayButton: (day) => full.format(day) },
+  }
+}
+
+function Calendar({ size = "sm", language, formatters, labels, className, classNames, ...props }: CalendarProps) {
   const fill = size === "fill"
+  const words = React.useMemo(() => (language ? names(language) : undefined), [language])
   return (
     <DayPicker
       showOutsideDays
       weekStartsOn={1}
+      formatters={{ ...words?.formatters, ...formatters }}
+      labels={{ ...words?.labels, ...labels }}
       className={cn("text-sm", className)}
       classNames={{
         months: cn("relative", fill && "flex flex-wrap gap-x-8 gap-y-5"),
@@ -104,6 +119,7 @@ function CalendarRange({ value, defaultValue, onValueChange, presets, months = 1
         <div className="min-w-0 flex-1 p-4 @max-[440px]:px-3" onPointerLeave={() => setOver(null)}>
           <Calendar
             size="fill"
+            language={language}
             fixedWeeks
             {...calendar}
             classNames={{ ...(shown && same(shown.from, shown.to) ? { range_start: picked, range_end: picked } : {}), ...calendar?.classNames }}

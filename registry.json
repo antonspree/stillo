@@ -145,7 +145,7 @@
         "CalendarRange"
       ],
       "about": "A month to pick a day from, or a span of days with CalendarRange.",
-      "use": "For a visible calendar on a page. CalendarRange takes presets like “This week” and shows the length below. size=\"fill\" gives larger days. Pass calendar={{ locale }} from react-day-picker/locale for month names.",
+      "use": "For a visible calendar on a page. CalendarRange takes presets like “This week” and shows the length below. size=\"fill\" gives larger days. language=\"de-DE\" writes months and weekdays in that language.",
       "avoid": "Inside a form. DatePicker and DateRangePicker take less room.",
       "example": "<Card className=\"p-0\">\n  <CalendarRange value={range} onValueChange={setRange} presets={[{ label: \"This week\", from: monday, to: sunday }]} />\n</Card>"
     },
@@ -2146,7 +2146,8 @@
       "e98f28a7fa51"
     ],
     "calendar.tsx": [
-      "714aabba5db5"
+      "714aabba5db5",
+      "4bdb84de63a5"
     ],
     "callout.tsx": [
       "6ee9ba79bb21"
@@ -2321,7 +2322,8 @@
       "dcf7547158d0"
     ],
     "page-calendar.tsx": [
-      "a11e93f54be5"
+      "a11e93f54be5",
+      "266847bccc2c"
     ],
     "page-invoice.tsx": [
       "68e6d6f108db"
@@ -2371,7 +2373,8 @@
       "0ea5c644865a"
     ],
     "schedule.tsx": [
-      "3eab4a1d97af"
+      "3eab4a1d97af",
+      "ffb1dfcb2360"
     ],
     "scroll-area.tsx": [
       "67a932e60434"

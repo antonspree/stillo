@@ -7,7 +7,7 @@
 
 Quiet React components and blocks you own. One clear action per view, details without page changes.
 
-**[See it live](https://antonspree.github.io/stillo/)** · [Blocks](https://antonspree.github.io/stillo/#blocks) · [Table builder](https://antonspree.github.io/stillo/#table) · [Changelog](CHANGELOG.md)
+**[See it live](https://stilloui.com/)** · [Blocks](https://stilloui.com/#blocks) · [Table builder](https://stilloui.com/#table) · [Changelog](CHANGELOG.md)
 
 ```bash
 npx stillo init
@@ -102,7 +102,7 @@ const columns: DataTableColumn<Order>[] = [
 <DataTable data={orders} columns={columns} title="Orders" selectable exportName="orders" />
 ```
 
-The type of a column decides its format, filter and alignment. Everything else is a prop. The [table builder](https://antonspree.github.io/stillo/#table) shows them all and writes the code for you.
+The type of a column decides its format, filter and alignment. Everything else is a prop. The [table builder](https://stilloui.com/#table) shows them all and writes the code for you.
 
 ## Navigation
 
