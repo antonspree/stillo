@@ -63,7 +63,7 @@ function InvoiceCard() {
   )
 }
 
-function Hero() {
+function Hero({ dark }: { dark: boolean }) {
   const host = React.useRef<HTMLElement>(null)
   const canvas = React.useRef<HTMLCanvasElement>(null)
   React.useEffect(() => {
@@ -85,6 +85,9 @@ function Hero() {
           <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Square2StackIcon />npx stillo init</Button>
           <Button size="lg" asChild><a href="#components">See components</a></Button>
         </div>
+        <a href="https://www.producthunt.com/products/stillo?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-stillo" target="_blank" rel="noopener noreferrer" className="mt-7 rounded-[10px] outline-offset-4 outline-ring focus-visible:outline-2">
+          <img key={String(dark)} width={250} height={54} className="block h-[54px] w-[250px]" alt="Stillo on Product Hunt: Quiet React components you own, with rules for your AI" src={`https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1384299&theme=${dark ? "dark" : "light"}`} />
+        </a>
       </div>
       {/* Around the title on wide screens, below it everywhere else. */}
       <div className="flex flex-wrap items-center justify-center gap-4 px-4 pb-24 xl:pointer-events-none xl:absolute xl:inset-0 xl:block xl:p-0 xl:*:pointer-events-auto xl:*:absolute">
@@ -320,7 +323,7 @@ const steps = [["Set up the theme and the AI rules", "npx stillo init"], ["Copy 
 export function Landing({ dark }: { dark: boolean }) {
   return (
     <>
-      <Hero />
+      <Hero dark={dark} />
       <Compare />
       <LiveApp />
       <BlockShow />
