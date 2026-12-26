@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { DropdownMenu } from "radix-ui"
-import { CheckIcon } from "@heroicons/react/16/solid"
+import { CheckIcon, ChevronRightIcon } from "@heroicons/react/16/solid"
 
 import { cn } from "./cn"
 
@@ -18,6 +18,7 @@ const Menu = DropdownMenu.Root
 const MenuTrigger = DropdownMenu.Trigger
 const MenuGroup = DropdownMenu.Group
 const MenuRadioGroup = DropdownMenu.RadioGroup
+const MenuSub = DropdownMenu.Sub
 
 function MenuContent({ className, align = "start", ...props }: React.ComponentProps<typeof DropdownMenu.Content>) {
   return (
@@ -33,12 +34,17 @@ function MenuContent({ className, align = "start", ...props }: React.ComponentPr
   )
 }
 
+/** The keys that do the same, at the end of an item. */
+function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+  return <span data-slot="menu-shortcut" className={cn("ml-auto pl-5 text-caption leading-5 whitespace-nowrap text-subtle-foreground", className)} {...props} />
+}
+
 type WithDescription = {
   /** Second line. Only use it when the label alone is unclear. */
   description?: React.ReactNode
 }
 
-function ItemText({ children, description }: React.PropsWithChildren<WithDescription>) {
+function MenuItemText({ children, description }: React.PropsWithChildren<WithDescription>) {
   return (
     <span className="min-w-0 flex-1">
       {children}
@@ -48,9 +54,14 @@ function ItemText({ children, description }: React.PropsWithChildren<WithDescrip
 }
 
 type MenuItemProps = React.ComponentProps<typeof DropdownMenu.Item> &
-  WithDescription & { icon?: React.ReactNode; destructive?: boolean }
+  WithDescription & {
+    icon?: React.ReactNode
+    destructive?: boolean
+    /** The keys that do the same, for example "⌘ D". Shown only, the item does not listen for them. */
+    shortcut?: React.ReactNode
+  }
 
-function MenuItem({ className, icon, description, destructive, children, ...props }: MenuItemProps) {
+function MenuItem({ className, icon, description, destructive, shortcut, children, ...props }: MenuItemProps) {
   return (
     <DropdownMenu.Item
       className={cn(
@@ -61,7 +72,8 @@ function MenuItem({ className, icon, description, destructive, children, ...prop
       {...props}
     >
       {icon}
-      <ItemText description={description}>{children}</ItemText>
+      <MenuItemText description={description}>{children}</MenuItemText>
+      {shortcut ? <MenuShortcut>{shortcut}</MenuShortcut> : null}
     </DropdownMenu.Item>
   )
 }
@@ -72,7 +84,7 @@ function MenuRadioItem({ className, icon, description, children, ...props }: Men
   return (
     <DropdownMenu.RadioItem className={cn(menuItemStyles, className)} {...props}>
       {icon}
-      <ItemText description={description}>{children}</ItemText>
+      <MenuItemText description={description}>{children}</MenuItemText>
       <DropdownMenu.ItemIndicator>
         <CheckIcon className="text-foreground!" />
       </DropdownMenu.ItemIndicator>
@@ -99,6 +111,25 @@ function MenuCheckboxItem({ className, children, onSelect, ...props }: React.Com
   )
 }
 
+/** Opens a second menu beside the first: <MenuSub><MenuSubTrigger>…</MenuSubTrigger><MenuSubContent>…</MenuSubContent></MenuSub> */
+function MenuSubTrigger({ className, icon, children, ...props }: React.ComponentProps<typeof DropdownMenu.SubTrigger> & { icon?: React.ReactNode }) {
+  return (
+    <DropdownMenu.SubTrigger className={cn(menuItemStyles, "data-[state=open]:bg-accent", className)} {...props}>
+      {icon}
+      <MenuItemText>{children}</MenuItemText>
+      <ChevronRightIcon />
+    </DropdownMenu.SubTrigger>
+  )
+}
+
+function MenuSubContent({ className, ...props }: React.ComponentProps<typeof DropdownMenu.SubContent>) {
+  return (
+    <DropdownMenu.Portal>
+      <DropdownMenu.SubContent sideOffset={6} alignOffset={-5} collisionPadding={8} className={cn(menuSurfaceStyles, className)} {...props} />
+    </DropdownMenu.Portal>
+  )
+}
+
 function MenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownMenu.Label>) {
   return <DropdownMenu.Label className={cn(menuLabelStyles, className)} {...props} />
 }
@@ -118,6 +149,11 @@ export {
   MenuCheckboxItem,
   MenuLabel,
   MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubTrigger,
+  MenuSubContent,
+  MenuItemText,
   menuSurfaceStyles,
   menuItemStyles,
   menuLabelStyles,

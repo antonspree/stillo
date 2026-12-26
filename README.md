@@ -78,6 +78,15 @@ const chat = useChat({
 })
 ```
 
+While the assistant works, `trace` shows its steps. `questionnaire` lets it ask back before it starts:
+
+```tsx
+<Questionnaire
+  questions={[{ id: "wood", question: "Which wood should I price?", options: [{ value: "oak", label: "Oak" }, { value: "ash", label: "Ash" }] }]}
+  onDone={(answers) => chat.send(JSON.stringify(answers))}
+/>
+```
+
 ## Table
 
 ```tsx
@@ -103,7 +112,7 @@ The type of a column decides its format, filter and alignment. Everything else i
 | `sidebar` | Many areas, long sessions |
 | `dock` | The content should fill the window |
 
-`command` adds a search with ⌘K to each of them.
+`command` adds a search with ⌘K to each of them. For websites there is `navigation-menu`, with `drawer` for the same links on phones.
 
 ## Icons
 

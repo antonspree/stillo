@@ -10,7 +10,7 @@ import { Card } from "../../components/card"
 import { Checkbox, ChoiceLabel, Radio, RadioGroup, Switch } from "../../components/choice"
 import { Combobox } from "../../components/combobox"
 import { Confirm } from "../../components/confirm"
-import { DatePicker } from "../../components/date-picker"
+import { DatePicker, DateRangePicker } from "../../components/date-picker"
 import { Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogTrigger } from "../../components/dialog"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandTrigger } from "../../components/command"
 import { Dock, DockDocument, DockItem, DockSeparator, DockSettings } from "../../components/dock"
@@ -32,6 +32,7 @@ import { Topbar, TopbarLabel, TopbarLink } from "../../components/topbar"
 import { Glide } from "../../components/glide"
 import { toast } from "../../components/toast"
 import { Command } from "./command"
+import { moreDemos } from "./gallery-more"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../components/accordion"
 import { Callout } from "../../components/callout"
@@ -73,7 +74,11 @@ function VisibilityMenu() {
 }
 function DateDemo() {
   const [date, setDate] = React.useState(new Date(2026, 11, 29, 9, 30))
-  return <Field label="Date" className="max-w-80"><DatePicker withTime language="en-GB" value={date} onValueChange={setDate} /></Field>
+  return <Field label="Date" ><DatePicker withTime language="en-GB" value={date} onValueChange={setDate} /></Field>
+}
+function PeriodDemo() {
+  const [range, setRange] = React.useState({ from: new Date(2026, 11, 1), to: new Date(2026, 11, 31) })
+  return <Field label="Period"><DateRangePicker language="en-GB" value={range} onValueChange={setRange} presets={[{ label: "December", from: new Date(2026, 11, 1), to: new Date(2026, 11, 31) }, { label: "This year", from: new Date(2026, 0, 1), to: new Date(2026, 11, 31) }]} /></Field>
 }
 function ComboboxDemo() {
   const [person, setPerson] = React.useState("Mara Vogt")
@@ -332,7 +337,7 @@ const demos: Record<string, React.ReactNode> = {
   ),
   select: <Select defaultValue="fixed"><Field label="Billing" className="max-w-72"><SelectTrigger><SelectValue /></SelectTrigger></Field><SelectContent><SelectItem value="fixed">Fixed price</SelectItem><SelectItem value="hours">By the hour</SelectItem><SelectItem value="monthly">Monthly plan</SelectItem></SelectContent></Select>,
   combobox: <ComboboxDemo />,
-  "date-picker": <DateDemo />,
+  "date-picker": <div className="grid gap-4 sm:grid-cols-2"><DateDemo /><PeriodDemo /></div>,
   choice: (
     <div className="grid gap-x-12 gap-y-5 sm:grid-cols-2">
       <div className="grid content-start gap-3"><ChoiceLabel control={<Checkbox defaultChecked />}>Attach a PDF</ChoiceLabel><ChoiceLabel control={<Checkbox />} description="Goes to your account address.">Copy to me</ChoiceLabel></div>
@@ -418,6 +423,8 @@ const demos: Record<string, React.ReactNode> = {
   kbd: <div className={row}><Kbd>Esc</Kbd><KbdGroup keys={["⌘", "K"]} /><KbdGroup keys={["↑", "↓"]} /></div>,
   skeleton: <Card aria-busy className="grid gap-3"><Skeleton className="h-3.5 w-14" /><Skeleton className="h-5 w-3/5" /><Skeleton className="h-3.5 w-2/5" /></Card>,
 }
+
+Object.assign(demos, moreDemos)
 
 const items = registry.items as Record<string, { about: string; use: string; type: string }>
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0
+
+New
+
+- Input: `slider` (one value, a range, or flat as `SliderField`), `input-otp`, `toggle`, `button-group` and `spinner`.
+- Menus: `context-menu`, `menubar`, `hover-card` and `drawer`, which closes with a pull.
+- Navigation: `navigation-menu`, `breadcrumb` and `pagination`.
+- Dates: `calendar` with `CalendarRange` for a span of days and presets. `date-picker` has a `DateRangePicker`.
+- Content: `carousel`, `resizable`, `scroll-area`, `code-block` and `aspect-ratio`.
+- Assistant: `questionnaire` asks back, `trace` shows the steps, `marker` says what happened in between.
+- `menu`: `shortcut` on items and `MenuSub` for a second level.
+
+Changed
+
+- `Calendar` moved from `date-picker` to `calendar`. The old import still works.
+- A `Button` with `aria-busy` keeps its full color while it waits.
+
+No new packages are needed.
+
 ## 0.3.1
 
 - `chat` keeps following long answers. It stopped when the text grew faster than it scrolled.

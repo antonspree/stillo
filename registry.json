@@ -35,6 +35,19 @@
       "avoid": "Hiding something everyone needs. Accordions inside accordions.",
       "example": "<Accordion type=\"single\" collapsible defaultValue=\"log\">\n  <AccordionItem value=\"log\">\n    <AccordionTrigger meta=\"3 of 4\">Details</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n</Accordion>"
     },
+    "aspect-ratio": {
+      "type": "component",
+      "file": "components/aspect-ratio.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "AspectRatio"
+      ],
+      "about": "Holds a picture, a video or a map in a fixed shape.",
+      "use": "Put an img, video or iframe straight inside, it fills the shape. ratio is width divided by height.",
+      "avoid": "Text inside. It gets cut off.",
+      "example": "<AspectRatio ratio={16 / 9}><img src={photo} alt=\"Counter made of oak\" /></AspectRatio>"
+    },
     "avatar": {
       "type": "component",
       "file": "components/avatar.tsx",
@@ -66,6 +79,41 @@
       "avoid": "Color without a word. A badge as a button.",
       "example": "<Badge variant=\"success\"><CheckIcon />Confirmed</Badge>"
     },
+    "breadcrumb": {
+      "type": "component",
+      "file": "components/breadcrumb.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Breadcrumb",
+        "BreadcrumbLink",
+        "BreadcrumbMore",
+        "BreadcrumbPage"
+      ],
+      "about": "Shows where a page sits and leads back up.",
+      "use": "From three levels on. The arrows come by themselves. With more than four levels put the ones in between into BreadcrumbMore as MenuItems.",
+      "avoid": "Two levels, a back link is enough there. The current page as a link.",
+      "example": "<Breadcrumb>\n  <BreadcrumbLink href=\"/orders\">Orders</BreadcrumbLink>\n  <BreadcrumbMore><MenuItem>Leipzig</MenuItem></BreadcrumbMore>\n  <BreadcrumbLink href=\"/orders/linde\">Café Linde</BreadcrumbLink>\n  <BreadcrumbPage>Measurements</BreadcrumbPage>\n</Breadcrumb>"
+    },
+    "button-group": {
+      "type": "component",
+      "file": "components/button-group.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "ButtonGroup",
+        "ButtonGroupText"
+      ],
+      "about": "Buttons that belong together, joined into one shape.",
+      "use": "A main action with a menu next to it, back and forward, or less and more with ButtonGroupText in between. All in the same variant. Give the group an aria-label.",
+      "avoid": "Switching views, use Segment. Unrelated actions.",
+      "example": "<ButtonGroup aria-label=\"Send\">\n  <Button variant=\"primary\">Send invoice</Button>\n  <Menu>\n    <MenuTrigger asChild><Button variant=\"primary\" size=\"icon\" aria-label=\"More ways to send\"><ChevronDownIcon /></Button></MenuTrigger>\n    <MenuContent align=\"end\"><MenuItem icon={<ClockIcon />}>Send later</MenuItem></MenuContent>\n  </Menu>\n</ButtonGroup>"
+    },
     "button": {
       "type": "component",
       "file": "components/button.tsx",
@@ -81,6 +129,25 @@
       "use": "Exactly one primary per view, everything else is secondary (default) or ghost. Sizes: md by default, sm next to titles and in cards, lg to finish a form. Use asChild for links.",
       "avoid": "Two primary buttons side by side. Labels like OK or Submit.",
       "example": "<Button variant=\"primary\">Send invoice</Button>\n<Button size=\"sm\"><Square2StackIcon />Copy link</Button>\n<Button size=\"icon-sm\" aria-label=\"Search\"><MagnifyingGlassIcon /></Button>"
+    },
+    "calendar": {
+      "type": "component",
+      "file": "components/calendar.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "@heroicons/react",
+        "react-day-picker"
+      ],
+      "exports": [
+        "Calendar",
+        "CalendarRange"
+      ],
+      "about": "A month to pick a day from, or a span of days with CalendarRange.",
+      "use": "For a visible calendar on a page. CalendarRange takes presets like “This week” and shows the length below. size=\"fill\" gives larger days. Pass calendar={{ locale }} from react-day-picker/locale for month names.",
+      "avoid": "Inside a form. DatePicker and DateRangePicker take less room.",
+      "example": "<Card className=\"p-0\">\n  <CalendarRange value={range} onValueChange={setRange} presets={[{ label: \"This week\", from: monday, to: sunday }]} />\n</Card>"
     },
     "callout": {
       "type": "component",
@@ -112,6 +179,24 @@
       "use": "For clickable cards use interactive with asChild so the whole card is one link or button. Order: meta, title, details, state.",
       "avoid": "A card inside a card. A shadow at rest.",
       "example": "<Card interactive asChild>\n  <a href=\"/orders/114\">...</a>\n</Card>"
+    },
+    "carousel": {
+      "type": "component",
+      "file": "components/carousel.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Carousel",
+        "CarouselItem"
+      ],
+      "about": "Things side by side that nobody has to see all of.",
+      "use": "Photos, materials, examples. Set the width of an item with a class, a part of the next one should show. bleed lets the items run to the edge of the page. Arrows and dots leave when everything fits.",
+      "avoid": "Hiding something important in it. Moving on its own.",
+      "example": "<Carousel title=\"Materials\">\n  <CarouselItem><Card>Oak</Card></CarouselItem>\n  <CarouselItem><Card>Ash</Card></CarouselItem>\n</Carousel>"
     },
     "chart": {
       "type": "component",
@@ -205,6 +290,21 @@
       "avoid": "A Switch in a form with a save button.",
       "example": "<ChoiceLabel control={<Checkbox name=\"pdf\" />} description=\"Sent with every invoice.\">Attach a PDF</ChoiceLabel>\n<Switch aria-label=\"Reminders\" defaultChecked />"
     },
+    "code-block": {
+      "type": "component",
+      "file": "components/code-block.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [],
+      "exports": [
+        "CodeBlock"
+      ],
+      "about": "Code to read and copy.",
+      "use": "title names the file, highlight tints lines. The built in colors are light and quiet. For full highlighting pass renderLine with your own highlighter.",
+      "avoid": "One command inside a sentence, use code there.",
+      "example": "<CodeBlock title=\"order.tsx\" highlight={[2]} code={source} />\n<CodeBlock language=\"shell\" numbers={false} code=\"npx stillo add slider\" />"
+    },
     "collapsible": {
       "type": "component",
       "file": "components/collapsible.tsx",
@@ -291,6 +391,36 @@
       "avoid": "Asking before harmless actions. Offer Undo in a toast instead.",
       "example": "<Confirm\n  trigger={<Button>Delete</Button>}\n  title=\"Delete this order?\"\n  description=\"This cannot be undone.\"\n  confirmLabel=\"Delete order\"\n  destructive\n  onConfirm={remove}\n/>"
     },
+    "context-menu": {
+      "type": "component",
+      "file": "components/context-menu.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "ContextMenu",
+        "ContextMenuTrigger",
+        "ContextMenuContent",
+        "ContextMenuGroup",
+        "ContextMenuItem",
+        "ContextMenuCheckboxItem",
+        "ContextMenuRadioGroup",
+        "ContextMenuRadioItem",
+        "ContextMenuLabel",
+        "ContextMenuSeparator",
+        "ContextMenuSub",
+        "ContextMenuSubTrigger",
+        "ContextMenuSubContent"
+      ],
+      "about": "A menu where someone right clicks, or presses and holds on a phone.",
+      "use": "Rows, files and cards. Order the items like in Menu, the destructive one last. shortcut shows the keys, your app has to listen for them.",
+      "avoid": "Actions that exist nowhere else. Many people never right click, so offer them in a Menu as well.",
+      "example": "<ContextMenu>\n  <ContextMenuTrigger><Card>Offer Café Linde</Card></ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem icon={<PencilIcon />} shortcut=\"F2\">Rename</ContextMenuItem>\n    <ContextMenuSeparator />\n    <ContextMenuItem icon={<TrashIcon />} destructive>Delete</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>"
+    },
     "data-table-engine": {
       "type": "component",
       "file": "components/data-table-engine.tsx",
@@ -360,6 +490,7 @@
       "type": "component",
       "file": "components/date-picker.tsx",
       "needs": [
+        "calendar",
         "input",
         "menu"
       ],
@@ -370,12 +501,13 @@
       ],
       "exports": [
         "Calendar",
-        "DatePicker"
+        "DatePicker",
+        "DateRangePicker"
       ],
-      "about": "A date field that people can type in or pick from, with optional time.",
-      "use": "Pass language for the text and calendar={{ locale }} from react-day-picker/locale for month names.",
+      "about": "A date field that people can type in or pick from, with optional time. DateRangePicker takes two dates.",
+      "use": "Pass language for the text and calendar={{ locale }} from react-day-picker/locale for month names. DateRangePicker shows presets like “Last month” on the side.",
       "avoid": "Using it for birthdays. A plain text field is faster there.",
-      "example": "<Field label=\"Date\">\n  <DatePicker withTime language=\"de-DE\" calendar={{ locale: de }} value={date} onValueChange={setDate} />\n</Field>"
+      "example": "<Field label=\"Date\">\n  <DatePicker withTime language=\"de-DE\" calendar={{ locale: de }} value={date} onValueChange={setDate} />\n</Field>\n<Field label=\"Period\"><DateRangePicker value={range} onValueChange={setRange} /></Field>"
     },
     "dialog": {
       "type": "component",
@@ -421,6 +553,28 @@
       "use": "For apps with three to seven areas where the content should fill the window. Outline icons (24px) for areas, DockDocument for things that are open, DockSettings last. Give the page pb-32 so nothing ends behind the dock. On phones hide documents with className=\"max-sm:hidden\".",
       "avoid": "A dock next to a sidebar with the same links. More than ten items.",
       "example": "<Dock aria-label=\"Main\" remember=\"dock\">\n  <DockItem label=\"Orders\" active href=\"/orders\"><ClipboardDocumentListIcon /></DockItem>\n  <DockItem label=\"Inbox\" badge={3} href=\"/inbox\"><InboxIcon /></DockItem>\n  <DockSeparator />\n  <DockItem label=\"Invoice 114\" href=\"/invoices/114\"><DockDocument tone=\"success\" /></DockItem>\n  <DockSeparator />\n  <DockSettings />\n</Dock>"
+    },
+    "drawer": {
+      "type": "component",
+      "file": "components/drawer.tsx",
+      "needs": [
+        "dialog"
+      ],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "Drawer",
+        "DrawerBody",
+        "DrawerClose",
+        "DrawerContent",
+        "DrawerFooter",
+        "DrawerTrigger"
+      ],
+      "about": "Comes up from the bottom and closes with a pull.",
+      "use": "On phones for a short choice or the details of one thing. DrawerBody scrolls, DrawerFooter holds one or two buttons below each other.",
+      "avoid": "Desktop apps, use SidePanel or Dialog. SidePanel already becomes a sheet on phones.",
+      "example": "<Drawer>\n  <DrawerTrigger asChild><Button>Details</Button></DrawerTrigger>\n  <DrawerContent title=\"Measuring at Café Linde\" description=\"Tuesday, 29 December, 09:30\">\n    <DrawerBody>...</DrawerBody>\n    <DrawerFooter><Button variant=\"primary\">Confirm date</Button></DrawerFooter>\n  </DrawerContent>\n</Drawer>"
     },
     "dropzone": {
       "type": "component",
@@ -500,6 +654,38 @@
       "avoid": "Content that is not navigation.",
       "example": "<nav className=\"relative flex\">\n  <Glide />\n  <a href=\"/orders\" aria-current=\"page\" className=\"relative px-3 py-2\">Orders</a>\n</nav>"
     },
+    "hover-card": {
+      "type": "component",
+      "file": "components/hover-card.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "HoverCard",
+        "HoverCardContent",
+        "HoverCardTrigger"
+      ],
+      "about": "A look at what is behind a link, without going there.",
+      "use": "People, orders and files that are mentioned in a text. The link itself has to work, touch screens open it right away.",
+      "avoid": "Anything people need to know. A single word, use Tooltip.",
+      "example": "<HoverCard>\n  <HoverCardTrigger href=\"/people/jonas\">Jonas Reil</HoverCardTrigger>\n  <HoverCardContent>...</HoverCardContent>\n</HoverCard>"
+    },
+    "input-otp": {
+      "type": "component",
+      "file": "components/input-otp.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "InputOTP"
+      ],
+      "about": "A code from a mail, a text message or an app.",
+      "use": "Inside Field. onComplete checks the code as soon as it is full. Paste and autofill work. For a wrong code put error on Field and empty the value.",
+      "avoid": "A button to confirm the code. Fields for a password.",
+      "example": "<Field label=\"Code from the email\" error={wrong ? \"The code is wrong. Ask for a new one.\" : undefined}>\n  <InputOTP value={code} onValueChange={setCode} onComplete={check} />\n</Field>"
+    },
     "input": {
       "type": "component",
       "file": "components/input.tsx",
@@ -551,6 +737,20 @@
       "avoid": "A separate page for a single setting.",
       "example": "<List>\n  <Menu>\n    <MenuTrigger asChild><ListButton icon={<InboxIcon />} value=\"Email\">New requests</ListButton></MenuTrigger>\n    <MenuContent align=\"end\">...</MenuContent>\n  </Menu>\n</List>"
     },
+    "marker": {
+      "type": "component",
+      "file": "components/marker.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Marker",
+        "MarkerAction"
+      ],
+      "about": "Says what happened between two messages.",
+      "use": "In a chat: a file was added, someone joined, another model answers from here on. line draws it across for things that count from here on. MarkerAction is one short thing to do.",
+      "avoid": "Longer notes, use Callout.",
+      "example": "<Marker line icon={<AdjustmentsHorizontalIcon />}>“Thorough” answers from here on</Marker>\n<Marker tone=\"destructive\" icon={<ExclamationCircleIcon />} action={<MarkerAction onClick={connect}>Connect again</MarkerAction>}>Connection lost</Marker>"
+    },
     "menu": {
       "type": "component",
       "file": "components/menu.tsx",
@@ -569,12 +769,69 @@
         "MenuRadioItem",
         "MenuCheckboxItem",
         "MenuLabel",
-        "MenuSeparator"
+        "MenuSeparator",
+        "MenuShortcut",
+        "MenuSub",
+        "MenuSubTrigger",
+        "MenuSubContent",
+        "MenuItemText"
       ],
       "about": "Dropdown for actions and quick settings.",
-      "use": "Destructive actions come last, after a separator. MenuCheckboxItem keeps the menu open.",
-      "avoid": "A menu inside a menu. Descriptions on options that are clear anyway.",
+      "use": "Destructive actions come last, after a separator. MenuCheckboxItem keeps the menu open. shortcut shows the keys. MenuSub opens a second level for long lists like “Move to”.",
+      "avoid": "A third level. Descriptions on options that are clear anyway.",
       "example": "<Menu>\n  <MenuTrigger asChild><Button size=\"sm\">Actions<ChevronDownIcon /></Button></MenuTrigger>\n  <MenuContent>\n    <MenuItem icon={<Square2StackIcon />}>Duplicate</MenuItem>\n    <MenuSeparator />\n    <MenuItem icon={<TrashIcon />} destructive>Delete</MenuItem>\n  </MenuContent>\n</Menu>"
+    },
+    "menubar": {
+      "type": "component",
+      "file": "components/menubar.tsx",
+      "needs": [
+        "menu"
+      ],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Menubar",
+        "MenubarMenu",
+        "MenubarTrigger",
+        "MenubarContent",
+        "MenubarGroup",
+        "MenubarItem",
+        "MenubarCheckboxItem",
+        "MenubarRadioGroup",
+        "MenubarRadioItem",
+        "MenubarLabel",
+        "MenubarSeparator",
+        "MenubarSub",
+        "MenubarSubTrigger",
+        "MenubarSubContent"
+      ],
+      "about": "The menus of an editor, side by side.",
+      "use": "Tools with many commands that people use all day. Name the menus with one word and show shortcuts.",
+      "avoid": "Websites and simple apps, use Menu. As navigation.",
+      "example": "<Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent><MenubarItem shortcut=\"⌘ N\">New order</MenubarItem></MenubarContent>\n  </MenubarMenu>\n</Menubar>"
+    },
+    "navigation-menu": {
+      "type": "component",
+      "file": "components/navigation-menu.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui",
+        "@heroicons/react"
+      ],
+      "exports": [
+        "NavigationMenu",
+        "NavigationMenuContent",
+        "NavigationMenuEntry",
+        "NavigationMenuItem",
+        "NavigationMenuLink",
+        "NavigationMenuTrigger"
+      ],
+      "about": "Links with a panel each, for the top of a website.",
+      "use": "When a website has more pages than fit in one row. columns={2} from four entries on. On phones hide it and show the same links in a Drawer.",
+      "avoid": "Inside an app, use Topbar or Sidebar. A panel with a single link.",
+      "example": "<NavigationMenu className=\"max-md:hidden\">\n  <NavigationMenuItem>\n    <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n    <NavigationMenuContent columns={2}>\n      <NavigationMenuEntry href=\"/orders\" icon={<ClipboardDocumentListIcon />} title=\"Orders\" description=\"From measuring to handover\" />\n    </NavigationMenuContent>\n  </NavigationMenuItem>\n  <NavigationMenuItem><NavigationMenuLink href=\"/prices\">Prices</NavigationMenuLink></NavigationMenuItem>\n</NavigationMenu>"
     },
     "notifications": {
       "type": "component",
@@ -611,6 +868,21 @@
       "use": "Page is 800px wide, wide makes it 960px for tables. The title is on the left, segment and main action on the right. AppNavLink takes asChild for router links.",
       "avoid": "More than five links in AppNav. More than one PageHeader.",
       "example": "<AppNav brand=\"Studio\">\n  <AppNavLink href=\"/orders\" active icon={<CalendarIcon />}>Orders</AppNavLink>\n</AppNav>\n<Page>\n  <PageHeader title=\"Orders\" actions={<Button variant=\"primary\" size=\"sm\">New</Button>} />\n</Page>"
+    },
+    "pagination": {
+      "type": "component",
+      "file": "components/pagination.tsx",
+      "needs": [],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Pagination"
+      ],
+      "about": "Turns the pages of a long list.",
+      "use": "page starts at 1. href makes real links, for pages a search engine should find. compact shows only “Page 5 of 12”, for phones.",
+      "avoid": "DataTable, it has its own. Less than two pages.",
+      "example": "<Pagination page={page} pages={12} onPageChange={setPage} />"
     },
     "popover": {
       "type": "component",
@@ -670,6 +942,52 @@
       "use": "Enter sends, Shift Enter starts a new line. layout=\"bar\" is one line, stack has tools below. files allows drop, paste and PromptAdd. voice adds dictation where the browser supports it, some browsers send the sound to their maker. PromptMenu picks a model, PromptToggle turns something on, PromptSuggestion offers a first message.",
       "avoid": "A normal form, use Textarea.",
       "example": "<Prompt files voice busy={chat.busy} onStop={chat.stop} onSend={(text, files) => chat.send(text, files)}\n  tools={<><PromptAdd /><PromptToggle pressed={web} onPressedChange={setWeb}><GlobeAltIcon />Web</PromptToggle></>}\n  end={<PromptMenu label=\"Model\" options={models} value={model} onValueChange={setModel} />} />"
+    },
+    "questionnaire": {
+      "type": "component",
+      "file": "components/questionnaire.tsx",
+      "needs": [
+        "button"
+      ],
+      "packages": [
+        "@heroicons/react",
+        "radix-ui"
+      ],
+      "exports": [
+        "Questionnaire"
+      ],
+      "about": "An assistant asks back before it starts, one question at a time.",
+      "use": "Up to four short questions with two to four answers. People can always skip or write their own. In onDone send the answers and show what was chosen.",
+      "avoid": "Forms with fixed fields, use Form. Questions the assistant can answer itself.",
+      "example": "<Questionnaire\n  questions={[{ id: \"wood\", question: \"Which wood should I price?\", options: [{ value: \"oak\", label: \"Oak\", description: \"Hard and warm\" }, { value: \"ash\", label: \"Ash\" }] }]}\n  onDone={(answers) => send(answers)}\n/>"
+    },
+    "resizable": {
+      "type": "component",
+      "file": "components/resizable.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Resizable"
+      ],
+      "about": "Two parts with a line between them that can be moved.",
+      "use": "A list next to its details, an editor next to its preview. remember keeps the size on the device. A double click sets it back.",
+      "avoid": "Phones, show one part at a time there. Forms.",
+      "example": "<Resizable defaultSize={38} min={25} max={60} remember=\"orders\">\n  <OrderList />\n  <OrderDetails />\n</Resizable>"
+    },
+    "scroll-area": {
+      "type": "component",
+      "file": "components/scroll-area.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "ScrollArea"
+      ],
+      "about": "A part of the page that scrolls on its own and fades where it goes on.",
+      "use": "Lists inside a card or a panel. Give it a height and a label.",
+      "avoid": "Whole pages. Two areas inside each other that scroll in the same direction.",
+      "example": "<ScrollArea label=\"Customers\" className=\"h-60\">...</ScrollArea>"
     },
     "segment": {
       "type": "component",
@@ -823,6 +1141,35 @@
       "avoid": "A spinner for a whole page.",
       "example": "<Card aria-busy className=\"grid gap-3\"><Skeleton className=\"h-5 w-3/5\" /></Card>"
     },
+    "slider": {
+      "type": "component",
+      "file": "components/slider.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui"
+      ],
+      "exports": [
+        "Slider",
+        "SliderField"
+      ],
+      "about": "Picks a rough value by moving a handle, or a range with two.",
+      "use": "When trying out matters more than the exact number: volume, a price range, a radius. Always with label and format. dots shows the steps up to about ten. SliderField is the flat one for tool panels.",
+      "avoid": "Exact numbers, use Input. A choice between words, use Segment.",
+      "example": "<Slider label=\"Volume\" value={[volume]} onValueChange={([next]) => setVolume(next)} format={(value) => `${value} %`} />\n<Slider label=\"Price\" value={price} onValueChange={setPrice} max={5000} step={100} thumbLabels={[\"From\", \"To\"]} />\n<SliderField label=\"Corners\" value={radius} onValueChange={setRadius} max={40} format={(value) => `${value} px`} />"
+    },
+    "spinner": {
+      "type": "component",
+      "file": "components/spinner.tsx",
+      "needs": [],
+      "packages": [],
+      "exports": [
+        "Spinner"
+      ],
+      "about": "Something takes a moment.",
+      "use": "Inside a button that waits: disabled, aria-busy and a word that says what happens. On its own it needs a label.",
+      "avoid": "A whole view, use Skeleton. When the length is known, use Progress.",
+      "example": "<Button variant=\"primary\" disabled aria-busy><Spinner />Sending</Button>\n<Spinner label=\"Loading orders\" />"
+    },
     "stat": {
       "type": "component",
       "file": "components/stat.tsx",
@@ -940,6 +1287,24 @@
       "avoid": "Errors that need an action. They belong next to the field.",
       "example": "toast.success(\"Order deleted\", { action: { label: \"Undo\", onClick: restore } })"
     },
+    "toggle": {
+      "type": "component",
+      "file": "components/toggle.tsx",
+      "needs": [],
+      "packages": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "exports": [
+        "Toggle",
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ],
+      "about": "A button that stays pressed.",
+      "use": "Formats in an editor, a pin, a filter that is on. ToggleGroup joins several, with one or many pressed. The name says what is on and does not change.",
+      "avoid": "Settings, use Switch. Switching between views, use Segment.",
+      "example": "<Toggle aria-label=\"Bold\" pressed={bold} onPressedChange={setBold}><BoldIcon /></Toggle>\n<ToggleGroup type=\"single\" value={align} onValueChange={setAlign} aria-label=\"Align\">\n  <ToggleGroupItem value=\"left\" aria-label=\"Left\"><Bars3BottomLeftIcon /></ToggleGroupItem>\n</ToggleGroup>"
+    },
     "tooltip": {
       "type": "component",
       "file": "components/tooltip.tsx",
@@ -974,6 +1339,27 @@
       "use": "For apps with three to six areas and wide content. Narrow windows keep only the icons. Give each TopbarLink an outline icon.",
       "avoid": "More than six areas, use Sidebar there. Buttons that belong to a single page.",
       "example": "<Topbar brand={<><Logo /><TopbarLabel>Studio</TopbarLabel></>} actions={<><CommandTrigger onClick={() => setOpen(true)} /><Avatar name=\"Mara Vogt\" /></>}>\n  <TopbarLink href=\"/orders\" active icon={<ClipboardDocumentListIcon />}>Orders</TopbarLink>\n  <TopbarLink href=\"/inbox\" badge={3} icon={<InboxIcon />}>Inbox</TopbarLink>\n</Topbar>"
+    },
+    "trace": {
+      "type": "component",
+      "file": "components/trace.tsx",
+      "needs": [
+        "collapsible",
+        "spinner"
+      ],
+      "packages": [
+        "@heroicons/react"
+      ],
+      "exports": [
+        "Trace",
+        "TraceSource",
+        "TraceSources",
+        "TraceStep"
+      ],
+      "about": "The steps an assistant takes, folded into one line.",
+      "use": "Above an answer that needed searching, reading or calculating. busy keeps it open while it works, title then sums it up. TraceSources lists what was used. An error stays visible and the work goes on.",
+      "avoid": "The state of an order, use Steps. Inner thoughts, Chat shows those.",
+      "example": "<Trace busy title=\"Working on your offer\">\n  <TraceStep icon={<MagnifyingGlassIcon />} title=\"Searched orders\" time=\"0.8 s\" />\n  <TraceStep icon={<DocumentTextIcon />} title=\"Read 3 files\" time=\"2.1 s\"><TraceSources><TraceSource href=\"#\">measurements.pdf</TraceSource></TraceSources></TraceStep>\n  <TraceStep status=\"busy\" title=\"Calculating the price\" />\n</Trace>"
     },
     "activity": {
       "type": "block",
@@ -1570,6 +1956,9 @@
     "activity.tsx": [
       "c5d9665e7917"
     ],
+    "aspect-ratio.tsx": [
+      "ecf9bac97b1b"
+    ],
     "avatar.tsx": [
       "7c62622f9907"
     ],
@@ -1577,14 +1966,27 @@
       "1f99fea9777f",
       "1fda5cf8d315"
     ],
+    "breadcrumb.tsx": [
+      "742753368a11"
+    ],
+    "button-group.tsx": [
+      "99c3ae01497a"
+    ],
     "button.tsx": [
-      "40818aac507a"
+      "40818aac507a",
+      "e98f28a7fa51"
+    ],
+    "calendar.tsx": [
+      "714aabba5db5"
     ],
     "callout.tsx": [
       "6ee9ba79bb21"
     ],
     "card.tsx": [
       "3f5d23bb5ffd"
+    ],
+    "carousel.tsx": [
+      "eb9319a6f941"
     ],
     "chart.tsx": [
       "885c8a71ea3f"
@@ -1615,6 +2017,9 @@
     "cn.ts": [
       "462387b9ead3"
     ],
+    "code-block.tsx": [
+      "1bd3c42c368b"
+    ],
     "collapsible.tsx": [
       "b807f5686e54"
     ],
@@ -1628,6 +2033,9 @@
     ],
     "confirm.tsx": [
       "aa84b9c6e057"
+    ],
+    "context-menu.tsx": [
+      "16633beed787"
     ],
     "dashboard.tsx": [
       "f5d249693bef",
@@ -1644,7 +2052,8 @@
     ],
     "date-picker.tsx": [
       "bb4f65f2d3d9",
-      "2ebd94b1a011"
+      "2ebd94b1a011",
+      "f202272d4e58"
     ],
     "dialog-create.tsx": [
       "d8c20adf567a"
@@ -1677,6 +2086,9 @@
     "dock.tsx": [
       "40ab9d376c1d"
     ],
+    "drawer.tsx": [
+      "11c01e40b9a3"
+    ],
     "dropzone.tsx": [
       "d44e0de6bce6"
     ],
@@ -1699,8 +2111,14 @@
     "glide.tsx": [
       "dd0140c71919"
     ],
+    "hover-card.tsx": [
+      "ba421600692a"
+    ],
     "inbox.tsx": [
       "cab9e7504395"
+    ],
+    "input-otp.tsx": [
+      "7c4ab4641d38"
     ],
     "input.tsx": [
       "c7c42184f083",
@@ -1713,9 +2131,19 @@
       "ad135b263163",
       "6b0597a29589"
     ],
+    "marker.tsx": [
+      "f297bbf75506"
+    ],
     "menu.tsx": [
       "271de24bc9e3",
-      "127efa7031ea"
+      "127efa7031ea",
+      "19b7fb3f6df3"
+    ],
+    "menubar.tsx": [
+      "fe4febf2e928"
+    ],
+    "navigation-menu.tsx": [
+      "81695ef76765"
     ],
     "notifications.tsx": [
       "dfddc6f11219"
@@ -1734,6 +2162,9 @@
     "page.tsx": [
       "4130790478a3"
     ],
+    "pagination.tsx": [
+      "b46885392fe6"
+    ],
     "pipeline.tsx": [
       "e5e452af0923"
     ],
@@ -1745,6 +2176,15 @@
     ],
     "prompt.tsx": [
       "b86a01fa603e"
+    ],
+    "questionnaire.tsx": [
+      "722c260fd79c"
+    ],
+    "resizable.tsx": [
+      "07c84986706c"
+    ],
+    "scroll-area.tsx": [
+      "67a932e60434"
     ],
     "search.tsx": [
       "21aa291135b1"
@@ -1785,6 +2225,12 @@
     "skeleton.tsx": [
       "8511ccf41632"
     ],
+    "slider.tsx": [
+      "b6d1e2fb250a"
+    ],
+    "spinner.tsx": [
+      "5e0e88eb90f0"
+    ],
     "stat.tsx": [
       "fc1a88018c5f"
     ],
@@ -1794,7 +2240,8 @@
     "stillo.css": [
       "a660f64eb62e",
       "9cab46425f98",
-      "daa604bf9ff5"
+      "daa604bf9ff5",
+      "6d4760f2dc46"
     ],
     "table.tsx": [
       "795aaa8925ba"
@@ -1812,11 +2259,17 @@
       "c9f970a07899",
       "127632a32138"
     ],
+    "toggle.tsx": [
+      "14b5c8632792"
+    ],
     "tooltip.tsx": [
       "1da11065fdf8"
     ],
     "topbar.tsx": [
       "a4eba91fe35d"
+    ],
+    "trace.tsx": [
+      "d4bf2ca9ac87"
     ],
     "upload-files.tsx": [
       "2de730732f33"

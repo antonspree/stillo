@@ -1,0 +1,232 @@
+import * as React from "react"
+import { AdjustmentsHorizontalIcon, ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, Bars3Icon, BoldIcon, BookOpenIcon, BookmarkIcon, BriefcaseIcon, BuildingStorefrontIcon, CalculatorIcon, CalendarDaysIcon, CalendarIcon, ChatBubbleLeftIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardDocumentListIcon, ClockIcon, CubeIcon, DocumentDuplicateIcon, DocumentTextIcon, ExclamationCircleIcon, FolderIcon, ItalicIcon, LinkIcon, ListBulletIcon, MagnifyingGlassIcon, MinusIcon, NumberedListIcon, PencilIcon, PlusIcon, SparklesIcon, TrashIcon, UnderlineIcon } from "@heroicons/react/16/solid"
+
+import { AspectRatio } from "../../components/aspect-ratio"
+import { Avatar } from "../../components/avatar"
+import { Breadcrumb, BreadcrumbLink, BreadcrumbMore, BreadcrumbPage } from "../../components/breadcrumb"
+import { Button } from "../../components/button"
+import { ButtonGroup, ButtonGroupText } from "../../components/button-group"
+import { CalendarRange } from "../../components/calendar"
+import { Card } from "../../components/card"
+import { Carousel, CarouselItem } from "../../components/carousel"
+import { CodeBlock } from "../../components/code-block"
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "../../components/context-menu"
+import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerFooter, DrawerTrigger } from "../../components/drawer"
+import { Field } from "../../components/field"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "../../components/hover-card"
+import { InputOTP } from "../../components/input-otp"
+import { List, ListRow } from "../../components/list"
+import { Marker, MarkerAction } from "../../components/marker"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "../../components/menu"
+import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger } from "../../components/menubar"
+import { NavigationMenu, NavigationMenuContent, NavigationMenuEntry, NavigationMenuItem, NavigationMenuLink, NavigationMenuTrigger } from "../../components/navigation-menu"
+import { Pagination } from "../../components/pagination"
+import { Questionnaire, type QuestionnaireAnswers } from "../../components/questionnaire"
+import { Resizable } from "../../components/resizable"
+import { ScrollArea } from "../../components/scroll-area"
+import { Slider, SliderField } from "../../components/slider"
+import { Spinner } from "../../components/spinner"
+import { toast } from "../../components/toast"
+import { Toggle, ToggleGroup, ToggleGroupItem } from "../../components/toggle"
+import { Trace, TraceSource, TraceSources, TraceStep } from "../../components/trace"
+
+const row = "flex flex-wrap items-center gap-3"
+const euro = (value: number) => `€${value.toLocaleString("en-GB")}`
+const say = (text: string) => () => { toast(text) }
+
+function SliderDemo() {
+  const [price, setPrice] = React.useState([800, 3200])
+  return (
+    <div className="grid gap-x-12 gap-y-7 sm:grid-cols-2">
+      <Slider label="Volume" defaultValue={[62]} format={(value) => `${value} %`} />
+      <Slider label="Price" value={price} onValueChange={setPrice} max={5000} step={100} minStepsBetweenThumbs={1} format={euro} thumbLabels={["Price from", "Price to"]} />
+      <Slider label="People" defaultValue={[4]} min={1} max={6} dots />
+      <SliderField label="Corners" defaultValue={14} max={40} format={(value) => `${value} px`} />
+    </div>
+  )
+}
+function OtpDemo() {
+  const [code, setCode] = React.useState("481")
+  const right = code === "481002", wrong = code.length === 6 && !right
+  return (
+    <div className="grid gap-6 sm:grid-cols-2">
+      <Field label="Code from the email" hint={right ? "Right. You are signed in." : "Try 481 002. Valid for 9 more minutes."} error={wrong ? "The code is wrong. Ask for a new one." : undefined}><InputOTP value={code} onValueChange={setCode} success={right} /></Field>
+      <Field label="Code from the app"><InputOTP length={4} /></Field>
+    </div>
+  )
+}
+function ButtonGroupDemo() {
+  const [count, setCount] = React.useState(2)
+  return (
+    <div className={row}>
+      <ButtonGroup aria-label="Send">
+        <Button variant="primary" onClick={say("Invoice sent")}>Send invoice</Button>
+        <Menu><MenuTrigger asChild><Button variant="primary" size="icon" className="w-9" aria-label="More ways to send"><ChevronDownIcon /></Button></MenuTrigger><MenuContent align="end"><MenuItem icon={<ClockIcon />}>Send later</MenuItem><MenuItem icon={<ArrowDownTrayIcon />}>Download as PDF</MenuItem><MenuItem icon={<LinkIcon />}>Copy link</MenuItem></MenuContent></Menu>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Day"><Button size="icon" aria-label="Back"><ChevronLeftIcon /></Button><Button>Today</Button><Button size="icon" aria-label="Forward"><ChevronRightIcon /></Button></ButtonGroup>
+      <ButtonGroup aria-label="Pieces"><Button size="icon" aria-label="Less" disabled={count === 0} onClick={() => setCount(count - 1)}><MinusIcon /></Button><ButtonGroupText aria-live="polite">{count}</ButtonGroupText><Button size="icon" aria-label="More" onClick={() => setCount(count + 1)}><PlusIcon /></Button></ButtonGroup>
+    </div>
+  )
+}
+function ToggleDemo() {
+  const [marks, setMarks] = React.useState(["bold"]), [list, setList] = React.useState("")
+  const is = (name: string) => marks.includes(name)
+  return (
+    <Card className="overflow-hidden p-0">
+      <div className="flex flex-wrap items-center gap-0.5 border-b border-border p-1.5">
+        <ToggleGroup type="multiple" value={marks} onValueChange={setMarks} aria-label="Text"><ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem><ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem><ToggleGroupItem value="underline" aria-label="Underline"><UnderlineIcon /></ToggleGroupItem></ToggleGroup>
+        <span aria-hidden className="mx-1.5 h-[18px] w-px bg-border" />
+        <ToggleGroup type="single" value={list} onValueChange={setList} aria-label="List"><ToggleGroupItem value="disc" aria-label="Bullets"><ListBulletIcon /></ToggleGroupItem><ToggleGroupItem value="decimal" aria-label="Numbers"><NumberedListIcon /></ToggleGroupItem></ToggleGroup>
+        <Toggle defaultPressed className="ml-auto"><BookmarkIcon />Pinned</Toggle>
+      </div>
+      <p className="px-4 pt-3.5 pb-4.5 underline-offset-[3px]" style={{ fontWeight: is("bold") ? 600 : undefined, fontStyle: is("italic") ? "italic" : undefined, textDecoration: is("underline") ? "underline" : undefined, display: list ? "list-item" : undefined, listStyle: list ? `${list} inside` : undefined }}>The wall behind the counter is not straight. We need 2 cm more on the left.</p>
+    </Card>
+  )
+}
+function MenubarDemo() {
+  const [side, setSide] = React.useState(true)
+  const menus: [string, [string, string][]][] = [["File", [["New order", "⌘ N"], ["Open", "⌘ O"], ["Save", "⌘ S"], ["Print", "⌘ P"]]], ["Edit", [["Undo", "⌘ Z"], ["Redo", "⇧ ⌘ Z"], ["Copy", "⌘ C"], ["Paste", "⌘ V"]]]]
+  return (
+    <Card className="overflow-hidden p-0">
+      <Menubar className="border-b border-border">
+        {menus.map(([name, list]) => <MenubarMenu key={name}><MenubarTrigger>{name}</MenubarTrigger><MenubarContent>{list.map(([label, keys]) => <MenubarItem key={label} shortcut={keys}>{label}</MenubarItem>)}</MenubarContent></MenubarMenu>)}
+        <MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem shortcut="⌘ +">Larger</MenubarItem><MenubarItem shortcut="⌘ −">Smaller</MenubarItem><MenubarSeparator /><MenubarCheckboxItem checked={side} onCheckedChange={(next) => setSide(next === true)}>Sidebar</MenubarCheckboxItem></MenubarContent></MenubarMenu>
+        <MenubarMenu><MenubarTrigger>Help</MenubarTrigger><MenubarContent><MenubarItem shortcut="?">Shortcuts</MenubarItem><MenubarItem>Write to support</MenubarItem></MenubarContent></MenubarMenu>
+      </Menubar>
+      <div className="flex h-32">{side ? <div className="w-32 border-r border-border bg-muted p-4 text-sm text-subtle-foreground">Sidebar</div> : null}<p className="p-4 text-sm text-subtle-foreground">Open a menu and move to the next one.</p></div>
+    </Card>
+  )
+}
+
+const pages = [
+  { name: "Product", columns: 2 as const, links: [["Orders", "From measuring to handover", <ClipboardDocumentListIcon />], ["Calendar", "Dates for the whole team", <CalendarDaysIcon />], ["Invoices", "Write, send, remind", <DocumentTextIcon />], ["Assistant", "Asks before it guesses", <SparklesIcon />]] },
+  { name: "Solutions", links: [["Shop fitting", "Counters, shelves, whole rooms", <BuildingStorefrontIcon />], ["Furniture", "Single pieces and small series", <CubeIcon />]] },
+  { name: "Help", links: [["Guides", "Explained step by step", <BookOpenIcon />], ["Contact", "We answer the same day", <ChatBubbleLeftIcon />]] },
+] as { name: string; columns?: 2; links: [string, string, React.ReactNode][] }[]
+
+function NavigationDemo() {
+  const stay = (event: React.SyntheticEvent) => event.preventDefault()
+  return (
+    <div className="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-3 border border-border bg-card px-4 squircle-xl max-md:grid-cols-[1fr_auto]">
+      <span className="flex items-center gap-2.5 font-semibold"><span aria-hidden className="grid size-7 place-items-center rounded-[9px] bg-primary text-sm text-primary-foreground">S</span>Studio</span>
+      <NavigationMenu className="max-md:hidden" aria-label="Example">
+        {pages.map(({ name, columns, links }) => <NavigationMenuItem key={name}><NavigationMenuTrigger>{name}</NavigationMenuTrigger><NavigationMenuContent columns={columns}>{links.map(([title, text, icon]) => <NavigationMenuEntry key={title} href="#" onClick={stay} title={title} description={text} icon={icon} />)}</NavigationMenuContent></NavigationMenuItem>)}
+        <NavigationMenuItem><NavigationMenuLink href="#" onClick={stay}>Prices</NavigationMenuLink></NavigationMenuItem>
+      </NavigationMenu>
+      <span className="flex justify-end gap-1.5">
+        <Button size="sm" variant="primary">Sign in</Button>
+        <Drawer>
+          <DrawerTrigger asChild><Button size="icon-sm" aria-label="Menu" className="md:hidden"><Bars3Icon /></Button></DrawerTrigger>
+          <DrawerContent title="Studio"><DrawerBody>{pages.map(({ name, links }) => <div key={name}><p className="text-sm text-subtle-foreground">{name}</p>{links.map(([title]) => <DrawerClose key={title} asChild><a href="#" onClick={stay} className="block rounded-sm py-1.5 font-strong outline-ring focus-visible:outline-2">{title}</a></DrawerClose>)}</div>)}</DrawerBody></DrawerContent>
+        </Drawer>
+      </span>
+    </div>
+  )
+}
+function PaginationDemo() {
+  const [page, setPage] = React.useState(5)
+  return <div className="flex flex-wrap items-center gap-x-10 gap-y-5"><Pagination page={page} pages={12} onPageChange={setPage} /><Pagination compact className="w-72" page={page} pages={12} onPageChange={setPage} /></div>
+}
+const woods = [["Oak", "Hard and warm, darker over the years", "#c9a26b"], ["Ash", "Light and tough, clear grain", "#e2d3b4"], ["Walnut", "Dark and calm, for single pieces", "#6d4a34"], ["Cherry", "Reddish and smooth, darkens quickly", "#b0714a"], ["Maple", "Almost white, very even", "#ecdfc8"], ["Smoked oak", "Deep brown without stain", "#4a372a"]]
+function QuestionnaireDemo() {
+  const [answers, setAnswers] = React.useState<QuestionnaireAnswers | null>(null)
+  if (answers) return <Card className={row}><span className="flex-1">Thanks, I am writing the offer now. {Object.values(answers).flatMap(({ picked, other }) => [...picked, ...(other ? [other] : [])]).join(", ")}</span><Button size="sm" onClick={() => setAnswers(null)}>Again</Button></Card>
+  return (
+    <Questionnaire
+      className="max-w-[560px]"
+      onDone={setAnswers}
+      questions={[
+        { id: "wood", question: "Which wood should I price?", options: [{ value: "Oak", label: "Oak", description: "Hard and warm, 40 mm thick" }, { value: "Ash", label: "Ash", description: "Lighter and a little cheaper" }, { value: "Both woods", label: "Compare both", description: "Two prices in one offer" }] },
+        { id: "extras", question: "What should be included?", multiple: true, options: [{ value: "Delivery", label: "Delivery" }, { value: "Assembly", label: "Assembly", description: "Two people, three days" }, { value: "Oil for care", label: "Oil for care" }] },
+        { id: "length", question: "How long may it be?", other: false, options: [{ value: "One page", label: "One page", description: "Price, scope, date" }, { value: "Detailed", label: "Detailed", description: "With drawings and a list of materials" }] },
+      ]}
+    />
+  )
+}
+function TraceDemo() {
+  const [at, setAt] = React.useState(3)
+  React.useEffect(() => { if (at >= 5 || at === 3) return; const timer = setTimeout(() => setAt(at === 2 ? 3.5 : Math.floor(at) + 1), 1100); return () => clearTimeout(timer) }, [at])
+  const now = Math.floor(at), done = now >= 5
+  const steps = [
+    { title: "Searched orders", busy: "Searching orders", time: "0.8 s", icon: <MagnifyingGlassIcon /> },
+    { title: "Read 3 files", busy: "Reading files", time: "2.1 s", icon: <DocumentTextIcon />, files: ["measurements-linde.pdf", "window.jpg", "prices-oak.xlsx"] },
+    { title: "Calendar did not answer, trying later", busy: "Asking the calendar", error: true },
+    { title: "Calculated the price", busy: "Calculating the price", time: "1.4 s", icon: <CalculatorIcon /> },
+    { title: "Wrote the offer", busy: "Writing the offer", time: "6.2 s", files: ["offer-2026-114"], end: true },
+  ]
+  return (
+    <div className="grid justify-items-start gap-5">
+      <Trace busy={!done} defaultOpen title={done ? "Finished in 11 seconds, 5 steps" : "Working on your offer"}>
+        {steps.slice(0, now + 1).map((step, index) => index === now ? <TraceStep key={index} status="busy" title={step.busy} /> : <TraceStep key={index} status={step.error ? "error" : step.end ? "complete" : "done"} icon={step.icon} title={step.title} time={step.time}>{step.files ? <TraceSources>{step.files.map((file) => <TraceSource key={file} href="#" onClick={(event) => event.preventDefault()}>{file}</TraceSource>)}</TraceSources> : null}</TraceStep>)}
+      </Trace>
+      <Button size="sm" onClick={() => setAt(0)}><ArrowPathIcon />Play again</Button>
+    </div>
+  )
+}
+
+const code = `import { Slider } from "./slider"
+
+export function Price() {
+  const [value, setValue] = useState([800, 3200])
+  // Steps of 100 are exact enough here.
+  return <Slider value={value} step={100} onValueChange={setValue} />
+}`
+const customers = [["Lena Kurz", 3], ["Daniel Okafor", 1], ["Mei Lin Chen", 2], ["Tomás Herrera", 5], ["Aisha Bello", 1], ["Lucas Moreau", 2], ["Hannah Weiss", 4], ["Kenji Sato", 1], ["Emil Brandt", 2], ["Olivia Brooks", 1]] as const
+
+export const moreDemos: Record<string, React.ReactNode> = {
+  "navigation-menu": <NavigationDemo />,
+  breadcrumb: <Breadcrumb><BreadcrumbLink href="#">Orders</BreadcrumbLink><BreadcrumbMore><MenuItem>Leipzig</MenuItem><MenuItem>Restaurants</MenuItem></BreadcrumbMore><BreadcrumbLink href="#">Café Linde</BreadcrumbLink><BreadcrumbPage>Measurements</BreadcrumbPage></Breadcrumb>,
+  pagination: <PaginationDemo />,
+  menubar: <MenubarDemo />,
+  "context-menu": (
+    <ContextMenu>
+      <ContextMenuTrigger className="grid h-44 place-items-center border-[1.5px] border-dashed border-input p-6 outline-none squircle-lg select-none">
+        <Card className="w-60"><p className="font-strong">Offer Café Linde</p><p className="text-sm text-subtle-foreground">Right click, or press and hold</p></Card>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem icon={<ArrowTopRightOnSquareIcon />} shortcut="↵">Open</ContextMenuItem>
+        <ContextMenuItem icon={<PencilIcon />} shortcut="F2">Rename</ContextMenuItem>
+        <ContextMenuItem icon={<DocumentDuplicateIcon />} shortcut="⌘ D">Duplicate</ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuSub><ContextMenuSubTrigger icon={<FolderIcon />}>Move to</ContextMenuSubTrigger><ContextMenuSubContent><ContextMenuItem>Leipzig</ContextMenuItem><ContextMenuItem>Halle</ContextMenuItem></ContextMenuSubContent></ContextMenuSub>
+        <ContextMenuSeparator />
+        <ContextMenuItem icon={<TrashIcon />} destructive shortcut="⌫" onSelect={say("This is a demo")}>Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  ),
+  "hover-card": (
+    <p>Please agree on the size with{" "}
+      <HoverCard>
+        <HoverCardTrigger href="#" onClick={(event) => event.preventDefault()}>Jonas Reil</HoverCardTrigger>
+        <HoverCardContent>
+          <div className="flex items-center gap-3"><Avatar name="Jonas Reil" className="size-10 text-sm" /><div><p className="text-base font-strong">Jonas Reil</p><p className="text-subtle-foreground">Carpenter, Leipzig</p></div></div>
+          <div className="mt-3.5 grid gap-1.5 text-muted-foreground [&_svg]:size-4 [&_svg]:text-subtle-foreground"><p className="flex items-center gap-2"><BriefcaseIcon />3 open orders</p><p className="flex items-center gap-2"><CalendarIcon />Free tomorrow from 14:00</p></div>
+          <div className="mt-4 flex gap-2"><Button size="sm" className="flex-1">Message</Button><Button size="sm" className="flex-1">Call</Button></div>
+        </HoverCardContent>
+      </HoverCard>{" "}before we order.
+    </p>
+  ),
+  drawer: (
+    <Drawer>
+      <DrawerTrigger asChild><Button>Open drawer</Button></DrawerTrigger>
+      <DrawerContent title="Measuring at Café Linde" description="Tuesday, 29 December, 09:30">
+        <DrawerBody><List><ListRow action="Lindenstraße 12">Place</ListRow><ListRow action="Lena Kurz">Customer</ListRow><ListRow action="1 hour">Length</ListRow></List></DrawerBody>
+        <DrawerFooter><DrawerClose asChild><Button variant="primary" onClick={() => toast.success("Date confirmed")}>Confirm date</Button></DrawerClose><DrawerClose asChild><Button>Move</Button></DrawerClose></DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
+  slider: <SliderDemo />,
+  "input-otp": <OtpDemo />,
+  "button-group": <ButtonGroupDemo />,
+  toggle: <ToggleDemo />,
+  calendar: <Card className="max-w-[540px] overflow-hidden p-0"><CalendarRange language="en-GB" defaultValue={{ from: new Date(2026, 11, 28), to: new Date(2027, 0, 7) }} presets={[{ label: "Today", from: new Date(2026, 11, 26), to: new Date(2026, 11, 26) }, { label: "This week", from: new Date(2026, 11, 21), to: new Date(2026, 11, 27) }, { label: "Holidays", from: new Date(2026, 11, 28), to: new Date(2027, 0, 7) }, { label: "December", from: new Date(2026, 11, 1), to: new Date(2026, 11, 31) }]} /></Card>,
+  carousel: <Carousel title="Woods">{woods.map(([name, text, color]) => <CarouselItem key={name}><Card className="overflow-hidden p-0"><div aria-hidden className="h-40" style={{ background: `repeating-linear-gradient(94deg, rgba(0,0,0,.05) 0 2px, transparent 2px 13px), repeating-linear-gradient(91deg, rgba(255,255,255,.07) 0 5px, transparent 5px 31px), ${color}` }} /><div className="p-4"><h3 className="font-strong">{name}</h3><p className="text-sm text-subtle-foreground">{text}</p></div></Card></CarouselItem>)}</Carousel>,
+  "aspect-ratio": <div className="grid grid-cols-[1.78fr_1fr_.75fr] items-end gap-3 text-sm text-muted-foreground">{([[16 / 9, "16 : 9"], [1, "1 : 1"], [3 / 4, "3 : 4"]] as const).map(([ratio, name]) => <AspectRatio key={name} ratio={ratio} className="grid place-items-center">{name}</AspectRatio>)}</div>,
+  "code-block": <div className="grid gap-4"><CodeBlock title="price.tsx" highlight={[6]} code={code} /><CodeBlock language="shell" numbers={false} code="npx stillo add slider pagination" /></div>,
+  "scroll-area": <Card className="p-0"><ScrollArea label="Customers" className="h-56"><ul className="py-1.5">{customers.map(([name, count]) => <li key={name} className="flex items-center justify-between px-5 py-2"><span>{name}</span><span className="text-sm text-subtle-foreground">{count} {count === 1 ? "order" : "orders"}</span></li>)}</ul></ScrollArea></Card>,
+  resizable: <Card className="overflow-hidden p-0"><Resizable defaultSize={38} className="h-56"><div className="h-full bg-muted px-5 py-4"><p className="font-strong">Orders</p><p className="text-sm text-subtle-foreground">12 open</p></div><div className="px-5 py-4"><p className="font-strong">Café Linde</p><p className="text-sm text-subtle-foreground">Drag the line, use the arrow keys or double click to set it back.</p></div></Resizable></Card>,
+  questionnaire: <QuestionnaireDemo />,
+  trace: <TraceDemo />,
+  marker: <div className="mx-auto grid max-w-[600px] gap-5"><Marker line icon={<AdjustmentsHorizontalIcon />}>“Thorough” answers from here on</Marker><Marker icon={<DocumentTextIcon />}>You added “measurements-linde.pdf”</Marker><Marker tone="destructive" icon={<ExclamationCircleIcon />} action={<MarkerAction onClick={say("This is a demo")}>Connect again</MarkerAction>}>Connection lost</Marker></div>,
+  spinner: <div className="flex flex-wrap items-center gap-6 text-subtle-foreground"><Spinner label="Loading" className="size-5" /><Spinner /><Button variant="primary" disabled aria-busy><Spinner />Sending</Button><Button disabled aria-busy><Spinner />Loading</Button></div>,
+}

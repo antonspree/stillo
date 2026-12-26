@@ -51,6 +51,14 @@ test("add copies a component with everything it needs", () => {
   assert.match(out.stdout, /radix-ui@/)
 })
 
+test("date-picker brings the calendar along and still exports it", () => {
+  const p = project()
+  p.run("init")
+  assert.equal(p.run("add", "date-picker").status, 0)
+  assert.ok(p.has("src/components/stillo/calendar.tsx"))
+  assert.match(p.read("src/components/stillo/date-picker.tsx"), /export \{ Calendar, /)
+})
+
 test("every relative import resolves after add --all", () => {
   const p = project()
   p.run("init"); p.run("add", "--all")

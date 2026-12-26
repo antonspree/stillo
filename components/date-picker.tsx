@@ -2,47 +2,13 @@
 
 import * as React from "react"
 import { Popover } from "radix-ui"
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/16/solid"
-import { DayPicker, type DayPickerProps } from "react-day-picker"
+import { CalendarIcon } from "@heroicons/react/16/solid"
+import type { DayPickerProps } from "react-day-picker"
 
+import { Calendar, CalendarRange, type CalendarRangeProps } from "./calendar"
 import { cn } from "./cn"
 import { controlStyles } from "./input"
 import { menuSurfaceStyles } from "./menu"
-
-const navButton =
-  "grid size-7 place-items-center rounded-sm text-subtle-foreground transition-colors outline-ring hover:bg-accent hover:text-foreground focus-visible:outline-2"
-
-function Calendar({ className, classNames, ...props }: DayPickerProps) {
-  return (
-    <DayPicker
-      showOutsideDays
-      weekStartsOn={1}
-      className={cn("text-sm", className)}
-      classNames={{
-        months: "relative",
-        month_caption: "flex h-7 items-center pl-2 font-strong text-base",
-        nav: "absolute top-0 right-0 z-10 flex gap-1",
-        button_previous: navButton,
-        button_next: navButton,
-        month_grid: "mt-1.5 border-collapse",
-        weekday: "size-8 text-caption text-subtle-foreground",
-        day: "size-8 p-px text-center",
-        day_button:
-          "size-full rounded-sm font-strong tabular-nums transition-colors outline-ring hover:bg-accent focus-visible:outline-2",
-        today: "[&>button]:text-brand",
-        selected: "[&>button]:bg-brand! [&>button]:text-brand-foreground!",
-        outside: "[&>button]:font-normal [&>button]:text-subtle-foreground",
-        disabled: "[&>button]:pointer-events-none [&>button]:opacity-45",
-        hidden: "invisible",
-        ...classNames,
-      }}
-      components={{
-        Chevron: ({ orientation }) => (orientation === "left" ? <ChevronLeftIcon className="size-4" /> : <ChevronRightIcon className="size-4" />),
-      }}
-      {...props}
-    />
-  )
-}
 
 /** Reads "29.12.2026", "12/29/2026" or "29.12." in the order the language uses. */
 function parseDate(text: string, language: string): Date | undefined {
@@ -176,4 +142,27 @@ function DatePicker({ value, onValueChange, withTime, language = "en-US", calend
   )
 }
 
-export { Calendar, DatePicker, type DatePickerProps }
+type DateRangePickerProps = Pick<CalendarRangeProps, "value" | "defaultValue" | "onValueChange" | "presets" | "months" | "language" | "calendar" | "labels"> &
+  Omit<React.ComponentProps<"button">, "value" | "defaultValue" | "children"> & { placeholder?: string }
+
+/** Two dates in one field, for example the period of a report. Closes after the second day. */
+function DateRangePicker({ value, defaultValue, onValueChange, presets, months, language = "en-US", calendar, labels, placeholder = "Any time", className, ...props }: DateRangePickerProps) {
+  const [open, setOpen] = React.useState(false)
+  const [inside, setInside] = React.useState(defaultValue)
+  const range = value ?? inside
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger type="button" className={cn(controlStyles, "flex h-10 items-center justify-between gap-3 px-[13px] text-left data-[state=open]:border-foreground", className)} {...props}>
+        <span className={cn("truncate", !range && "text-subtle-foreground")}>{range ? new Intl.DateTimeFormat(language, { day: "numeric", month: "short", year: "numeric" }).formatRange(range.from, range.to) : placeholder}</span>
+        <CalendarIcon aria-hidden className="size-4 shrink-0 text-subtle-foreground" />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className={cn(menuSurfaceStyles, "max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-16px)] overflow-y-auto p-0 squircle-lg", presets?.length ? "w-[480px]" : "w-[320px]", (months ?? 1) > 1 && "w-[720px]")}>
+          <CalendarRange value={range} presets={presets} months={months} language={language} calendar={calendar} labels={labels} onValueChange={(next) => { setInside(next); onValueChange?.(next); setOpen(false) }} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+export { Calendar, DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps }
