@@ -23,7 +23,13 @@ New blocks
 - `page-not-found`: 404, laid out with folding rulers.
 - `emails`: welcome, code, order, reminder and invitation.
 
-No new packages are needed.
+React Native
+
+- In a React Native or Expo project `npx stillo init` and `add` bring 17 components for phones: `theme`, `text`, `press`, `button`, `card`, `avatar`, `badge`, `progress`, `choice`, `input`, `list`, `screen`, `dock`, `sheet`, `time`, `chat` and `toast`.
+- `app-workshop` is a whole sample app. Try it in the browser at [stilloui.com/#mobile](https://stilloui.com/#mobile).
+- `list` and `docs` take `--native` outside such a project.
+
+On the web no new packages are needed.
 
 ## 0.5.1
 

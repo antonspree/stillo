@@ -14,7 +14,7 @@ npx stillo init
 npx stillo add button page
 ```
 
-Stillo copies the source into your project, so you can change everything. You need React 19 and Tailwind CSS 4.
+Stillo copies the source into your project, so you can change everything. You need React 19 and Tailwind CSS 4, or React Native.
 
 ## Commands
 
@@ -105,6 +105,23 @@ const columns: DataTableColumn<Order>[] = [
 ```
 
 The type of a column decides its format, filter and alignment. Everything else is a prop. The [table builder](https://stilloui.com/#table) shows them all and writes the code for you.
+
+## React Native
+
+In a React Native or Expo project the same commands bring the components for phones: a floating dock, screens with large titles, sheets, rows to swipe, a ruler for times, chat and more.
+
+```bash
+npx stillo init
+npx stillo add app-workshop   # a whole sample app to try on your phone
+```
+
+```tsx
+<SafeAreaProvider>
+  <StilloProvider><AppWorkshop /></StilloProvider>
+</SafeAreaProvider>
+```
+
+They need `react-native-safe-area-context`, `react-native-svg` and `react-native-heroicons`, `init` installs them in the version your Expo expects. [Try the sample app in the browser](https://stilloui.com/#mobile).
 
 ## Emails
 

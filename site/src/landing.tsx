@@ -79,7 +79,7 @@ function Hero({ dark }: { dark: boolean }) {
         <h1 className="max-w-[11ch] text-[clamp(46px,7vw,84px)] leading-[0.98] font-semibold tracking-[-0.045em]">
           {words.map((word, index) => <React.Fragment key={word}><span className="word" style={{ animationDelay: `${120 + index * 110}ms` }}>{word}</span>{" "}</React.Fragment>)}
         </h1>
-        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">78 components and 38 blocks, copied into your project as plain source. Your AI tools get the rules along with them.</p>
+        <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground max-sm:text-base">78 components and 38 blocks, copied into your project as plain source. Your AI tools get the rules along with them, and phones get their own set.</p>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <Button variant="primary" size="lg" className="font-mono text-base tracking-tight" onClick={() => copy("npx stillo init")}><Square2StackIcon />npx stillo init</Button>

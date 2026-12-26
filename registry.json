@@ -2318,6 +2318,335 @@
       "example": "<Usage />"
     }
   },
+  "native": {
+    "base": [
+      "react-native-heroicons",
+      "react-native-safe-area-context",
+      "react-native-svg"
+    ],
+    "versions": {
+      "react-native-heroicons": "^4.0.0",
+      "react-native-safe-area-context": "^5.11.1",
+      "react-native-svg": "^15.16.2"
+    },
+    "items": {
+      "app-workshop": {
+        "type": "block",
+        "file": "native/app-workshop.tsx",
+        "needs": [
+          "avatar",
+          "button",
+          "card",
+          "chat",
+          "choice",
+          "dock",
+          "input",
+          "list",
+          "progress",
+          "screen",
+          "sheet",
+          "text",
+          "time",
+          "toast"
+        ],
+        "packages": [
+          "react-native-heroicons"
+        ],
+        "exports": [
+          "AppWorkshop"
+        ],
+        "about": "A complete sample app: today, projects, details, chat, settings and a sheet to add a date.",
+        "use": "Look at it on your phone first. Then take its screens apart and put them into your router, one per file.",
+        "avoid": "Shipping it with the sample data.",
+        "example": "<AppWorkshop />"
+      },
+      "avatar": {
+        "type": "component",
+        "file": "native/avatar.tsx",
+        "needs": [
+          "text"
+        ],
+        "packages": [],
+        "exports": [
+          "Avatar"
+        ],
+        "about": "A person as picture or initials.",
+        "use": "Next to names in rows and at the top of a chat.",
+        "avoid": "Pictures of things.",
+        "example": "<Avatar name=\"Mara Vogt\" size={44} />"
+      },
+      "badge": {
+        "type": "component",
+        "file": "native/badge.tsx",
+        "needs": [
+          "button",
+          "text"
+        ],
+        "packages": [],
+        "exports": [
+          "Badge"
+        ],
+        "about": "A state in one or two words.",
+        "use": "At the end of a row or below a title. Colored tones with an icon.",
+        "avoid": "Things to tap, use Chip.",
+        "example": "<Badge tone=\"success\" icon={CheckIcon}>Paid</Badge>"
+      },
+      "button": {
+        "type": "component",
+        "file": "native/button.tsx",
+        "needs": [
+          "press",
+          "text"
+        ],
+        "packages": [],
+        "exports": [
+          "Button",
+          "IconButton"
+        ],
+        "about": "Triggers an action. IconButton for one with only an icon.",
+        "use": "One primary per screen, best in footer of Screen. The label names the result. busy while it works. IconButton always needs a label. Icons come from react-native-heroicons.",
+        "avoid": "Two primary buttons. Labels like OK.",
+        "example": "<Button variant=\"primary\" busy={saving} onPress={save}>Send invoice</Button>\n<IconButton icon={PhoneIcon} label=\"Call\" onPress={call} />"
+      },
+      "card": {
+        "type": "component",
+        "file": "native/card.tsx",
+        "needs": [],
+        "packages": [],
+        "exports": [
+          "Card"
+        ],
+        "about": "Holds one thing.",
+        "use": "raised for the single most important one on a screen, flush for pictures and rows without inner space.",
+        "avoid": "Cards in cards.",
+        "example": "<Card raised><Text variant=\"heading\">Set up the shelf</Text></Card>"
+      },
+      "chat": {
+        "type": "component",
+        "file": "native/chat.tsx",
+        "needs": [
+          "avatar",
+          "button",
+          "text"
+        ],
+        "packages": [
+          "react-native-heroicons",
+          "react-native-safe-area-context"
+        ],
+        "exports": [
+          "Chat"
+        ],
+        "about": "A talk between two people, as a whole screen.",
+        "use": "Pass messages with the oldest first. typing shows that the other side writes. attach and action take an IconButton.",
+        "avoid": "Notes without an answer, use Input.",
+        "example": "<Chat name=\"Lena Kurz\" about=\"Café Linde\" messages={messages} onSend={send} onBack={back} />"
+      },
+      "choice": {
+        "type": "component",
+        "file": "native/choice.tsx",
+        "needs": [
+          "avatar",
+          "press",
+          "text"
+        ],
+        "packages": [
+          "react-native-heroicons"
+        ],
+        "exports": [
+          "Checkbox",
+          "Chip",
+          "Segment",
+          "Switch"
+        ],
+        "about": "Switch, Checkbox, Segment and Chip.",
+        "use": "Switch works right away, Checkbox ticks things off, Segment switches between two to four views, Chip picks a person or a word.",
+        "avoid": "Switch in a form with a save button.",
+        "example": "<Switch label=\"New messages\" value={on} onValueChange={setOn} />\n<Segment label=\"Look\" value={look} onValueChange={setLook} options={[{ value: \"light\", label: \"Light\" }, { value: \"dark\", label: \"Dark\" }]} />\n<Chip person=\"Mara Vogt\" selected={who === \"mara\"} onPress={() => setWho(\"mara\")}>Mara</Chip>"
+      },
+      "dock": {
+        "type": "component",
+        "file": "native/dock.tsx",
+        "needs": [
+          "button",
+          "text"
+        ],
+        "packages": [
+          "react-native-safe-area-context"
+        ],
+        "exports": [
+          "Dock"
+        ],
+        "about": "The areas of an app, floating where the thumb is.",
+        "use": "Three or four areas with one short word each, only the current one shows its name. action is the one thing people make here. Use it as tabBar of your router.",
+        "avoid": "More than four areas. Showing it inside details, use onBack there.",
+        "example": "<Dock value={tab} onValueChange={setTab} items={[{ value: \"today\", label: \"Today\", icon: CalendarDaysIcon }, { value: \"me\", label: \"Me\", icon: UserCircleIcon }]} action={{ label: \"Add a date\", icon: PlusIcon, onPress: add }} />"
+      },
+      "input": {
+        "type": "component",
+        "file": "native/input.tsx",
+        "needs": [
+          "text"
+        ],
+        "packages": [
+          "react-native-heroicons"
+        ],
+        "exports": [
+          "Input",
+          "SearchInput"
+        ],
+        "about": "Fields for text and search.",
+        "use": "label stays visible, error says how to fix it. Set keyboardType, autoComplete and textContentType so the phone can help.",
+        "avoid": "A form where only the placeholder says what goes in.",
+        "example": "<Input label=\"Email\" keyboardType=\"email-address\" autoComplete=\"email\" value={email} onChangeText={setEmail} error={error} />\n<SearchInput value={query} onChangeText={setQuery} />"
+      },
+      "list": {
+        "type": "component",
+        "file": "native/list.tsx",
+        "needs": [
+          "button",
+          "card",
+          "text"
+        ],
+        "packages": [
+          "react-native-heroicons"
+        ],
+        "exports": [
+          "List",
+          "ListRow",
+          "SwipeRow"
+        ],
+        "about": "Rows in one card. SwipeRow finishes one with a pull to the right.",
+        "use": "start takes an Avatar or a Checkbox, value quiet text, end a Switch. With onPress a row shows an arrow. inset is where the lines begin. What SwipeRow does needs a button in the row as well, and an undo.",
+        "avoid": "Hundreds of rows, use FlatList with ListRow.",
+        "example": "<List inset={70}>\n  <SwipeRow label=\"Done\" onSwipe={() => finish(job)}>\n    <ListRow title=\"Measure the front desk\" description=\"Practice Dr. Seidel\" value=\"14:00\" start={<Checkbox label=\"Measure the front desk\" value={job.done} onValueChange={() => finish(job)} />} />\n  </SwipeRow>\n</List>"
+      },
+      "press": {
+        "type": "component",
+        "file": "native/press.tsx",
+        "needs": [],
+        "packages": [],
+        "exports": [
+          "Press"
+        ],
+        "about": "Gives way a little under a finger.",
+        "use": "The base for your own things to tap. Button and IconButton are built on it.",
+        "avoid": "Rows in a list, ListRow does that itself.",
+        "example": "<Press accessibilityLabel=\"Open the photo\" onPress={open}><Image source={photo} style={{ height: 180 }} /></Press>"
+      },
+      "progress": {
+        "type": "component",
+        "file": "native/progress.tsx",
+        "needs": [],
+        "packages": [],
+        "exports": [
+          "Progress"
+        ],
+        "about": "Shows how far something is.",
+        "use": "With the number next to it. label is for screen readers.",
+        "avoid": "Waiting without a known end, use busy on Button.",
+        "example": "<Progress value={62} label=\"Progress\" />"
+      },
+      "screen": {
+        "type": "component",
+        "file": "native/screen.tsx",
+        "needs": [
+          "button",
+          "text"
+        ],
+        "packages": [
+          "react-native-heroicons",
+          "react-native-safe-area-context"
+        ],
+        "exports": [
+          "Screen",
+          "ScreenSection"
+        ],
+        "about": "The frame of every view: large title, bar, back, room for thumb and notch.",
+        "use": "The title is large and moves into the bar when people scroll. onBack shows the arrow, cover puts a picture at the top, footer holds the one primary Button, dock leaves room for Dock. ScreenSection titles a part. Turn off the header of your router.",
+        "avoid": "A second bar at the top.",
+        "example": "<Screen title=\"Projects\" dock>\n  <ScreenSection title=\"This week\"><List>...</List></ScreenSection>\n</Screen>"
+      },
+      "sheet": {
+        "type": "component",
+        "file": "native/sheet.tsx",
+        "needs": [
+          "text"
+        ],
+        "packages": [
+          "react-native-safe-area-context"
+        ],
+        "exports": [
+          "Sheet"
+        ],
+        "about": "Comes up from below for one short task.",
+        "use": "Two to four fields and one Button. People pull it down, tap beside it or go back to close it.",
+        "avoid": "Long forms, use Screen. Sheets on sheets.",
+        "example": "<Sheet open={open} onClose={() => setOpen(false)} title=\"Add a date\">\n  <Input placeholder=\"What is coming up?\" value={name} onChangeText={setName} />\n  <Button variant=\"primary\" onPress={save}>Add</Button>\n</Sheet>"
+      },
+      "text": {
+        "type": "component",
+        "file": "native/text.tsx",
+        "needs": [],
+        "packages": [],
+        "exports": [
+          "Text"
+        ],
+        "about": "All text of an app, with sizes and tones that fit together.",
+        "use": "variant sets the size, tone the color. It grows with the text size of the phone, so leave rows room to get taller.",
+        "avoid": "Text straight from react-native.",
+        "example": "<Text variant=\"heading\">Today</Text>\n<Text tone=\"muted\">Café Linde</Text>"
+      },
+      "theme": {
+        "type": "component",
+        "file": "native/theme.tsx",
+        "needs": [],
+        "packages": [],
+        "exports": [
+          "StilloProvider",
+          "useCalm",
+          "useTheme"
+        ],
+        "about": "Colors, text sizes, corners and shadows, light and dark.",
+        "use": "Put StilloProvider once around the app, inside SafeAreaProvider. It follows the phone, scheme fixes one. colors changes single values, font takes a font you loaded. useTheme gives you colors for your own views, useCalm says if someone wants less motion.",
+        "avoid": "Hex values in screens.",
+        "example": "<SafeAreaProvider>\n  <StilloProvider colors={{ light: { brand: \"#0a7d5a\" } }}><App /></StilloProvider>\n</SafeAreaProvider>"
+      },
+      "time": {
+        "type": "component",
+        "file": "native/time.tsx",
+        "needs": [
+          "text"
+        ],
+        "packages": [],
+        "exports": [
+          "DayStrip",
+          "TimeRuler"
+        ],
+        "about": "Picks a time by pulling a ruler, and a day from a strip.",
+        "use": "TimeRuler takes minutes since midnight and works with VoiceOver and TalkBack as an adjustable value. DayStrip shows five to seven days.",
+        "avoid": "Dates far away, use the calendar of the phone.",
+        "example": "<DayStrip days={nextDays} value={day} onValueChange={setDay} />\n<TimeRuler hours={[7, 18]} value={minutes} onValueChange={setMinutes} />"
+      },
+      "toast": {
+        "type": "component",
+        "file": "native/toast.tsx",
+        "needs": [
+          "text"
+        ],
+        "packages": [
+          "react-native-safe-area-context"
+        ],
+        "exports": [
+          "ToastProvider",
+          "useToast"
+        ],
+        "about": "Says briefly that something happened.",
+        "use": "Put ToastProvider once inside StilloProvider. Offer Undo where possible. lift makes room for Dock.",
+        "avoid": "Errors that need an answer.",
+        "example": "const toast = useToast()\ntoast({ text: \"Done\", action: { label: \"Undo\", onPress: undo } })"
+      }
+    }
+  },
   "history": {
     "accordion.tsx": [
       "177e2198df53"
@@ -2325,15 +2654,20 @@
     "activity.tsx": [
       "c5d9665e7917"
     ],
+    "app-workshop.tsx": [
+      "a612e6aa9a08"
+    ],
     "aspect-ratio.tsx": [
       "ecf9bac97b1b"
     ],
     "avatar.tsx": [
-      "7c62622f9907"
+      "7c62622f9907",
+      "0b6b2f97850b"
     ],
     "badge.tsx": [
       "1f99fea9777f",
-      "1fda5cf8d315"
+      "1fda5cf8d315",
+      "9a59f73f1b13"
     ],
     "breadcrumb.tsx": [
       "742753368a11"
@@ -2343,7 +2677,8 @@
     ],
     "button.tsx": [
       "40818aac507a",
-      "e98f28a7fa51"
+      "e98f28a7fa51",
+      "878f0485e7ac"
     ],
     "calendar.tsx": [
       "714aabba5db5",
@@ -2353,7 +2688,8 @@
       "6ee9ba79bb21"
     ],
     "card.tsx": [
-      "3f5d23bb5ffd"
+      "3f5d23bb5ffd",
+      "a047b7dcc5c2"
     ],
     "carousel.tsx": [
       "eb9319a6f941"
@@ -2372,7 +2708,8 @@
     ],
     "chat.tsx": [
       "b0df7e31a944",
-      "7970ac086f11"
+      "7970ac086f11",
+      "a696cd718595"
     ],
     "checklist.tsx": [
       "8a63afcb47aa"
@@ -2382,7 +2719,8 @@
     ],
     "choice.tsx": [
       "bfcd310249e1",
-      "4630f9196b3a"
+      "4630f9196b3a",
+      "dd44a356500a"
     ],
     "cn.ts": [
       "462387b9ead3"
@@ -2454,7 +2792,8 @@
       "f6287154df41"
     ],
     "dock.tsx": [
-      "40ab9d376c1d"
+      "40ab9d376c1d",
+      "6066483f1f3e"
     ],
     "drawer.tsx": [
       "11c01e40b9a3"
@@ -2504,7 +2843,8 @@
     ],
     "input.tsx": [
       "c7c42184f083",
-      "366f6a093a79"
+      "366f6a093a79",
+      "9b3e08c3835c"
     ],
     "kbd.tsx": [
       "96c016f5d731"
@@ -2514,7 +2854,8 @@
     ],
     "list.tsx": [
       "ad135b263163",
-      "6b0597a29589"
+      "6b0597a29589",
+      "be221835b4b5"
     ],
     "marker.tsx": [
       "f297bbf75506"
@@ -2526,6 +2867,60 @@
     ],
     "menubar.tsx": [
       "fe4febf2e928"
+    ],
+    "native/app-workshop.tsx": [
+      "a612e6aa9a08"
+    ],
+    "native/avatar.tsx": [
+      "0b6b2f97850b"
+    ],
+    "native/badge.tsx": [
+      "9a59f73f1b13"
+    ],
+    "native/button.tsx": [
+      "878f0485e7ac"
+    ],
+    "native/card.tsx": [
+      "a047b7dcc5c2"
+    ],
+    "native/chat.tsx": [
+      "a696cd718595"
+    ],
+    "native/choice.tsx": [
+      "dd44a356500a"
+    ],
+    "native/dock.tsx": [
+      "6066483f1f3e"
+    ],
+    "native/input.tsx": [
+      "9b3e08c3835c"
+    ],
+    "native/list.tsx": [
+      "be221835b4b5"
+    ],
+    "native/press.tsx": [
+      "4d2026c0c14b"
+    ],
+    "native/progress.tsx": [
+      "9d3b651718c2"
+    ],
+    "native/screen.tsx": [
+      "8b835da906d5"
+    ],
+    "native/sheet.tsx": [
+      "ffc6b18a00bc"
+    ],
+    "native/text.tsx": [
+      "567993913a61"
+    ],
+    "native/theme.tsx": [
+      "07d02eb290b6"
+    ],
+    "native/time.tsx": [
+      "dd5528b7c5cb"
+    ],
+    "native/toast.tsx": [
+      "17436ebd8ff3"
     ],
     "navigation-menu.tsx": [
       "81695ef76765"
@@ -2587,8 +2982,12 @@
     "popover.tsx": [
       "979578e183e0"
     ],
+    "press.tsx": [
+      "4d2026c0c14b"
+    ],
     "progress.tsx": [
-      "0ec148f18c18"
+      "0ec148f18c18",
+      "9d3b651718c2"
     ],
     "prompt.tsx": [
       "b86a01fa603e"
@@ -2606,6 +3005,9 @@
       "3eab4a1d97af",
       "ffb1dfcb2360"
     ],
+    "screen.tsx": [
+      "8b835da906d5"
+    ],
     "scroll-area.tsx": [
       "67a932e60434"
     ],
@@ -2621,6 +3023,9 @@
     ],
     "separator.tsx": [
       "5033f48f1b52"
+    ],
+    "sheet.tsx": [
+      "ffc6b18a00bc"
     ],
     "side-panel.tsx": [
       "e9c780c4985c",
@@ -2673,15 +3078,25 @@
     "tabs.tsx": [
       "3a25692a1159"
     ],
+    "text.tsx": [
+      "567993913a61"
+    ],
+    "theme.tsx": [
+      "07d02eb290b6"
+    ],
     "tile.tsx": [
       "138461077043"
+    ],
+    "time.tsx": [
+      "dd5528b7c5cb"
     ],
     "timeline.tsx": [
       "b265e7119bee"
     ],
     "toast.tsx": [
       "c9f970a07899",
-      "127632a32138"
+      "127632a32138",
+      "17436ebd8ff3"
     ],
     "toggle.tsx": [
       "14b5c8632792"

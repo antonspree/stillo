@@ -70,3 +70,15 @@ test("mcp survives nonsense", async () => {
   assert.equal(replies[2].result.isError, true)
   assert.deepEqual(replies[3].result, {})
 })
+
+test("mcp knows React Native projects", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "stillo-mcp-"))
+  const { nativePackages } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
+  writeFileSync(join(cwd, "package.json"), JSON.stringify({ dependencies: { react: "^19", "react-native": "0.88.2", ...nativePackages } }))
+  const [found, web, rules, added, compared] = await talk(cwd, [call("search_components", { query: "bottom sheet" }), call("search_components", { query: "table with filters", platform: "web" }), call("read_rules"), call("add_components", { names: ["sheet"], init: true }), call("compare_components")])
+  assert.match(said(found), /^- sheet /m)
+  assert.match(said(web), /^- data-table /m)
+  assert.match(said(rules), /React Native/)
+  assert.ok(existsSync(join(cwd, "components/stillo/sheet.tsx")), said(added))
+  assert.match(said(compared), /Up to date: .*sheet/)
+})

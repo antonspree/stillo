@@ -4,5 +4,5 @@
     "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true, "isolatedModules": true, "noUnusedLocals": true,
     "rootDirs": ["./components", "./blocks"], "types": ["vite/client"]
   },
-  "include": ["components", "blocks", "site/src"]
+  "include": ["components", "blocks", "site/src"], "exclude": ["site/src/phone.tsx"]
 }

@@ -112,3 +112,26 @@ test("add updates untouched files of an older version and completes an edited th
   p.run("add", "chart")
   assert.equal(p.read(`${dir}/stillo.css`), css)
 })
+
+test("a React Native project gets the components for phones", () => {
+  const p = project({ deps: { react: "^19", "react-native": "0.88.2", expo: "~58.0.0" } })
+  assert.equal(p.run("init").status, 0)
+  assert.deepEqual(JSON.parse(p.read("stillo.json")), { native: true, dir: "src/components/stillo" })
+  assert.match(p.read("AGENTS.md"), /Stillo for React Native[\s\S]*`dock` \(Dock\)/)
+  const out = p.run("add", "app-workshop")
+  assert.equal(out.status, 0, out.stderr)
+  assert.match(out.stdout, /react-native-svg@/)
+  const dir = "src/components/stillo"
+  for (const file of readdirSync(join(p.cwd, dir))) for (const [, name] of p.read(`${dir}/${file}`).matchAll(/from "\.\/([^"]+)"/g)) assert.ok(p.has(`${dir}/${name}.tsx`), `${file} -> ${name}`)
+  assert.ok(!p.has(`${dir}/cn.ts`))
+  writeFileSync(join(p.cwd, dir, "theme.tsx"), "// mine\n")
+  p.run("add", "dock")
+  assert.equal(p.read(`${dir}/theme.tsx`), "// mine\n")
+  assert.match(p.run("docs", "useToast").stdout, /ToastProvider/)
+  assert.equal(p.run("docs", "data-table").status, 1)
+})
+
+test("React Native can be looked up from anywhere", () => {
+  assert.match(project().run("docs", "time", "--native").stdout, /TimeRuler/)
+  assert.match(project().run("list").stdout, /data-table/)
+})

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 
 const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), "..")
-const registry = JSON.parse(readFileSync(join(pkgRoot, "registry.json"), "utf8"))
+const everything = JSON.parse(readFileSync(join(pkgRoot, "registry.json"), "utf8"))
 const { version } = JSON.parse(readFileSync(join(pkgRoot, "package.json"), "utf8"))
 
 const HELP = `stillo ${version}
@@ -19,11 +19,14 @@ const HELP = `stillo ${version}
   npx stillo docs button       show how to use one component
   npx stillo mcp               connect Stillo to an AI assistant
 
+In a React Native project the same commands bring the components for phones.
+
 Options
   --dir <path>    folder for the components (default: components/stillo)
   --css <path>    your global stylesheet, if it is not found
   --overwrite     replace files you have changed
   --no-install    do not install packages
+  --native        list and docs for React Native, from any folder
 `
 
 class UserError extends Error {}
@@ -37,7 +40,7 @@ try {
     allowPositionals: true,
     options: {
       dir: { type: "string" }, css: { type: "string" }, cwd: { type: "string" },
-      all: { type: "boolean" }, overwrite: { type: "boolean" }, "no-install": { type: "boolean" },
+      all: { type: "boolean" }, overwrite: { type: "boolean" }, "no-install": { type: "boolean" }, native: { type: "boolean" },
       help: { type: "boolean", short: "h" }, version: { type: "boolean", short: "v" },
     },
   })
@@ -48,6 +51,16 @@ try {
 const { values: options, positionals: [command, ...names] } = args
 const cwd = resolve(options.cwd ?? ".")
 const at = (...parts) => join(cwd, ...parts)
+
+/** stillo.json decides, before that the packages of the project. */
+function isNative(root) {
+  const read = (file) => { try { return JSON.parse(readFileSync(join(root, file), "utf8")) } catch { return null } }
+  const config = read("stillo.json"), pkg = read("package.json")
+  return config ? !!config.native : !!pkg?.dependencies?.["react-native"]
+}
+const native = options.native || isNative(cwd)
+const registry = native ? { ...everything.native, history: everything.history } : everything
+const themeFiles = native ? ["theme.tsx"] : ["stillo.css", "cn.ts"], themeFolder = native ? "native" : "components"
 
 function projectPackage() {
   if (!existsSync(at("package.json"))) throw new UserError("No package.json here. Run the command in the root folder of your project.")
@@ -62,7 +75,7 @@ function loadConfig() {
 }
 
 /** True for a file as an earlier version of Stillo shipped it. */
-const isOld = (target, content) => registry.history[target.split("/").pop()]?.includes(createHash("sha256").update(content.replaceAll("\r\n", "\n")).digest("hex").slice(0, 12))
+const isOld = (target, content) => registry.history[(native ? "native/" : "") + target.split("/").pop()]?.includes(createHash("sha256").update(content.replaceAll("\r\n", "\n")).digest("hex").slice(0, 12))
 
 /** Adds what new components need to a theme that was edited. Nothing that is there changes. */
 function topUpTheme(target, report) {
@@ -95,10 +108,16 @@ function place(target, content, report) {
   writeFileSync(path, content)
 }
 
+/** Expo knows which version fits the phone app it runs in. */
+function expo() {
+  if (!native) return {}
+  try { return JSON.parse(readFileSync(at("node_modules/expo/bundledNativeModules.json"), "utf8")) } catch { return {} }
+}
+
 function install(packages) {
   const pkg = projectPackage()
   const have = { ...pkg.dependencies, ...pkg.devDependencies }
-  const missing = packages.filter((name) => !have[name]).map((name) => `${name}@${registry.versions[name]}`)
+  const missing = packages.filter((name) => !have[name]).map((name) => `${name}@${expo()[name] ?? registry.versions[name]}`)
   if (!missing.length) return
   const managers = [["bun.lock", "bun"], ["bun.lockb", "bun"], ["pnpm-lock.yaml", "pnpm"], ["yarn.lock", "yarn"]]
   let tool = pkg.packageManager?.split("@")[0]
@@ -118,7 +137,7 @@ const START = "<!-- stillo:start -->", END = "<!-- stillo:end -->"
 
 function writeRules(dir) {
   const rows = (type) => Object.entries(registry.items).filter(([, item]) => item.type === type).map(([name, item]) => type === "block" ? `- \`${name}\`: ${item.about}` : `- \`${name}\` (${item.exports.join(", ")}): ${item.about}`)
-  const section = [START, readFileSync(join(pkgRoot, "rules.md"), "utf8").trim().replaceAll("{dir}", dir), "", "### Components", "", ...rows("component"), "", "### Blocks", "", ...rows("block"), END].join("\n")
+  const section = [START, readFileSync(join(pkgRoot, native ? "rules-native.md" : "rules.md"), "utf8").trim().replaceAll("{dir}", dir), "", "### Components", "", ...rows("component"), "", "### Blocks", "", ...rows("block"), END].join("\n")
   const update = (file) => {
     const old = existsSync(at(file)) ? readFileSync(at(file), "utf8") : ""
     const from = old.indexOf(START), to = old.indexOf(END)
@@ -142,7 +161,19 @@ function report(result) {
 }
 const empty = () => ({ added: [], replaced: [], same: [], kept: [] })
 
+function initNative() {
+  projectPackage()
+  const old = loadConfig(), dir = posix(options.dir ?? old?.dir ?? (existsSync(at("src")) ? "src/components/stillo" : "components/stillo")).replace(/\/+$/, ""), result = empty()
+  place(`${dir}/theme.tsx`, readFileSync(join(pkgRoot, "native/theme.tsx"), "utf8"), result)
+  writeFileSync(at("stillo.json"), `${JSON.stringify({ native: true, dir }, null, 2)}\n`)
+  writeRules(dir)
+  report(result)
+  install(["react-native-safe-area-context", "react-native-svg", "react-native-heroicons"])
+  console.log(`\n${bold("Stillo is ready.")} Put it once around your app:\n\n  <SafeAreaProvider>\n    <StilloProvider><App /></StilloProvider>\n  </SafeAreaProvider>\n\nThen look at a whole sample app on your phone:\n  npx stillo add app-workshop\n\nAI tools read the rules in AGENTS.md.`)
+}
+
 function init() {
+  if (native) return initNative()
   const pkg = projectPackage()
   const have = { ...pkg.dependencies, ...pkg.devDependencies }
   if (!have.react) throw new UserError("Stillo needs React. Create a React project first, for example with Vite or Next.js.")
@@ -197,25 +228,27 @@ function add() {
   }
   const result = empty()
   // The theme and cn.ts belong to every component. Edited ones stay and only get what is missing.
-  for (const file of ["stillo.css", "cn.ts"]) {
+  for (const file of themeFiles) {
     const target = `${config.dir}/${file}`
-    if (!existsSync(at(target)) || options.overwrite || isOld(target, readFileSync(at(target), "utf8"))) place(target, readFileSync(join(pkgRoot, "components", file), "utf8"), result)
+    if (!existsSync(at(target)) || options.overwrite || isOld(target, readFileSync(at(target), "utf8"))) place(target, readFileSync(join(pkgRoot, themeFolder, file), "utf8"), result)
   }
-  topUpTheme(`${config.dir}/stillo.css`, result)
+  if (!native) topUpTheme(`${config.dir}/stillo.css`, result)
   const packages = new Set(registry.base)
   for (const name of [...wanted].sort()) {
     const item = registry.items[name]
+    if (native && name === "theme") continue
     place(`${config.dir}/${name}.tsx`, readFileSync(join(pkgRoot, item.file), "utf8"), result)
     item.packages.forEach((p) => packages.add(p))
   }
   writeRules(config.dir)
   report(result)
   install([...packages])
-  if (wanted.has("toast") && result.added.some((file) => file.endsWith("/toast.tsx"))) console.log("\nPut <Toaster /> from toast.tsx once at the root of your app.")
+  if (!native && wanted.has("toast") && result.added.some((file) => file.endsWith("/toast.tsx"))) console.log("\nPut <Toaster /> from toast.tsx once at the root of your app.")
 }
 
 function list() {
   for (const [type, title] of [["component", "Components"], ["block", "Blocks"]]) {
+    if (title === "Components" && native) console.log(dim("\nFor React Native"))
     console.log(`\n${bold(title)}`)
     for (const [name, item] of Object.entries(registry.items)) if (item.type === type) console.log(`  ${name.padEnd(17)} ${dim(item.about)}`)
   }
@@ -231,7 +264,7 @@ function docs() {
 
 async function mcp() {
   const { serve } = await import("./mcp.mjs")
-  await serve({ registry, version, pkgRoot, cwd })
+  await serve({ everything, version, pkgRoot, cwd, isNative })
 }
 
 const commands = { init, add, list, docs, mcp }
