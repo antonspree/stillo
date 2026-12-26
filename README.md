@@ -1,4 +1,9 @@
-# Stillo
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/antonspree/stillo/main/site/public/brand/stillo-logo-white.svg" />
+    <img src="https://raw.githubusercontent.com/antonspree/stillo/main/site/public/brand/stillo-logo.svg" alt="Stillo" height="44" />
+  </picture>
+</h1>
 
 Quiet React components and blocks you own. One clear action per view, details without page changes.
 
@@ -103,6 +108,10 @@ The type of a column decides its format, filter and alignment. Everything else i
 ## Icons
 
 Stillo uses [Heroicons](https://heroicons.com): solid at 16px in buttons and menus, outline from 20px up.
+
+## Logo
+
+The logo as SVG and PNG is in [`site/public/brand`](site/public/brand): one view with one action. Keep space around it as wide as the button in the mark, and use it in ink, white or blue only.
 
 ## Dark mode
 
